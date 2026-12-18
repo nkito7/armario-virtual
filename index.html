@@ -1,0 +1,2391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<title>Mi Armario Virtual</title>
+
+<!-- Metadatos para "Agregar a pantalla de inicio" en Safari (iPhone) -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Armario">
+<meta name="theme-color" content="#7A2E2E">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #ECE7DD;
+    --paper-raised: #F7F3EA;
+    --ink: #241F1C;
+    --ink-soft: #6B655D;
+    --oxblood: #7A2E2E;
+    --oxblood-soft: rgba(122,46,46,0.10);
+    --kraft: #CBB89D;
+    --olive: #4C6444;
+    --line: rgba(36,31,28,0.12);
+    --shadow-sm: 0 2px 8px rgba(36,31,28,0.08);
+    --shadow-md: 0 8px 24px rgba(36,31,28,0.16);
+    --nav-h: 76px;
+    --safe-b: env(safe-area-inset-bottom, 0px);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overscroll-behavior-y:none;
+  }
+  @media (display-mode: standalone){
+    .topbar{ padding-top:calc(20px + env(safe-area-inset-top, 0px)); }
+  }
+
+  /* --- Shell tipo app móvil, centrado en desktop --- */
+  .app{
+    max-width:460px;
+    margin:0 auto;
+    min-height:100vh;
+    background:var(--paper);
+    position:relative;
+    box-shadow:var(--shadow-md);
+  }
+  @media (min-width:520px){
+    body{background:#D8D2C4;}
+    .app{margin:24px auto; min-height:calc(100vh - 48px); border-radius:28px; overflow:hidden;}
+  }
+
+  /* --- Header --- */
+  .topbar{
+    position:sticky; top:0; z-index:20;
+    background:var(--paper);
+    padding:20px 20px 14px;
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-row{display:flex; justify-content:space-between; align-items:center; gap:10px;}
+  .topbar h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:24px;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  .topbar-actions{display:flex; align-items:center; gap:8px;}
+  .topbar .badge{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    background:var(--oxblood-soft);
+    color:var(--oxblood);
+    padding:5px 10px;
+    border-radius:20px;
+    white-space:nowrap;
+  }
+  .topbar .sub{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-top:2px;
+  }
+
+  /* --- Contenido / pantallas --- */
+  .content{
+    padding:20px 20px calc(var(--nav-h) + var(--safe-b) + 28px);
+    min-height:calc(100vh - 90px);
+  }
+  .screen{display:none; animation:fadein .22s ease;}
+  .screen.active{display:block;}
+  @keyframes fadein{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+
+  .section-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--oxblood);
+    margin:0 0 14px;
+  }
+  .hint{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    color:var(--ink-soft);
+    letter-spacing:0.02em;
+    line-height:1.55;
+    text-transform:none;
+  }
+
+  /* --- Botones --- */
+  button{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    border:none;
+    cursor:pointer;
+    border-radius:14px;
+    padding:15px 20px;
+    width:100%;
+    transition:transform .1s ease, opacity .1s ease;
+    color:inherit;
+  }
+  button:active{transform:scale(0.98); opacity:0.92;}
+  button.primary{background:var(--ink); color:var(--paper);}
+  button.accent{background:var(--oxblood); color:#fff;}
+  button.ghost{background:var(--paper-raised); color:var(--ink-soft); border:1px solid var(--line);}
+  button.danger{background:none; color:var(--oxblood); border:1px solid rgba(122,46,46,0.28);}
+  button.small{padding:9px 14px; width:auto; font-size:10.5px; border-radius:12px;}
+  .btn-row{display:flex; gap:8px; margin-bottom:10px;}
+  .btn-row button{flex:1; padding:13px 8px; font-size:11px;}
+  .icon-btn{
+    width:34px; height:34px; padding:0; border-radius:50%;
+    background:var(--paper-raised); border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; color:var(--ink-soft);
+    flex-shrink:0; font-size:16px;
+  }
+  .icon-btn svg{width:17px; height:17px; stroke:currentColor; fill:none; stroke-width:1.7;}
+  .icon-btn.dark{background:var(--ink); color:var(--paper); border-color:var(--ink); width:48px; height:auto; border-radius:12px; font-size:18px;}
+  .link-btn{
+    background:none; border:none; width:auto; padding:4px 0;
+    color:var(--oxblood); font-family:'IBM Plex Mono',monospace; font-size:10.5px;
+    text-transform:uppercase; letter-spacing:0.04em; text-decoration:none; cursor:pointer; display:inline-block;
+  }
+
+  /* --- Toolbar armario --- */
+  .toolbar{display:flex; gap:8px; margin-bottom:12px;}
+  .search{
+    flex:1; display:flex; align-items:center; gap:8px;
+    background:var(--paper-raised); border:1px solid var(--line); border-radius:12px; padding:0 12px;
+  }
+  .search svg{width:15px; height:15px; stroke:var(--ink-soft); fill:none; stroke-width:1.8; flex-shrink:0;}
+  .search input{border:none; background:none; font-family:'Work Sans',sans-serif; font-size:14px; padding:11px 0; width:100%; color:var(--ink); outline:none;}
+  .mini-select{
+    font-family:'IBM Plex Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.04em;
+    border:1px solid var(--line); border-radius:12px; color:var(--ink-soft);
+    background:var(--paper-raised) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236B655D' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") no-repeat right 10px center;
+    padding:0 26px 0 12px; appearance:none; -webkit-appearance:none;
+  }
+  .palette-bar{display:flex; height:10px; border-radius:6px; overflow:hidden; margin:0 0 16px; border:1px solid var(--line);}
+  .palette-bar span{flex:1;}
+  .palette-bar.big{height:26px; border-radius:10px; margin-bottom:10px;}
+
+  /* --- Grilla de armario (2 columnas, mobile) --- */
+  .grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+  }
+  .tag{
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:12px;
+    position:relative;
+    box-shadow:var(--shadow-sm);
+    cursor:pointer;
+    transition:transform .12s ease;
+    min-width:0;
+  }
+  .tag:active{transform:scale(0.98);}
+  .img{
+    width:100%; aspect-ratio:1;
+    background:#DDD6C7;
+    border-radius:11px;
+    overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .img.sil{background:#E4DED2;}
+  .img img{width:100%;height:100%;object-fit:cover;}
+  .img svg.silhouette{width:64%; height:64%;}
+  .tag .img{margin-bottom:10px;}
+  .tag .name{font-family:'Fraunces',serif; font-weight:600; font-size:14.5px; margin:0 0 4px; line-height:1.2;}
+  .tag .meta{
+    font-family:'IBM Plex Mono',monospace; font-size:9.5px; color:var(--ink-soft);
+    text-transform:uppercase; letter-spacing:0.03em;
+    display:flex; justify-content:space-between; gap:6px;
+  }
+  .tag .meta span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .tag .used{font-family:'IBM Plex Mono',monospace; font-size:9.5px; color:var(--olive); margin-top:6px;}
+  .tag .used.muted{color:var(--ink-soft); opacity:.7;}
+  .lock-badge{
+    position:absolute; top:18px; left:18px;
+    font-family:'IBM Plex Mono',monospace; font-size:9px; text-transform:uppercase; letter-spacing:.05em;
+    background:var(--oxblood); color:#fff; padding:3px 7px; border-radius:10px;
+  }
+  .dot{display:inline-block; width:9px; height:9px; border-radius:50%; border:1px solid rgba(0,0,0,0.15); vertical-align:-1px; margin-right:4px; flex-shrink:0;}
+  .dot.lg{width:22px; height:22px; margin:0;}
+
+  .empty{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+    border:1.5px dashed var(--line);
+    padding:36px 20px;
+    text-align:center;
+    border-radius:16px;
+    line-height:1.6;
+  }
+  .empty.small{padding:20px 16px; font-size:11px;}
+
+  /* --- Chips --- */
+  .chips{display:flex; gap:8px; overflow-x:auto; margin-bottom:16px; padding-bottom:2px;}
+  .chips.wrap{flex-wrap:wrap; overflow:visible;}
+  .chip{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.04em;
+    padding:8px 14px; border-radius:20px; border:1px solid var(--line);
+    background:var(--paper-raised); color:var(--ink-soft); white-space:nowrap; cursor:pointer;
+    flex-shrink:0; width:auto;
+  }
+  .chip.active{background:var(--ink); color:var(--paper); border-color:var(--ink);}
+  .chip.sm{padding:7px 11px; font-size:10px;}
+
+  /* --- Formulario agregar --- */
+  .photo-drop{
+    width:100%; aspect-ratio:16/10;
+    border:1.5px dashed var(--ink-soft);
+    border-radius:16px;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;
+    overflow:hidden;
+    background:var(--paper-raised);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    text-align:center;
+    color:var(--ink-soft);
+    margin-bottom:18px;
+    flex-direction:column;
+    gap:6px;
+    position:relative;
+  }
+  .photo-drop.has-photo{border-style:solid; border-color:var(--line);}
+  .photo-drop img{width:100%;height:100%;object-fit:cover;}
+  .photo-drop .plus-circle{
+    width:38px;height:38px;border-radius:50%;background:var(--paper);
+    border:1px solid var(--line); display:flex;align-items:center;justify-content:center;
+    font-size:18px; color:var(--ink-soft);
+  }
+  .photo-x{
+    position:absolute; top:10px; right:10px; width:30px; height:30px; padding:0; border-radius:50%;
+    background:rgba(255,255,255,0.85); font-size:16px; color:var(--ink);
+  }
+  .field{display:flex;flex-direction:column;gap:6px; margin-bottom:16px;}
+  .field > label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .field input, .field select, .pin-search input, .title-input{
+    font-family:'Work Sans',sans-serif;
+    font-size:15px;
+    padding:13px 14px;
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:#fff;
+    color:var(--ink);
+    width:100%;
+    appearance:none;
+    -webkit-appearance:none;
+  }
+  .field select{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B655D' stroke-width='1.5' fill='none' fill-rule='evenodd'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:right 14px center;
+    padding-right:34px;
+  }
+  .field input:focus, .field select:focus, .pin-search input:focus, .title-input:focus{
+    outline:none; border-color:var(--oxblood); box-shadow:0 0 0 3px var(--oxblood-soft);
+  }
+  .field.compact{margin-bottom:12px;}
+  .field.compact select{padding:11px 12px; font-size:14px; padding-right:30px;}
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+
+  /* Color */
+  .color-current{display:flex; align-items:center; gap:12px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 12px;}
+  .swatch-lg{width:40px; height:40px; border-radius:10px; border:1px solid var(--line); flex-shrink:0; background:repeating-linear-gradient(45deg,#eee 0 4px,#fff 4px 8px);}
+  .cname{font-family:'Fraunces',serif; font-weight:600; font-size:15px;}
+  .custom-color{
+    margin-left:auto; position:relative; width:38px; height:38px; border-radius:50%; flex-shrink:0;
+    border:1.5px dashed var(--ink-soft); display:flex; align-items:center; justify-content:center;
+    font-size:18px; color:var(--ink-soft); overflow:hidden; cursor:pointer;
+  }
+  .custom-color input{position:absolute; inset:0; opacity:0; width:100%; height:100%; cursor:pointer; padding:0; border:none;}
+  .swatches{display:grid; grid-template-columns:repeat(7,1fr); gap:9px; margin-top:12px;}
+  button.sw{aspect-ratio:1; border-radius:50%; border:1px solid rgba(0,0,0,0.14); padding:0; width:auto; min-width:0; cursor:pointer; position:relative;}
+  button.sw.selected{box-shadow:0 0 0 2px var(--paper), 0 0 0 4px var(--oxblood);}
+  button.sw.big{width:44px; height:44px; flex-shrink:0;}
+  .detected-row{display:flex; gap:9px; align-items:center; margin-top:12px; flex-wrap:wrap;}
+  .detected-row button.sw{width:32px; height:32px;}
+
+  /* --- Clima --- */
+  .weather-card{
+    background:var(--ink); color:var(--paper);
+    border-radius:18px; padding:16px 18px; margin-bottom:16px; position:relative; overflow:hidden;
+  }
+  .weather-card.empty-w{background:var(--paper-raised); color:var(--ink); border:1.5px dashed var(--line);}
+  .w-row{display:flex; gap:14px; align-items:center;}
+  .w-icon svg{width:30px; height:30px; stroke:var(--kraft); fill:none; stroke-width:1.5;}
+  .w-temp{font-family:'Fraunces',serif; font-size:46px; font-weight:500; line-height:1; letter-spacing:-0.03em;}
+  .w-desc{font-family:'Fraunces',serif; font-size:16px; font-weight:600; margin-bottom:2px;}
+  .w-meta{font-family:'IBM Plex Mono',monospace; font-size:10.5px; opacity:.75; letter-spacing:.02em; line-height:1.6;}
+  .w-tips{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;}
+  .w-tip{font-family:'IBM Plex Mono',monospace; font-size:10px; background:rgba(236,231,221,0.12); padding:5px 9px; border-radius:20px;}
+  .w-loc{
+    position:absolute; top:12px; right:14px; width:auto; padding:2px 0; background:none; color:inherit; opacity:.6;
+    font-size:9.5px; max-width:45%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+
+  /* --- Inspo picker (outfit) --- */
+  .inspo-picker{display:flex; gap:10px; overflow-x:auto; padding:4px 2px 8px; margin:0 -20px 10px; padding-left:20px; padding-right:20px;}
+  .ip{
+    flex-shrink:0; width:62px; display:flex; flex-direction:column; align-items:center; gap:6px;
+    background:none; border:none; padding:0; cursor:pointer;
+    font-size:9px; color:var(--ink-soft); letter-spacing:.02em; text-align:center; line-height:1.2;
+  }
+  .ip-thumb{
+    width:54px; height:54px; border-radius:50%; overflow:hidden; border:2px solid var(--paper);
+    box-shadow:0 0 0 1px var(--line); display:flex; align-items:center; justify-content:center; background:var(--paper-raised);
+  }
+  .ip-thumb img{width:100%; height:100%; object-fit:cover;}
+  .ip-thumb svg{width:20px; height:20px; stroke:var(--ink-soft); fill:none; stroke-width:1.6;}
+  .ip-pal{width:100%; height:100%; display:block;}
+  .ip.active{color:var(--oxblood);}
+  .ip.active .ip-thumb{box-shadow:0 0 0 2px var(--oxblood);}
+  .ip-name{max-width:62px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; display:block;}
+  .inspo-selected{display:flex; align-items:center; gap:10px; margin:-2px 0 16px; font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--ink-soft);}
+  .inspo-selected .palette-bar{flex:1; margin:0; height:12px;}
+
+  .locked-info{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    background:var(--oxblood-soft); color:var(--oxblood); border-radius:12px; padding:9px 12px; margin-bottom:12px;
+    font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.02em;
+  }
+
+  /* --- Outfit --- */
+  .outfit-card{background:var(--paper-raised); border:1px solid var(--line); border-radius:20px; padding:14px; margin-bottom:14px; box-shadow:var(--shadow-sm);}
+  .outfit-head{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px; gap:10px;}
+  .outfit-pal{display:flex; gap:5px; margin-top:7px;}
+  .outfit-pal span{width:18px; height:18px; border-radius:50%; border:1px solid rgba(0,0,0,.14);}
+  .match{font-family:'Fraunces',serif; font-size:26px; font-weight:600; color:var(--oxblood); line-height:1; text-align:right;}
+  .match small{display:block; font-family:'IBM Plex Mono',monospace; font-size:9px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.08em; margin-top:3px; font-weight:400;}
+  .rail{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    min-height:80px;
+  }
+  .rail-item{
+    background:var(--paper);
+    border-radius:16px;
+    padding:10px;
+    text-align:center;
+    position:relative;
+    min-width:0;
+  }
+  .rail-item .img{margin-bottom:8px; cursor:pointer;}
+  .rail-item .cat{font-family:'IBM Plex Mono',monospace; font-size:9px; text-transform:uppercase; color:var(--oxblood); letter-spacing:0.05em;}
+  .rail-item .name{font-family:'Fraunces',serif; font-size:13px; font-weight:600; margin-top:2px; line-height:1.25;}
+  .rail-item.locked{box-shadow:inset 0 0 0 2px var(--oxblood);}
+  .tools{position:absolute; top:16px; right:16px; display:flex; flex-direction:column; gap:6px;}
+  .tool{
+    width:30px; height:30px; border-radius:50%; padding:0; background:rgba(255,255,255,0.9);
+    display:flex; align-items:center; justify-content:center; color:var(--ink-soft); box-shadow:var(--shadow-sm);
+  }
+  .tool svg{width:15px; height:15px; stroke:currentColor; fill:none; stroke-width:1.8;}
+  .tool.on{background:var(--oxblood); color:#fff;}
+  .rail-empty{
+    grid-column:1/-1;
+    font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ink-soft);
+    border:1.5px dashed var(--line); border-radius:16px; padding:30px 16px; text-align:center; line-height:1.6; margin:0 0 14px;
+  }
+  .reasons{display:flex; flex-direction:column; gap:8px; margin-top:14px; padding-top:12px; border-top:1px solid var(--line);}
+  .reason{display:flex; gap:10px; align-items:flex-start; font-size:13px; line-height:1.4; color:var(--ink);}
+  .reason b{font-family:'IBM Plex Mono',monospace; font-size:9.5px; text-transform:uppercase; color:var(--oxblood); min-width:66px; padding-top:2px; letter-spacing:.05em; font-weight:500;}
+
+  .look-row{
+    display:flex; align-items:center; gap:12px; background:var(--paper-raised); border:1px solid var(--line);
+    border-radius:14px; padding:10px 10px 10px 12px; margin-bottom:8px; cursor:pointer;
+  }
+  .look-thumbs{display:flex;}
+  .lt{width:38px; height:38px; border-radius:10px; overflow:hidden; border:2px solid var(--paper-raised); margin-left:-10px; background:#E4DED2; display:flex; align-items:center; justify-content:center;}
+  .lt:first-child{margin-left:0;}
+  .lt img{width:100%; height:100%; object-fit:cover;}
+  .lt svg{width:72%; height:72%;}
+  .look-info{flex:1; min-width:0;}
+  .look-name{font-family:'Fraunces',serif; font-weight:600; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .look-date{font-family:'IBM Plex Mono',monospace; font-size:9.5px; color:var(--ink-soft); text-transform:uppercase; margin-top:2px;}
+
+  /* --- Inspo --- */
+  .pin-search{display:flex; gap:8px; margin-bottom:10px;}
+  .pin-search input{padding:12px 14px; font-size:14px;}
+  .aesthetics{display:flex; gap:12px; overflow-x:auto; margin:0 -20px 22px; padding:2px 20px 6px;}
+  .ae{flex-shrink:0; width:138px; background:var(--paper-raised); border:1px solid var(--line); border-radius:16px; overflow:hidden; cursor:pointer; box-shadow:var(--shadow-sm);}
+  .ae-bands{display:flex; height:86px;}
+  .ae-bands span{flex:1;}
+  .ae-body{padding:9px 11px 12px;}
+  .ae-name{font-family:'Fraunces',serif; font-weight:600; font-size:14.5px;}
+  .ae-desc{font-family:'IBM Plex Mono',monospace; font-size:9.5px; color:var(--ink-soft); line-height:1.4; margin-top:3px;}
+  .masonry{column-count:2; column-gap:12px;}
+  .pin{
+    break-inside:avoid; -webkit-column-break-inside:avoid; display:inline-block; width:100%;
+    margin-bottom:12px; background:var(--paper-raised); border-radius:16px; overflow:hidden;
+    border:1px solid var(--line); box-shadow:var(--shadow-sm); cursor:pointer;
+  }
+  .pin img{width:100%; display:block;}
+  .pin-pal{display:flex; height:9px;}
+  .pin-pal span{flex:1;}
+  .pin-name{font-family:'Fraunces',serif; font-weight:600; font-size:13px; padding:8px 10px 10px; line-height:1.25;}
+
+  /* --- Sheet --- */
+  .sheet-backdrop{position:fixed; inset:0; background:rgba(36,31,28,0.38); opacity:0; pointer-events:none; transition:opacity .25s ease; z-index:40;}
+  .sheet-backdrop.show{opacity:1; pointer-events:auto;}
+  .sheet{
+    position:fixed; left:0; right:0; bottom:0; max-width:460px; margin:0 auto;
+    background:var(--paper); border-radius:24px 24px 0 0; max-height:90vh; overflow-y:auto;
+    transform:translateY(105%); transition:transform .3s cubic-bezier(.2,.8,.2,1);
+    z-index:41; padding:10px 20px calc(26px + var(--safe-b)); box-shadow:var(--shadow-md);
+    -webkit-overflow-scrolling:touch;
+  }
+  .sheet.show{transform:translateY(0);}
+  .sheet-handle{width:40px; height:4px; border-radius:2px; background:rgba(36,31,28,0.18); margin:0 auto 14px;}
+  .sheet-title{font-family:'Fraunces',serif; font-size:22px; font-weight:600; margin:0 0 8px; letter-spacing:-0.01em;}
+  .title-input{font-family:'Fraunces',serif; font-weight:600; font-size:20px; margin-bottom:4px;}
+  .detail-img{width:100%; aspect-ratio:4/3; border-radius:16px; overflow:hidden; background:#E4DED2; display:flex; align-items:center; justify-content:center; margin-bottom:14px;}
+  .detail-img.tall{aspect-ratio:auto; max-height:52vh;}
+  .detail-img img{width:100%; height:100%; object-fit:cover;}
+  .detail-img.tall img{object-fit:contain; max-height:52vh; background:#E4DED2;}
+  .detail-img svg{width:46%; height:70%;}
+  .ae-hero{display:flex; height:120px; border-radius:16px; overflow:hidden; margin-bottom:14px;}
+  .ae-hero span{flex:1;}
+  .pills{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;}
+  .pill{
+    font-family:'IBM Plex Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:.03em;
+    padding:5px 9px; border-radius:20px; background:var(--paper-raised); border:1px solid var(--line); color:var(--ink-soft);
+    display:inline-flex; align-items:center;
+  }
+  .pill.good{color:var(--olive); border-color:rgba(76,100,68,.35);}
+  .pill.warn{color:var(--oxblood); border-color:rgba(122,46,46,.3);}
+  .detail-line{font-size:13.5px; color:var(--ink-soft); margin:0 0 18px; line-height:1.5;}
+  .detail-line b{color:var(--ink);}
+  .mini-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:18px;}
+  .mini{background:var(--paper-raised); border-radius:12px; padding:6px; cursor:pointer; border:1px solid var(--line); min-width:0;}
+  .mini .img{border-radius:8px;}
+  .mini .img svg.silhouette{width:66%; height:66%;}
+  .mname{font-family:'IBM Plex Mono',monospace; font-size:9px; margin-top:5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--ink-soft);}
+  .pal-edit{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+  .pal-names{margin-top:8px;}
+  .miss-row{display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); font-size:13.5px;}
+  .miss-row span{flex:1;}
+  .season-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;}
+  button.season-card{
+    background:var(--paper-raised); border:1px solid var(--line); border-radius:14px; padding:10px; text-align:left;
+    font-family:'Work Sans',sans-serif; text-transform:none; letter-spacing:0; color:var(--ink);
+  }
+  button.season-card.active{border-color:var(--oxblood); box-shadow:0 0 0 3px var(--oxblood-soft);}
+  .season-card .bands{display:flex; height:22px; border-radius:6px; overflow:hidden; margin-bottom:8px;}
+  .season-card .bands span{flex:1;}
+  .sc-name{font-family:'Fraunces',serif; font-weight:600; font-size:14.5px;}
+  .sc-desc{font-family:'IBM Plex Mono',monospace; font-size:9.5px; color:var(--ink-soft); margin-top:2px;}
+  .setting-row{display:flex; justify-content:space-between; align-items:center; gap:10px; background:var(--paper-raised); border:1px solid var(--line); border-radius:12px; padding:10px 10px 10px 14px; font-size:14px;}
+  .quiz-q{margin-bottom:18px;}
+  .quiz-q p{font-family:'Fraunces',serif; font-weight:600; font-size:15.5px; margin:0 0 9px;}
+  .quiz-result{background:var(--paper-raised); border:1px solid var(--line); border-radius:16px; padding:14px; margin:6px 0 14px;}
+
+  /* --- Stats --- */
+  .stat-cards{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:24px;}
+  .stat-card{background:var(--paper-raised); border:1px solid var(--line); border-radius:16px; padding:14px;}
+  .stat-card .num{font-family:'Fraunces',serif; font-size:28px; font-weight:600; line-height:1;}
+  .stat-card .lbl{font-family:'IBM Plex Mono',monospace; font-size:9.5px; text-transform:uppercase; color:var(--ink-soft); margin-top:6px; letter-spacing:.04em; line-height:1.4;}
+  .stats-block{margin-bottom:26px;}
+  .bar-row{display:grid; grid-template-columns:78px 1fr 24px; gap:10px; align-items:center; font-family:'IBM Plex Mono',monospace; font-size:10.5px; margin-bottom:9px; color:var(--ink-soft); text-transform:uppercase;}
+  .bar{height:8px; background:var(--line); border-radius:4px; overflow:hidden;}
+  .bar i{display:block; height:100%; background:var(--olive); border-radius:4px;}
+  .bar-row span:last-child{text-align:right; color:var(--ink);}
+  .color-chips{display:flex; flex-wrap:wrap; gap:6px;}
+  .insight{display:flex; gap:10px; font-size:13.5px; line-height:1.45; padding:10px 12px; background:var(--paper-raised); border:1px solid var(--line); border-radius:12px; margin-bottom:8px;}
+  .insight::before{content:'→'; color:var(--oxblood); font-family:'IBM Plex Mono',monospace;}
+  .stats-list{display:flex; flex-direction:column; gap:8px;}
+  .stats-row{
+    display:flex; justify-content:space-between; align-items:center; gap:10px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    padding:13px 16px;
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:14px;
+    cursor:pointer;
+  }
+  .stats-row .name{font-family:'Fraunces',serif; font-weight:600; font-size:14px; color:var(--ink); display:flex; align-items:center; min-width:0;}
+  .stats-row .zero{color:var(--oxblood); font-size:10.5px; white-space:nowrap;}
+  .stats-row .ok{color:var(--olive); font-size:10.5px; white-space:nowrap;}
+  .hist-row{display:flex; align-items:center; gap:12px; padding:8px 0; border-bottom:1px solid var(--line);}
+  .hist-date{font-family:'IBM Plex Mono',monospace; font-size:10px; text-transform:uppercase; color:var(--ink-soft); width:52px;}
+
+  /* --- Toast --- */
+  .toast{
+    position:fixed; left:50%; bottom:calc(var(--nav-h) + var(--safe-b) + 16px);
+    transform:translate(-50%, 20px); background:var(--ink); color:var(--paper);
+    padding:12px 16px; border-radius:14px; font-size:13px; line-height:1.4;
+    display:flex; gap:14px; align-items:center; opacity:0; pointer-events:none;
+    transition:all .25s ease; z-index:60; width:max-content; max-width:min(420px, calc(100% - 40px)); box-shadow:var(--shadow-md);
+  }
+  .toast.show{opacity:1; transform:translate(-50%,0); pointer-events:auto;}
+  .toast-btn{width:auto; padding:0; background:none; color:var(--kraft); font-size:11px; flex-shrink:0;}
+
+  /* --- Bottom nav tipo app --- */
+  .bottom-nav{
+    position:fixed;
+    bottom:0; left:0; right:0;
+    max-width:460px;
+    margin:0 auto;
+    background:rgba(247,243,234,0.92);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);
+    display:flex;
+    padding:10px 8px calc(10px + var(--safe-b));
+    z-index:30;
+  }
+  @media (min-width:520px){ .bottom-nav{ border-radius:0 0 28px 28px; } }
+  .nav-btn{
+    flex:1;
+    display:flex; flex-direction:column; align-items:center; gap:4px;
+    background:none; border:none; cursor:pointer;
+    padding:6px 2px;
+    color:var(--ink-soft);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:9.5px;
+    letter-spacing:0.02em;
+    text-transform:uppercase;
+    border-radius:12px;
+    width:auto;
+  }
+  .nav-btn svg{width:22px; height:22px; stroke:var(--ink-soft); fill:none; stroke-width:1.6;}
+  .nav-btn.active{color:var(--oxblood);}
+  .nav-btn.active svg{stroke:var(--oxblood);}
+  .nav-btn:active{transform:none; opacity:0.7;}
+  .nav-add{
+    width:48px; height:48px; border-radius:50%; background:var(--oxblood);
+    display:flex; align-items:center; justify-content:center; margin-top:-24px;
+    box-shadow:0 6px 16px rgba(122,46,46,0.35); border:3px solid var(--paper);
+  }
+  .nav-btn .nav-add svg{stroke:#fff;}
+  .nav-btn.active .nav-add{background:var(--ink); box-shadow:0 6px 16px rgba(36,31,28,0.3);}
+  .nav-btn.active .nav-add svg{stroke:var(--paper);}
+
+  ::-webkit-scrollbar{display:none;}
+  .visually-hidden{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="topbar-row">
+      <h1 id="screenTitle">Armario</h1>
+      <div class="topbar-actions">
+        <span class="badge" id="itemCountBadge">0 prendas</span>
+        <button class="icon-btn" data-action="settings" aria-label="Ajustes">
+          <svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="sub" id="screenSub">catálogo personal</div>
+  </header>
+
+  <main class="content">
+
+    <!-- PANTALLA: ARMARIO -->
+    <section class="screen active" id="screen-closet">
+      <div class="toolbar">
+        <label class="search">
+          <svg viewBox="0 0 24 24" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+          <input type="search" id="searchInput" placeholder="Buscar prenda o color" autocomplete="off">
+        </label>
+        <select id="sortSelect" class="mini-select" aria-label="Ordenar">
+          <option value="recent">Recientes</option>
+          <option value="color">Por color</option>
+          <option value="used">Más usadas</option>
+          <option value="unused">Menos usadas</option>
+        </select>
+      </div>
+      <div class="chips" id="chips">
+        <button class="chip active" data-action="filter" data-cat="all">Todo</button>
+        <button class="chip" data-action="filter" data-cat="top">Arriba</button>
+        <button class="chip" data-action="filter" data-cat="bottom">Abajo</button>
+        <button class="chip" data-action="filter" data-cat="onepiece">Vestidos</button>
+        <button class="chip" data-action="filter" data-cat="shoes">Calzado</button>
+        <button class="chip" data-action="filter" data-cat="outerwear">Abrigo</button>
+        <button class="chip" data-action="filter" data-cat="accessory">Accesorios</button>
+      </div>
+      <div class="palette-bar" id="closetPalette" title="La paleta de tu armario"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <!-- PANTALLA: AGREGAR / EDITAR -->
+    <section class="screen" id="screen-add">
+      <div class="photo-drop" id="photoDrop" role="button" tabindex="0"></div>
+      <input type="file" accept="image/*" id="photoInput" class="visually-hidden">
+
+      <form id="addForm" autocomplete="off">
+        <div class="field">
+          <label for="nameInput">Nombre <span class="hint">(opcional)</span></label>
+          <input type="text" id="nameInput" placeholder="Ej: campera de jean">
+        </div>
+        <div class="field">
+          <label for="categoryInput">Categoría</label>
+          <select id="categoryInput">
+            <option value="top">Parte de arriba</option>
+            <option value="bottom">Parte de abajo</option>
+            <option value="onepiece">Vestido / enterito</option>
+            <option value="shoes">Calzado</option>
+            <option value="outerwear">Abrigo</option>
+            <option value="accessory">Accesorio</option>
+          </select>
+        </div>
+        <div class="field" id="colorField">
+          <label>Color</label>
+          <div class="color-current">
+            <span class="swatch-lg" id="colorPreview"></span>
+            <div style="min-width:0">
+              <div class="cname" id="colorNameLabel">Elegí un color</div>
+              <div class="hint" id="colorHint">Subí una foto y lo detecto solo, o elegí abajo</div>
+            </div>
+            <label class="custom-color" title="Color personalizado">+<input type="color" id="customColor" value="#7A2E2E"></label>
+          </div>
+          <div class="detected-row" id="detectedRow"></div>
+          <div class="swatches" id="swatches"></div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="seasonInput">Temporada</label>
+            <select id="seasonInput">
+              <option value="todo">Todo el año</option>
+              <option value="verano">Verano</option>
+              <option value="invierno">Invierno</option>
+              <option value="entretiempo">Entretiempo</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="priceInput">Precio <span class="hint">(opc.)</span></label>
+            <input type="number" id="priceInput" inputmode="decimal" min="0" placeholder="$">
+          </div>
+        </div>
+        <div class="field">
+          <label>Ocasión <span class="hint">(dejalo vacío si sirve para todo)</span></label>
+          <div class="chips wrap" id="occasionChips" style="margin-bottom:0"></div>
+        </div>
+        <button type="submit" class="accent" id="submitBtn">Agregar al armario</button>
+        <button type="button" class="ghost" id="cancelEditBtn" style="display:none; margin-top:10px;">Cancelar edición</button>
+      </form>
+    </section>
+
+    <!-- PANTALLA: OUTFIT -->
+    <section class="screen" id="screen-outfit">
+      <div class="weather-card" id="weatherCard"></div>
+
+      <div class="row2">
+        <div class="field compact">
+          <label for="outfitSeason">Clima</label>
+          <select id="outfitSeason">
+            <option value="auto">Según el día</option>
+            <option value="cualquiera">Cualquiera</option>
+            <option value="verano">Verano</option>
+            <option value="entretiempo">Entretiempo</option>
+            <option value="invierno">Invierno</option>
+          </select>
+        </div>
+        <div class="field compact">
+          <label for="outfitOccasion">Ocasión</label>
+          <select id="outfitOccasion">
+            <option value="any">Cualquiera</option>
+            <option value="casual">Casual</option>
+            <option value="trabajo">Trabajo</option>
+            <option value="formal">Formal</option>
+            <option value="noche">Noche</option>
+            <option value="deporte">Deporte</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field compact">
+        <label>Armonía de color</label>
+        <div class="chips" id="harmonyChips" style="margin-bottom:0"></div>
+      </div>
+
+      <p class="section-label" style="margin-top:8px">Inspiración</p>
+      <div class="inspo-picker" id="inspoPicker"></div>
+      <div id="inspoSelected"></div>
+
+      <div id="lockedInfo"></div>
+      <div id="outfitResult"></div>
+
+      <button class="accent" id="generateBtn" style="margin-bottom:10px;">Sugerime un outfit</button>
+      <div class="btn-row" id="outfitActions" style="display:none">
+        <button class="ghost" data-action="next-outfit">Otra opción</button>
+        <button class="ghost" data-action="save-look">♥ Guardar</button>
+        <button class="ghost" data-action="wear-outfit">Usado hoy</button>
+      </div>
+
+      <p class="section-label" style="margin-top:26px">Looks guardados</p>
+      <div id="looksList"></div>
+    </section>
+
+    <!-- PANTALLA: INSPO -->
+    <section class="screen" id="screen-inspo">
+      <div class="pin-search">
+        <input type="search" id="pinQuery" placeholder="Buscar ideas en Pinterest…" autocomplete="off">
+        <button class="icon-btn dark" data-action="pin-search-input" aria-label="Buscar">↗</button>
+      </div>
+      <div class="chips" id="pinSuggestions"></div>
+
+      <div class="btn-row">
+        <button class="accent" data-action="add-inspo">+ Subir inspo</button>
+        <button class="ghost" data-action="add-inspo-url">Pegar link</button>
+      </div>
+      <input type="file" accept="image/*" multiple id="inspoInput" class="visually-hidden">
+      <p class="hint" style="margin:0 0 22px">Tip: en Pinterest mantené apretado un pin → <b>Descargar imagen</b> (o hacé captura) y subila acá. Extraigo su paleta y armo outfits con tu ropa que se parezcan.</p>
+
+      <p class="section-label">Estéticas</p>
+      <div class="aesthetics" id="aesthetics"></div>
+
+      <p class="section-label">Tu tablero</p>
+      <div class="masonry" id="inspoBoard"></div>
+    </section>
+
+    <!-- PANTALLA: STATS -->
+    <section class="screen" id="screen-stats">
+      <div id="statsBox"></div>
+    </section>
+
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-screen="closet">
+      <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l1 3-4 2-4-2 1-3z"/><path d="M9 6L4 9v11h16V9l-5-3"/><path d="M4 13h16"/></svg>
+      Armario
+    </button>
+    <button class="nav-btn" data-screen="outfit">
+      <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8l-4-4h-3a1 1 0 01-2 0H8L4 8l3 3 1-1v10h8V10l1 1 3-3z"/></svg>
+      Outfit
+    </button>
+    <button class="nav-btn" data-screen="add" aria-label="Agregar prenda">
+      <span class="nav-add"><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg></span>
+    </button>
+    <button class="nav-btn" data-screen="inspo">
+      <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="9" rx="1.5"/><rect x="13" y="4" width="7" height="6" rx="1.5"/><rect x="4" y="15" width="7" height="5" rx="1.5"/><rect x="13" y="12" width="7" height="8" rx="1.5"/></svg>
+      Inspo
+    </button>
+    <button class="nav-btn" data-screen="stats">
+      <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M12 20V4M20 20v-7"/></svg>
+      Stats
+    </button>
+  </nav>
+
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="sheet-handle"></div><div id="sheetBody"></div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <input type="file" accept="application/json,.json" id="importInput" class="visually-hidden">
+</div>
+
+<script>
+'use strict';
+/* =========================================================
+   Helpers
+   ========================================================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => 'id_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const clamp01 = v => Math.max(0, Math.min(1, v));
+const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+const pad = n => String(n).padStart(2, '0');
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const rnd = arr => arr[Math.floor(Math.random() * arr.length)];
+const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+function fmtDate(iso){
+  if(!iso) return '';
+  const d = new Date(iso.length <= 10 ? iso + 'T12:00:00' : iso);
+  return d.toLocaleDateString('es-AR', { day:'numeric', month:'short' });
+}
+function daysSince(iso){
+  if(!iso) return Infinity;
+  const [y, m, d] = iso.split('-').map(Number);
+  const then = new Date(y, m - 1, d);
+  const now = new Date(); now.setHours(0, 0, 0, 0);
+  return Math.round((now - then) / 86400000);
+}
+const money = n => '$' + Math.round(n).toLocaleString('es-AR');
+function hashStr(s){ let h = 2166136261; for(let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967295; }
+
+/* =========================================================
+   Constantes de dominio
+   ========================================================= */
+const CATS = { top:'Parte de arriba', bottom:'Parte de abajo', onepiece:'Vestido / enterito', shoes:'Calzado', outerwear:'Abrigo', accessory:'Accesorio' };
+const CAT_SHORT = { top:'Arriba', bottom:'Abajo', onepiece:'Vestido', shoes:'Calzado', outerwear:'Abrigo', accessory:'Accesorio' };
+const CAT_DEFAULT_NAME = { top:'Top', bottom:'Pantalón', onepiece:'Vestido', shoes:'Calzado', outerwear:'Abrigo', accessory:'Accesorio' };
+const CAT_ORDER = ['outerwear', 'top', 'onepiece', 'bottom', 'shoes', 'accessory'];
+const FACE_CATS = ['top', 'onepiece', 'outerwear'];
+const SEASONS = { todo:'Todo el año', verano:'Verano', entretiempo:'Entretiempo', invierno:'Invierno', cualquiera:'Cualquier clima' };
+const OCCASIONS = { casual:'Casual', trabajo:'Trabajo', formal:'Formal', noche:'Noche', deporte:'Deporte' };
+const HARMONY_MODES = { auto:'Auto', neutral:'Neutros + acento', mono:'Monocromo', analog:'Análogo', complement:'Complementario' };
+
+const NAMED_COLORS = [
+  ['Negro','#1C1C1C'],['Gris oscuro','#4A4A4A'],['Gris','#8A8A88'],['Gris claro','#C9C9C6'],['Blanco','#F5F5F2'],['Crema','#EFE6D2'],['Beige','#D8C3A5'],
+  ['Camel','#B8865B'],['Marrón','#6B4430'],['Chocolate','#3E2A20'],['Azul marino','#1F2A44'],['Azul','#2F5DA8'],['Jean','#4F6D8F'],['Celeste','#9EC5E8'],
+  ['Petróleo','#1F5560'],['Turquesa','#3FB8AF'],['Verde bosque','#2F4F3A'],['Verde','#3E8E5A'],['Verde oliva','#6B6B3A'],['Verde salvia','#9CB59A'],['Verde menta','#A8D5BA'],
+  ['Bordó','#6D1F2A'],['Rojo','#C0302B'],['Terracota','#B5583A'],['Coral','#F08070'],['Naranja','#E07A2E'],['Mostaza','#C9A227'],['Amarillo','#F2D04B'],
+  ['Rosa','#E8A0B4'],['Rosa viejo','#C48E8E'],['Fucsia','#D6337F'],['Lila','#B9A3D0'],['Violeta','#6B3FA0'],['Dorado','#C9A54A'],['Plateado','#BFC1C2'],
+];
+const COLOR_SYNONYMS = {
+  denim:'Jean', jean:'Jean', bordo:'Bordó', burdeos:'Bordó', vino:'Bordó', granate:'Bordó', cafe:'Marrón', marron:'Marrón',
+  morado:'Violeta', purpura:'Violeta', lavanda:'Lila', marino:'Azul marino', navy:'Azul marino', oliva:'Verde oliva', militar:'Verde oliva',
+  caqui:'Verde oliva', kaki:'Verde oliva', khaki:'Beige', arena:'Beige', nude:'Beige', hueso:'Crema', marfil:'Crema', natural:'Crema', crudo:'Crema',
+  plata:'Plateado', oro:'Dorado', salmon:'Coral', cobre:'Terracota', ladrillo:'Terracota', carbon:'Gris oscuro', topo:'Gris oscuro',
+  black:'Negro', white:'Blanco', grey:'Gris', gray:'Gris', red:'Rojo', blue:'Azul', green:'Verde', pink:'Rosa', brown:'Marrón',
+};
+
+const PERSONAL_PALETTES = {
+  primavera:{ name:'Primavera', desc:'Cálida y luminosa', colors:['#F4A28C','#FFCBA4','#F2C84B','#8DC26F','#3FB8AF','#D9B48F','#F3E5C8','#FFF8E7','#79B4D9'] },
+  verano:   { name:'Verano',    desc:'Fría y suave',      colors:['#D8A7B1','#B7A6D6','#8FA3BF','#C9CCD1','#B48EAD','#A7C7E7','#9CB59A','#F2EEE9','#3E4E6C'] },
+  otono:    { name:'Otoño',     desc:'Cálida y profunda', colors:['#C2643C','#C9A227','#6B6B3A','#B8865B','#5A3825','#2F4F3A','#9C4A2F','#EFE2C4','#1F5560'] },
+  invierno: { name:'Invierno',  desc:'Fría e intensa',    colors:['#111111','#FFFFFF','#C21E3A','#2546B8','#0F7A5A','#D6337F','#3A3A3C','#1B2440','#5B2A86'] },
+};
+
+const AESTHETICS = [
+  { id:'ae_oldmoney', name:'Old money',     desc:'Quiet luxury, clásico y pulido',     palette:['#1F2A44','#EFE6D2','#B8865B','#F5F5F2','#5A3825'] },
+  { id:'ae_minimal',  name:'Minimal',       desc:'Líneas limpias, blanco y negro',     palette:['#1C1C1C','#F5F5F2','#8A8A88','#D8C3A5'] },
+  { id:'ae_street',   name:'Streetwear',    desc:'Urbano, oversize, un acento fuerte', palette:['#1C1C1C','#F5F5F2','#8A8A88','#4B5320','#C0302B'] },
+  { id:'ae_academia', name:'Dark academia', desc:'Tweed, bordó y verdes profundos',    palette:['#5A3825','#6D1F2A','#2F4F3A','#D8C3A5','#1C1C1C'] },
+  { id:'ae_clean',    name:'Clean girl',    desc:'Cremas suaves y frescos',            palette:['#EFE6D2','#D8C3A5','#F5F5F2','#E8C4C4','#C9C9C6'] },
+  { id:'ae_y2k',      name:'Y2K',           desc:'Pastel, brillo y nostalgia 2000',    palette:['#F4A6C6','#A7C7E7','#C8B6E2','#BFC1C2','#F5F5F2'] },
+  { id:'ae_boho',     name:'Boho',          desc:'Tierra, texturas y calidez',         palette:['#B5583A','#C9A227','#EFE6D2','#6B6B3A','#6B4430'] },
+  { id:'ae_coastal',  name:'Coastal',       desc:'Lino, azul y arena',                 palette:['#F5F5F2','#1F2A44','#9EC5E8','#D8C3A5','#4F6D8F'] },
+];
+
+const DEMO_ITEMS = [
+  ['Remera blanca básica','top','#F5F5F2','todo',['casual']],
+  ['Camisa celeste','top','#9EC5E8','todo',['trabajo','casual']],
+  ['Sweater camel','top','#B8865B','invierno',['casual','trabajo']],
+  ['Remera negra','top','#1C1C1C','todo',['casual','noche']],
+  ['Blusa rosa viejo','top','#C48E8E','entretiempo',['trabajo','noche']],
+  ['Jean azul','bottom','#4F6D8F','todo',['casual']],
+  ['Pantalón sastrero negro','bottom','#1C1C1C','todo',['trabajo','formal','noche']],
+  ['Pantalón de lino beige','bottom','#D8C3A5','verano',['casual','trabajo']],
+  ['Pollera verde oliva','bottom','#6B6B3A','entretiempo',['casual']],
+  ['Vestido bordó','onepiece','#6D1F2A','entretiempo',['noche','formal']],
+  ['Zapatillas blancas','shoes','#F5F5F2','todo',['casual','deporte']],
+  ['Botas marrones','shoes','#6B4430','invierno',['casual','trabajo']],
+  ['Mocasines negros','shoes','#1C1C1C','todo',['trabajo','formal']],
+  ['Trench beige','outerwear','#D8C3A5','entretiempo',['trabajo','casual']],
+  ['Campera de jean','outerwear','#4F6D8F','entretiempo',['casual']],
+  ['Tapado azul marino','outerwear','#1F2A44','invierno',['trabajo','formal']],
+  ['Cartera negra','accessory','#1C1C1C','todo',[]],
+  ['Pañuelo terracota','accessory','#B5583A','todo',[]],
+];
+
+const SHAPES = {
+  top:'M23 9 L12 13 L4 24 L12 31 L17 27 L17 56 L47 56 L47 27 L52 31 L60 24 L52 13 L41 9 C39 13.5 35.5 15.5 32 15.5 C28.5 15.5 25 13.5 23 9 Z',
+  bottom:'M17 7 L47 7 L50 57 L37 57 L32 25 L27 57 L14 57 Z',
+  onepiece:'M25 5 L28 5 L29 12 L35 12 L36 5 L39 5 L40 17 L45 25 L53 58 L11 58 L19 25 L24 17 Z',
+  shoes:'M5 44 C5 36 8 31 13 31 L24 31 C27 36 33 38 42 39 C52 40 59 43 59 49 L59 53 L5 53 Z',
+  outerwear:'M22 6 L12 11 L5 50 L13 52 L17 28 L17 58 L31 58 L31 20 Z M42 6 L52 11 L59 50 L51 52 L47 28 L47 58 L33 58 L33 20 Z',
+  accessory:'M13 24 L51 24 L55 57 L9 57 Z',
+};
+const ICONS = {
+  lock:'<svg viewBox="0 0 24 24" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+  unlock:'<svg viewBox="0 0 24 24" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/></svg>',
+  swap:'<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg>',
+  none:'<svg viewBox="0 0 24 24" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/></svg>',
+};
+const WICONS = {
+  sun:'<svg viewBox="0 0 24 24" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  cloud:'<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 7 18z"/></svg>',
+  rain:'<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 7 15z"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/></svg>',
+  snow:'<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 7 15z"/><path d="M8 19h.01M12 21h.01M16 19h.01"/></svg>',
+  storm:'<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 7 15z"/><path d="M12 15l-2 4h4l-2 4"/></svg>',
+  fog:'<svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M4 9h16M6 13h12M4 17h16"/></svg>',
+};
+
+/* =========================================================
+   Estado + persistencia (IndexedDB, con fallback)
+   ========================================================= */
+const state = { items:[], inspos:[], looks:[], history:[], profile:{ palette:null, location:null } };
+const ui = {
+  filter:'all', search:'', sort:'recent',
+  editingId:null, pendingPhoto:null, pendingHex:null, detected:[], occasions:new Set(),
+  harmony:'auto', inspoId:null, locked:new Set(),
+  outfits:[], outfitIdx:0, current:null, ctx:null, outfitError:null, autoGenerated:false, seed:0, tried:{},
+  weather:null, weatherStatus:'idle', sheet:null, quiz:[],
+};
+
+const Store = (() => {
+  let dbp = null;
+  function open(){
+    if(dbp) return dbp;
+    dbp = new Promise((resolve, reject) => {
+      if(!('indexedDB' in window) || location.protocol === 'file:') return reject(new Error('sin indexedDB'));
+      const timer = setTimeout(() => reject(new Error('indexedDB timeout')), 1200);
+      try{
+        const req = indexedDB.open('armario-virtual', 1);
+        req.onupgradeneeded = () => req.result.createObjectStore('kv');
+        req.onsuccess = () => { clearTimeout(timer); resolve(req.result); };
+        req.onerror = () => { clearTimeout(timer); reject(req.error); };
+        req.onblocked = () => { clearTimeout(timer); reject(new Error('blocked')); };
+      }catch(e){ clearTimeout(timer); reject(e); }
+    });
+    return dbp;
+  }
+  async function get(key){
+    try{
+      const db = await open();
+      return await new Promise((res, rej) => {
+        const r = db.transaction('kv', 'readonly').objectStore('kv').get(key);
+        r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+      });
+    }catch(e){
+      try{ const v = localStorage.getItem('armario_' + key); return v ? JSON.parse(v) : undefined; }catch(e2){ return undefined; }
+    }
+  }
+  async function set(key, val){
+    try{
+      const db = await open();
+      await new Promise((res, rej) => {
+        const tx = db.transaction('kv', 'readwrite');
+        tx.objectStore('kv').put(val, key);
+        tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error);
+      });
+    }catch(e){
+      try{ localStorage.setItem('armario_' + key, JSON.stringify(val)); }
+      catch(e2){ toast('No hay espacio para guardar. Exportá un backup y borrá algunas fotos.'); }
+    }
+  }
+  return { get, set };
+})();
+function persist(...keys){ keys.forEach(k => Store.set(k, state[k])); }
+
+/* =========================================================
+   Color: conversiones, distancia perceptual, armonías
+   ========================================================= */
+function hexToRgb(h){
+  h = String(h || '#000').replace('#', '');
+  if(h.length === 3) h = h.split('').map(c => c + c).join('');
+  const n = parseInt(h, 16) || 0;
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+const rgbToHex = rgb => '#' + rgb.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('').toUpperCase();
+function rgbToHsl([r, g, b]){
+  r /= 255; g /= 255; b /= 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b);
+  let h = 0, s = 0; const l = (max + min) / 2;
+  if(max !== min){
+    const d = max - min;
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    if(max === r) h = (g - b) / d + (g < b ? 6 : 0);
+    else if(max === g) h = (b - r) / d + 2;
+    else h = (r - g) / d + 4;
+    h *= 60;
+  }
+  return [h, s, l];
+}
+function rgbToLab(rgb){
+  const [r, g, b] = rgb.map(v => { v /= 255; return v > 0.04045 ? Math.pow((v + 0.055) / 1.055, 2.4) : v / 12.92; });
+  let x = (r * 0.4124 + g * 0.3576 + b * 0.1805) / 0.95047;
+  let y = (r * 0.2126 + g * 0.7152 + b * 0.0722);
+  let z = (r * 0.0193 + g * 0.1192 + b * 0.9505) / 1.08883;
+  const f = t => t > 0.008856 ? Math.cbrt(t) : (7.787 * t + 16 / 116);
+  x = f(x); y = f(y); z = f(z);
+  return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
+}
+const _lab = new Map(), _hsl = new Map();
+function lab(hex){ if(!_lab.has(hex)) _lab.set(hex, rgbToLab(hexToRgb(hex))); return _lab.get(hex); }
+function hsl(hex){ if(!_hsl.has(hex)) _hsl.set(hex, rgbToHsl(hexToRgb(hex))); return _hsl.get(hex); }
+function dE(a, b){ const x = lab(a), y = lab(b); return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]); }
+const hueDist = (a, b) => { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; };
+const minDE = (hex, list) => list.length ? Math.min(...list.map(c => dE(hex, c))) : 999;
+
+const _names = new Map();
+function colorName(hex){
+  if(_names.has(hex)) return _names.get(hex);
+  let best = 'Color', bd = Infinity;
+  for(const [n, h] of NAMED_COLORS){ const d = dE(hex, h); if(d < bd){ bd = d; best = n; } }
+  _names.set(hex, best);
+  return best;
+}
+function nameToHex(text){
+  const t = norm(text); if(!t) return null;
+  const entries = [
+    ...NAMED_COLORS.map(([n, h]) => [norm(n), h]),
+    ...Object.entries(COLOR_SYNONYMS).map(([k, n]) => [k, NAMED_COLORS.find(c => c[0] === n)[1]]),
+  ].sort((a, b) => b[0].length - a[0].length);
+  const m = entries.find(([k]) => t.includes(k));
+  return m ? m[1] : null;
+}
+/** Neutros "de moda": negro, blanco, grises, beige/camel/crema, marrones, azul marino, jean y oliva apagado */
+function isNeutral(hex){
+  const [h, s, l] = hsl(hex);
+  if(s < 0.14 || l < 0.12 || l > 0.94) return true;
+  if(h >= 20 && h <= 50 && s < 0.56 && l > 0.35) return true;   // beige, camel, crema
+  if(h >= 10 && h <= 40 && l < 0.4 && s < 0.6) return true;     // marrones
+  if(h >= 200 && h <= 235 && l < 0.3) return true;              // azul marino
+  if(h >= 200 && h <= 225 && s < 0.4 && l < 0.58) return true;  // jean
+  if(h >= 45 && h <= 85 && s < 0.4 && l < 0.5) return true;     // oliva / caqui
+  return false;
+}
+const conic = pal => `conic-gradient(${pal.map((c, i) => `${c} ${i / pal.length * 360}deg ${(i + 1) / pal.length * 360}deg`).join(',')})`;
+
+function analyzeHarmony(hexes){
+  if(!hexes.length) return { score:0.5, key:'free', label:'—', desc:'' };
+  const cols = hexes.map(h => ({ h, hsl:hsl(h), n:isNeutral(h) }));
+  const chroma = cols.filter(c => !c.n);
+  const ls = cols.map(c => c.hsl[2]);
+  const lRange = Math.max(...ls) - Math.min(...ls);
+  const contrast = lRange > 0.25 ? 0.05 : (lRange < 0.08 && cols.length > 2 ? -0.05 : 0);
+  const groups = [];
+  chroma.forEach(c => {
+    const g = groups.find(g => hueDist(g.hue, c.hsl[0]) <= 20);
+    if(g) g.n++; else groups.push({ hue:c.hsl[0], n:1, hex:c.h });
+  });
+  let r;
+  if(!chroma.length) r = { score:0.84, key:'neutral', label:'Neutros', desc:'Paleta neutra: elegante y sin riesgo.' };
+  else if(groups.length === 1 && chroma.length === 1) r = { score:0.92, key:'neutral-accent', label:'Neutros + acento', desc:`Base neutra con un toque de ${colorName(chroma[0].h).toLowerCase()}.` };
+  else if(groups.length === 1) r = { score:0.9, key:'mono', label:'Monocromático', desc:'El mismo tono en distintas intensidades.' };
+  else {
+    const hues = groups.map(g => g.hue);
+    const dists = [];
+    for(let i = 0; i < hues.length; i++) for(let j = i + 1; j < hues.length; j++) dists.push(hueDist(hues[i], hues[j]));
+    const maxD = Math.max(...dists);
+    if(maxD <= 60) r = { score:0.86, key:'analog', label:'Análogo', desc:'Colores vecinos en el círculo cromático: armonía suave.' };
+    else if(groups.length === 2 && maxD >= 150) r = { score:0.8, key:'complement', label:'Complementario', desc:'Colores opuestos: contraste con intención.' };
+    else if(groups.length === 2 && maxD >= 115) r = { score:0.72, key:'split', label:'Complementario dividido', desc:'Contraste suave entre tonos casi opuestos.' };
+    else if(groups.length === 3 && dists.every(d => d >= 95 && d <= 145)) r = { score:0.68, key:'triad', label:'Tríada', desc:'Tres colores equidistantes: audaz pero equilibrado.' };
+    else r = { score:0.4, key:'free', label:'Contraste libre', desc:'Varios colores compitiendo entre sí.' };
+    if(groups.length >= 3) r.score -= 0.07 * (groups.length - 2);
+    const loud = chroma.filter(c => c.hsl[1] > 0.55 && c.hsl[2] > 0.25 && c.hsl[2] < 0.8).length;
+    if(loud >= 3) r.score -= 0.08;
+  }
+  r.score = clamp01(r.score + contrast);
+  return r;
+}
+function harmonyMatchesMode(key, mode){
+  return ({
+    neutral:['neutral', 'neutral-accent'],
+    mono:['mono'],
+    analog:['analog', 'mono'],
+    complement:['complement', 'split'],
+  }[mode] || []).includes(key);
+}
+function personalPalette(){ return state.profile.palette ? PERSONAL_PALETTES[state.profile.palette] : null; }
+function itemPersonalScore(item){
+  const pal = personalPalette(); if(!pal) return null;
+  return clamp01(1 - minDE(item.hex, pal.colors) / 45);
+}
+function personalScore(items){
+  const face = items.filter(i => FACE_CATS.includes(i.category));
+  if(!personalPalette() || !face.length) return null;
+  return avg(face.map(itemPersonalScore));
+}
+function inspoScore(hexes, palette){
+  if(!palette || !palette.length || !hexes.length) return null;
+  const sims = hexes.map(h => clamp01(1 - minDE(h, palette) / 40));
+  const cover = palette.slice(0, 3).map(p => clamp01(1 - minDE(p, hexes) / 40));
+  return 0.6 * avg(sims) + 0.4 * avg(cover);
+}
+
+/* =========================================================
+   Imágenes: compresión + extracción de color (k-means)
+   ========================================================= */
+function readFile(file){
+  return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(r.error); r.readAsDataURL(file); });
+}
+function loadImage(src, cross = false){
+  return new Promise((res, rej) => {
+    const img = new Image();
+    if(cross) img.crossOrigin = 'anonymous';
+    img.onload = () => res(img);
+    img.onerror = () => rej(new Error('No se pudo cargar la imagen'));
+    img.src = src;
+  });
+}
+async function compress(src, max = 900, q = 0.82, cross = false){
+  const img = await loadImage(src, cross);
+  const s = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(img.naturalWidth * s));
+  c.height = Math.max(1, Math.round(img.naturalHeight * s));
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+  ctx.drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', q); // lanza error si la imagen es de otro dominio sin CORS
+}
+function samplePixels(img, size = 80){
+  const s = size / Math.max(img.naturalWidth, img.naturalHeight);
+  const w = Math.max(1, Math.round(img.naturalWidth * s)), h = Math.max(1, Math.round(img.naturalHeight * s));
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const ctx = c.getContext('2d', { willReadFrequently:true });
+  ctx.drawImage(img, 0, 0, w, h);
+  return { w, h, data:ctx.getImageData(0, 0, w, h).data };
+}
+const dist2 = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2;
+function kmeans(points, k, weights = null, iters = 10){
+  if(!points.length) return [];
+  k = Math.min(k, points.length);
+  const centers = [points[Math.floor(points.length / 2)].slice()];
+  while(centers.length < k){
+    let best = -1, bi = 0;
+    for(let i = 0; i < points.length; i += 2){
+      let md = Infinity;
+      for(const c of centers){ const d = dist2(points[i], c); if(d < md) md = d; }
+      if(md > best){ best = md; bi = i; }
+    }
+    centers.push(points[bi].slice());
+  }
+  const assign = new Array(points.length).fill(0);
+  for(let it = 0; it < iters; it++){
+    const sums = centers.map(() => [0, 0, 0, 0]);
+    for(let i = 0; i < points.length; i++){
+      let md = Infinity, mi = 0;
+      for(let j = 0; j < centers.length; j++){ const d = dist2(points[i], centers[j]); if(d < md){ md = d; mi = j; } }
+      assign[i] = mi;
+      const w = weights ? weights[i] : 1, s = sums[mi];
+      s[0] += points[i][0] * w; s[1] += points[i][1] * w; s[2] += points[i][2] * w; s[3] += w;
+    }
+    sums.forEach((s, j) => { if(s[3] > 0) centers[j] = [s[0] / s[3], s[1] / s[3], s[2] / s[3]]; });
+  }
+  const counts = centers.map(() => 0);
+  assign.forEach((a, i) => counts[a] += weights ? weights[i] : 1);
+  const total = counts.reduce((a, b) => a + b, 0) || 1;
+  return centers.map((c, j) => ({ hex:rgbToHex(c), share:counts[j] / total })).sort((a, b) => b.share - a.share);
+}
+function dedupeHexes(hexes, thr){ const out = []; for(const h of hexes){ if(!out.some(o => dE(o, h) < thr)) out.push(h); } return out; }
+
+/** Color de una prenda: prioriza el centro de la foto y descarta el fondo */
+function extractGarmentColors(img){
+  const { w, h, data } = samplePixels(img, 90);
+  const border = [], center = [];
+  for(let y = 0; y < h; y++) for(let x = 0; x < w; x++){
+    const i = (y * w + x) * 4;
+    if(data[i + 3] < 128) continue;
+    const p = [data[i], data[i + 1], data[i + 2]];
+    if(x < w * 0.08 || x > w * 0.92 || y < h * 0.08 || y > h * 0.92) border.push(p);
+    if(x > w * 0.2 && x < w * 0.8 && y > h * 0.15 && y < h * 0.85) center.push(p);
+  }
+  const bg = border.length ? kmeans(border, 2)[0] : null;
+  const clusters = kmeans(center, 4).map(c => ({ ...c, isBg: !!(bg && bg.share > 0.45 && dE(c.hex, bg.hex) < 14) }));
+  const main = clusters.filter(c => !c.isBg && c.share > 0.07);
+  const rest = clusters.filter(c => !main.includes(c));
+  return dedupeHexes([...main, ...rest].map(c => c.hex), 10).slice(0, 4);
+}
+/** Paleta de una inspo: el centro pesa más que los bordes (suele ser fondo) */
+function extractPalette(img, n = 5){
+  const { w, h, data } = samplePixels(img, 90);
+  const pts = [], wts = [];
+  for(let y = 0; y < h; y++) for(let x = 0; x < w; x++){
+    const i = (y * w + x) * 4;
+    if(data[i + 3] < 128) continue;
+    pts.push([data[i], data[i + 1], data[i + 2]]);
+    const cx = Math.abs(x / w - 0.5), cy = Math.abs(y / h - 0.5);
+    wts.push(cx < 0.3 && cy < 0.35 ? 2 : (cx > 0.42 || cy > 0.44 ? 0.5 : 1));
+  }
+  const clusters = kmeans(pts, 8, wts, 12);
+  const merged = [];
+  clusters.forEach(c => {
+    const m = merged.find(x => dE(x.hex, c.hex) < 12);
+    if(m) m.share += c.share; else merged.push({ ...c });
+  });
+  // Si el borde es casi todo de un color (fondo/pared), ese color va al final de la paleta
+  const border = pts.filter((_, i) => wts[i] === 0.5);
+  const bg = border.length ? kmeans(border, 2)[0] : null;
+  const isBg = c => bg && bg.share > 0.6 && dE(c.hex, bg.hex) < 12;
+  return merged.filter(c => c.share > 0.03)
+    .sort((a, b) => (isBg(a) - isBg(b)) || (b.share - a.share))
+    .slice(0, n).map(c => c.hex);
+}
+
+/* =========================================================
+   Clima (Open-Meteo, sin API key)
+   ========================================================= */
+function wmo(code){
+  if(code === 0) return ['Despejado', 'sun'];
+  if(code <= 2) return ['Algo nublado', 'cloud'];
+  if(code === 3) return ['Nublado', 'cloud'];
+  if(code === 45 || code === 48) return ['Niebla', 'fog'];
+  if(code >= 51 && code <= 57) return ['Llovizna', 'rain'];
+  if(code >= 61 && code <= 67) return ['Lluvia', 'rain'];
+  if(code >= 71 && code <= 77) return ['Nieve', 'snow'];
+  if(code >= 80 && code <= 82) return ['Chaparrones', 'rain'];
+  if(code === 85 || code === 86) return ['Nieve', 'snow'];
+  if(code >= 95) return ['Tormenta', 'storm'];
+  return ['—', 'cloud'];
+}
+function isSouthern(){
+  const loc = state.profile.location;
+  if(loc) return loc.lat < 0;
+  const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+  return /Argentina|Montevideo|Santiago|Sao_Paulo|Asuncion|La_Paz|Lima|Australia|Johannesburg|Auckland/.test(tz);
+}
+function monthSeason(){
+  const m = new Date().getMonth(); // 0-11
+  const south = isSouthern();
+  const n = (m === 11 || m <= 1) ? 'invierno' : (m >= 5 && m <= 7) ? 'verano' : 'entretiempo';
+  if(!south) return n;
+  return n === 'invierno' ? 'verano' : n === 'verano' ? 'invierno' : 'entretiempo';
+}
+function weatherInfo(w){
+  const eff = (w.feels + (w.max + w.min) / 2) / 2;
+  const [, kind] = wmo(w.code);
+  const rain = ['rain', 'storm', 'snow'].includes(kind) || (w.rainProb ?? 0) >= 50;
+  const season = eff >= 23 ? 'verano' : eff >= 14 ? 'entretiempo' : 'invierno';
+  const needOuter = eff < 18 || rain || (w.max - w.min >= 10 && w.min < 14);
+  const tips = [];
+  if(eff < 8) tips.push('Mucho frío: capas + abrigo');
+  else if(eff < 14) tips.push('Fresco: sumá abrigo');
+  else if(eff >= 28) tips.push('Calor: telas livianas y colores claros');
+  if(rain) tips.push('Posible lluvia: evitá gamuza');
+  if(w.max - w.min >= 10) tips.push('Amplitud térmica: vestite en capas');
+  if(w.wind >= 30) tips.push('Viento fuerte: algo que abrigue el cuello');
+  if(w.uv != null && w.uv >= 7) tips.push('UV alto: lentes y gorra');
+  return { eff, rain, season, needOuter, tips };
+}
+async function fetchWeather(lat, lon){
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
+    `&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m` +
+    `&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max&timezone=auto&forecast_days=1`;
+  const r = await fetch(url);
+  if(!r.ok) throw new Error('clima ' + r.status);
+  const j = await r.json();
+  return {
+    temp:j.current.temperature_2m, feels:j.current.apparent_temperature, code:j.current.weather_code, wind:j.current.wind_speed_10m,
+    max:j.daily.temperature_2m_max[0], min:j.daily.temperature_2m_min[0],
+    rainProb:(j.daily.precipitation_probability_max || [0])[0] ?? 0, uv:(j.daily.uv_index_max || [null])[0], at:Date.now(),
+  };
+}
+async function geocode(name){
+  const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}&count=1&language=es&format=json`);
+  const j = await r.json();
+  const g = j.results && j.results[0];
+  if(!g) return null;
+  return { lat:g.latitude, lon:g.longitude, name:[g.name, g.admin1 || g.country].filter(Boolean).join(', ') };
+}
+function getPosition(){
+  return new Promise((res, rej) => {
+    if(!navigator.geolocation) return rej(new Error('sin geolocalización'));
+    navigator.geolocation.getCurrentPosition(p => res({ lat:p.coords.latitude, lon:p.coords.longitude }), rej, { timeout:10000, maximumAge:1800000 });
+  });
+}
+async function refreshWeather(force = false){
+  const loc = state.profile.location;
+  if(!loc){ ui.weather = null; renderWeather(); return; }
+  const key = `${loc.lat.toFixed(2)},${loc.lon.toFixed(2)}`;
+  if(!force){
+    try{
+      const c = JSON.parse(localStorage.getItem('armario_weather') || 'null');
+      if(c && c.key === key && Date.now() - c.data.at < 30 * 60 * 1000){ ui.weather = c.data; ui.weatherStatus = 'ok'; renderWeather(); return; }
+    }catch(e){}
+  }
+  if(ui.weatherStatus === 'loading') return;
+  ui.weatherStatus = 'loading'; renderWeather();
+  try{
+    ui.weather = await fetchWeather(loc.lat, loc.lon);
+    ui.weatherStatus = 'ok';
+    try{ localStorage.setItem('armario_weather', JSON.stringify({ key, data:ui.weather })); }catch(e){}
+    if(ui.autoGenerated && currentScreen() === 'outfit' && $('#outfitSeason').value === 'auto') runGenerator(true);
+  }catch(e){
+    ui.weatherStatus = 'error';
+  }
+  renderWeather(); renderPinSuggestions();
+}
+
+/* =========================================================
+   Motor de outfits
+   ========================================================= */
+function seasonFit(item, target){
+  if(target === 'cualquiera' || item.season === 'todo' || item.season === target) return 1;
+  if(target === 'entretiempo' || item.season === 'entretiempo') return 0.5;
+  return 0;
+}
+function occasionFit(item, occ){
+  if(occ === 'any') return 1;
+  if(!item.occasions || !item.occasions.length) return 0.7;
+  return item.occasions.includes(occ) ? 1 : 0;
+}
+function freshness(item){
+  const d = daysSince(item.lastUsed);
+  return d < 1 ? 0.2 : d < 3 ? 0.5 : d < 7 ? 0.8 : 1;
+}
+function getInspo(id){ return id ? (AESTHETICS.find(a => a.id === id) || state.inspos.find(i => i.id === id) || null) : null; }
+
+function buildContext(){
+  const sel = $('#outfitSeason').value;
+  let season = sel, source = 'manual', needOuter = sel === 'invierno', info = null;
+  if(sel === 'auto'){
+    if(ui.weather){ info = weatherInfo(ui.weather); season = info.season; needOuter = info.needOuter; source = 'weather'; }
+    else { season = monthSeason(); needOuter = season === 'invierno'; source = 'month'; }
+  }
+  const inspo = getInspo(ui.inspoId);
+  return { season, source, needOuter, info, occasion:$('#outfitOccasion').value, harmony:ui.harmony, inspo, palette:inspo ? inspo.palette : null };
+}
+function comboKey(items){ return items.map(i => i.id).sort().join('|'); }
+function scoreOutfit(items, ctx){
+  const hexes = items.map(i => i.hex).filter(Boolean);
+  const harmony = analyzeHarmony(hexes);
+  let hScore = harmony.score;
+  if(ctx.harmony !== 'auto') hScore = harmonyMatchesMode(harmony.key, ctx.harmony) ? Math.min(1, hScore + 0.25) : hScore * 0.45;
+  const insp = ctx.palette ? inspoScore(hexes, ctx.palette) : null;
+  const pers = personalScore(items);
+  const weather = avg(items.map(i => seasonFit(i, ctx.season)));
+  const occ = avg(items.map(i => occasionFit(i, ctx.occasion)));
+  const fresh = avg(items.map(freshness));
+  const w = { h:0.42, i:0, p:0, wt:0.18, o:0.12, f:0.12 };
+  if(insp !== null) Object.assign(w, { h:0.25, i:0.4, wt:0.13, o:0.08, f:0.07 });
+  if(pers !== null) w.p = 0.1;
+  const sum = w.h * hScore + w.i * (insp ?? 0) + w.p * (pers ?? 0) + w.wt * weather + w.o * occ + w.f * fresh;
+  let base = sum / (w.h + w.i + w.p + w.wt + w.o + w.f);
+  if(!items.some(i => i.category === 'shoes')) base -= 0.04;
+  const key = comboKey(items);
+  return { items, harmony, insp, pers, weather, fresh, base, total:base + hashStr(key + ui.seed) * 0.07, key };
+}
+function usablePool(ctx){
+  return state.items.filter(i => ui.locked.has(i.id) || (seasonFit(i, ctx.season) > 0 && occasionFit(i, ctx.occasion) > 0));
+}
+function generateOutfits(){
+  const ctx = buildContext();
+  const usable = usablePool(ctx);
+  const lockedItems = state.items.filter(i => ui.locked.has(i.id));
+  const lockedBy = cat => lockedItems.filter(i => i.category === cat);
+  const pick = cat => lockedBy(cat).length ? lockedBy(cat).slice(0, 1) : usable.filter(i => i.category === cat);
+
+  const lockedOne = lockedBy('onepiece').length > 0;
+  const lockedSep = lockedBy('top').length > 0 || lockedBy('bottom').length > 0;
+  const bases = [];
+  if(!lockedOne){ const tops = pick('top'), bottoms = pick('bottom'); tops.forEach(t => bottoms.forEach(b => bases.push([t, b]))); }
+  if(!lockedSep){ pick('onepiece').forEach(o => bases.push([o])); }
+  if(!bases.length){
+    return { ctx, error:`Me faltan prendas para "${SEASONS[ctx.season].toLowerCase()}"${ctx.occasion !== 'any' ? ' / ' + OCCASIONS[ctx.occasion].toLowerCase() : ''}: necesito al menos una parte de arriba y una de abajo (o un vestido). Probá con otro clima u ocasión, o sumá prendas.` };
+  }
+  const shoes = pick('shoes'); const shoeOpts = shoes.length ? shoes : [null];
+  const outers = pick('outerwear');
+  let outerOpts = [null];
+  if(lockedBy('outerwear').length) outerOpts = outers;
+  else if(ctx.needOuter && outers.length) outerOpts = outers;
+  else if(outers.length && ctx.season !== 'verano') outerOpts = [null, ...outers];
+
+  const combos = [];
+  const make = (b, s, o) => [...b, s, o].filter(Boolean);
+  const total = bases.length * shoeOpts.length * outerOpts.length;
+  if(total <= 3000){ for(const b of bases) for(const s of shoeOpts) for(const o of outerOpts) combos.push(make(b, s, o)); }
+  else { for(let n = 0; n < 2500; n++) combos.push(make(rnd(bases), rnd(shoeOpts), rnd(outerOpts))); }
+
+  const seen = new Set();
+  const scored = combos.map(c => scoreOutfit(c, ctx)).filter(s => !seen.has(s.key) && seen.add(s.key)).sort((a, b) => b.total - a.total);
+
+  // Diversidad: que "otra opción" no repita casi las mismas prendas
+  const pool = scored.slice(0, 200), chosen = [];
+  while(chosen.length < 12 && pool.length){
+    let bi = 0, bv = -Infinity;
+    pool.forEach((s, i) => {
+      const overlap = chosen.reduce((m, c) => Math.max(m, s.items.filter(x => c.items.includes(x)).length / s.items.length), 0);
+      const v = s.total - overlap * 0.12;
+      if(v > bv){ bv = v; bi = i; }
+    });
+    chosen.push(pool.splice(bi, 1)[0]);
+  }
+  // Accesorio: se suma sólo si mejora (o si está fijado)
+  const accs = pick('accessory'), forcedAcc = lockedBy('accessory')[0];
+  const final = chosen.map(s => {
+    if(forcedAcc) return scoreOutfit([...s.items, forcedAcc], ctx);
+    let best = s;
+    for(const a of accs){ const t = scoreOutfit([...s.items, a], ctx); if(t.base > best.base + 0.004) best = t; }
+    return best;
+  });
+  return { ctx, list:final };
+}
+function runGenerator(auto = false){
+  if(!state.items.length){ ui.current = null; ui.outfits = []; ui.outfitError = null; renderOutfit(); return; }
+  ui.seed = Math.random(); ui.tried = {};
+  const res = generateOutfits();
+  ui.ctx = res.ctx;
+  if(res.error){ ui.outfitError = res.error; ui.current = null; ui.outfits = []; }
+  else { ui.outfitError = null; ui.outfits = res.list; ui.outfitIdx = 0; ui.current = res.list[0]; }
+  ui.autoGenerated = auto;
+  renderOutfit();
+}
+function swapSlot(id){
+  const cur = ui.current; if(!cur) return;
+  const ctx = ui.ctx || buildContext();
+  const it = cur.items.find(i => i.id === id); if(!it) return;
+  const others = cur.items.filter(i => i.id !== id);
+  const tried = ui.tried[it.category] = ui.tried[it.category] || new Set([it.id]);
+  tried.add(it.id);
+  const cands = usablePool(ctx).filter(i => i.category === it.category && i.id !== it.id && !ui.locked.has(i.id));
+  if(!cands.length){ toast(`No tengo otra opción de ${CAT_SHORT[it.category].toLowerCase()} para este clima/ocasión`); return; }
+  let ranked = cands.map(c => scoreOutfit([...others, c], ctx)).sort((a, b) => b.base - a.base);
+  let next = ranked.find(r => !tried.has(r.items[r.items.length - 1].id));
+  if(!next){ tried.clear(); tried.add(it.id); next = ranked[0]; }
+  tried.add(next.items[next.items.length - 1].id);
+  ui.current = next;
+  ui.outfits[ui.outfitIdx] = next;
+  ui.autoGenerated = false;
+  renderOutfit();
+}
+function sortByCat(items){ return [...items].sort((a, b) => CAT_ORDER.indexOf(a.category) - CAT_ORDER.indexOf(b.category)); }
+
+/* =========================================================
+   Render: piezas comunes
+   ========================================================= */
+function shapeSvg(cat, hex){
+  const fill = hex || '#CBB89D';
+  const handle = cat === 'accessory' ? `<path d="M23 24 C23 11 41 11 41 24" fill="none" stroke="${fill}" stroke-width="3.5"/><path d="M23 24 C23 11 41 11 41 24" fill="none" stroke="rgba(36,31,28,.25)" stroke-width="1"/>` : '';
+  return `<svg viewBox="0 0 64 64" class="silhouette" aria-hidden="true">${handle}<path d="${SHAPES[cat] || SHAPES.top}" fill="${fill}" stroke="rgba(36,31,28,.3)" stroke-width="1.3" stroke-linejoin="round"/></svg>`;
+}
+function visual(item){ return item.photo ? `<img src="${item.photo}" alt="" loading="lazy">` : shapeSvg(item.category, item.hex); }
+function imgBox(item, extra = ''){ return `<div class="img ${item.photo ? '' : 'sil'}" ${extra}>${visual(item)}</div>`; }
+function miniItem(item){ return `<div class="mini" data-action="open-item" data-id="${item.id}">${imgBox(item)}<div class="mname">${esc(item.name)}</div></div>`; }
+function colorKey(hex){ const [h, , l] = hsl(hex); return isNeutral(hex) ? [0, -l] : [1, h]; }
+function sortByColor(list){ return [...list].sort((a, b) => { const ka = colorKey(a.hex), kb = colorKey(b.hex); return ka[0] - kb[0] || ka[1] - kb[1]; }); }
+function sortItems(list, mode){
+  if(mode === 'color') return sortByColor(list);
+  if(mode === 'used') return [...list].sort((a, b) => (b.usedCount || 0) - (a.usedCount || 0));
+  if(mode === 'unused') return [...list].sort((a, b) => (a.usedCount || 0) - (b.usedCount || 0) || (a.lastUsed || '').localeCompare(b.lastUsed || ''));
+  return [...list].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+}
+
+/* =========================================================
+   Pantalla: Armario
+   ========================================================= */
+function renderBadge(){
+  const n = state.items.length;
+  $('#itemCountBadge').textContent = n + (n === 1 ? ' prenda' : ' prendas');
+}
+function renderGrid(){
+  renderBadge();
+  const grid = $('#grid'), pal = $('#closetPalette');
+  $$('#chips .chip').forEach(c => c.classList.toggle('active', c.dataset.cat === ui.filter));
+  if(!state.items.length){
+    pal.style.display = 'none';
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1;">Tu armario está vacío.<br>Tocá <b>+</b> abajo para sumar tu primera prenda.<br><br><button class="ghost small" data-action="demo">Probar con prendas de ejemplo</button></div>`;
+    return;
+  }
+  pal.style.display = 'flex';
+  pal.innerHTML = sortByColor(state.items).map(i => `<span style="background:${i.hex}"></span>`).join('');
+  const q = norm(ui.search);
+  let list = state.items.filter(i => ui.filter === 'all' || i.category === ui.filter);
+  if(q) list = list.filter(i => norm([i.name, i.colorName, CATS[i.category], SEASONS[i.season], ...(i.occasions || []).map(o => OCCASIONS[o])].join(' ')).includes(q));
+  list = sortItems(list, ui.sort);
+  if(!list.length){
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1;">${q ? 'No encontré prendas con esa búsqueda.' : 'No hay prendas en esta categoría.'}</div>`;
+    return;
+  }
+  grid.innerHTML = list.map(item => `
+    <div class="tag" data-action="open-item" data-id="${item.id}">
+      ${imgBox(item)}
+      <div class="name">${esc(item.name)}</div>
+      <div class="meta"><span>${CAT_SHORT[item.category]}</span><span><i class="dot" style="background:${item.hex}"></i>${esc(item.colorName || '')}</span></div>
+      ${item.usedCount > 0 ? `<div class="used">usado ${item.usedCount}×${item.lastUsed ? ' · ' + fmtDate(item.lastUsed) : ''}</div>` : `<div class="used muted">0 usos</div>`}
+      ${ui.locked.has(item.id) ? '<span class="lock-badge">fijada</span>' : ''}
+    </div>`).join('');
+}
+
+/* Detalle de prenda */
+function bestMatches(it, n){
+  const targets = {
+    top:['bottom','shoes','outerwear'], bottom:['top','shoes','outerwear'], onepiece:['shoes','outerwear','accessory'],
+    shoes:['top','bottom','onepiece'], outerwear:['top','bottom','onepiece'], accessory:['top','bottom','onepiece'],
+  }[it.category] || [];
+  const clash = (a, b) => (a.season === 'verano' && b.season === 'invierno') || (a.season === 'invierno' && b.season === 'verano');
+  return state.items
+    .filter(o => o.id !== it.id && targets.includes(o.category))
+    .map(o => ({ item:o, score:analyzeHarmony([it.hex, o.hex]).score - (clash(it, o) ? 0.3 : 0) }))
+    .sort((a, b) => b.score - a.score).slice(0, n);
+}
+function openItem(id){
+  const it = state.items.find(i => i.id === id); if(!it) return;
+  const matches = bestMatches(it, 8);
+  const ps = itemPersonalScore(it), pal = personalPalette();
+  const persPill = (pal && FACE_CATS.includes(it.category))
+    ? (ps >= 0.6 ? `<span class="pill good">Favorece tu paleta ${pal.name}</span>` : `<span class="pill warn">Fuera de tu paleta ${pal.name}</span>`) : '';
+  const cpw = it.price ? money(it.price / Math.max(1, it.usedCount || 0)) : null;
+  openSheet('item:' + id, `
+    <div class="detail-img">${visual(it)}</div>
+    <h2 class="sheet-title">${esc(it.name)}</h2>
+    <div class="pills">
+      <span class="pill"><i class="dot" style="background:${it.hex}"></i>${esc(it.colorName)}</span>
+      <span class="pill">${CATS[it.category]}</span>
+      <span class="pill">${SEASONS[it.season]}</span>
+      ${(it.occasions || []).map(o => `<span class="pill">${OCCASIONS[o]}</span>`).join('')}
+      ${persPill}
+    </div>
+    <p class="detail-line">Usada <b>${it.usedCount || 0}×</b> · ${it.lastUsed ? 'última vez el ' + fmtDate(it.lastUsed) : 'todavía sin usar'}${cpw ? ` · <b>${cpw}</b> por uso` : ''}</p>
+    ${matches.length ? `<p class="section-label">Combina con</p><div class="mini-grid">${matches.map(m => miniItem(m.item)).join('')}</div>` : ''}
+    <button class="accent" data-action="item-outfit" data-id="${id}">Armar outfit con esta prenda</button>
+    <div class="btn-row" style="margin-top:10px">
+      <button class="ghost" data-action="item-worn" data-id="${id}">Usada hoy</button>
+      <button class="ghost" data-action="item-edit" data-id="${id}">Editar</button>
+    </div>
+    <button class="danger" data-action="item-delete" data-id="${id}">Eliminar prenda</button>
+  `);
+}
+function deleteItem(id){
+  const idx = state.items.findIndex(i => i.id === id); if(idx < 0) return;
+  const [removed] = state.items.splice(idx, 1);
+  ui.locked.delete(id);
+  if(ui.current && ui.current.items.some(i => i.id === id)){ ui.current = null; ui.outfits = []; }
+  persist('items'); closeSheet(); renderAll();
+  toast(`"${removed.name}" eliminada`, 'Deshacer', () => { state.items.splice(idx, 0, removed); persist('items'); renderAll(); });
+}
+function markItemsWorn(items){
+  const t = today();
+  const prev = items.map(i => ({ id:i.id, usedCount:i.usedCount || 0, lastUsed:i.lastUsed }));
+  items.forEach(o => { const real = state.items.find(i => i.id === o.id); if(real){ real.usedCount = (real.usedCount || 0) + 1; real.lastUsed = t; } });
+  return () => prev.forEach(p => { const real = state.items.find(i => i.id === p.id); if(real){ real.usedCount = p.usedCount; real.lastUsed = p.lastUsed; } });
+}
+
+/* =========================================================
+   Pantalla: Agregar / Editar
+   ========================================================= */
+function renderPhotoDrop(){
+  const d = $('#photoDrop');
+  if(ui.pendingPhoto){
+    d.classList.add('has-photo');
+    d.innerHTML = `<img src="${ui.pendingPhoto}" alt=""><button type="button" class="photo-x" data-action="remove-photo" aria-label="Quitar foto">×</button>`;
+  } else {
+    d.classList.remove('has-photo');
+    d.innerHTML = `<span class="plus-circle">+</span><span>Tocá para subir o sacar una foto</span><span class="hint">detecto el color automáticamente</span>`;
+  }
+}
+function renderColorField(){
+  const hex = ui.pendingHex;
+  $('#colorPreview').style.background = hex || '';
+  $('#colorNameLabel').textContent = hex ? colorName(hex) : 'Elegí un color';
+  $('#colorHint').textContent = hex
+    ? (ui.detected.includes(hex) ? 'Detectado de la foto · tocá otro si no es' : `${hex} · ${isNeutral(hex) ? 'neutro' : 'color'}`)
+    : 'Subí una foto y lo detecto solo, o elegí abajo';
+  $('#detectedRow').innerHTML = ui.detected.length
+    ? `<span class="hint">De la foto:</span>${ui.detected.map(h => `<button type="button" class="sw ${h === hex ? 'selected' : ''}" style="background:${h}" data-action="pick-color" data-hex="${h}" title="${colorName(h)}"></button>`).join('')}`
+    : '';
+  $('#swatches').innerHTML = NAMED_COLORS.map(([n, h]) => `<button type="button" class="sw ${h === hex ? 'selected' : ''}" style="background:${h}" data-action="pick-color" data-hex="${h}" title="${n}" aria-label="${n}"></button>`).join('');
+}
+function renderOccasionChips(){
+  $('#occasionChips').innerHTML = Object.entries(OCCASIONS).map(([k, v]) => `<button type="button" class="chip sm ${ui.occasions.has(k) ? 'active' : ''}" data-action="toggle-occ" data-occ="${k}">${v}</button>`).join('');
+}
+async function handleGarmentPhoto(file){
+  if(!file) return;
+  try{
+    const raw = await readFile(file);
+    const data = await compress(raw, 900, 0.82);
+    ui.pendingPhoto = data; renderPhotoDrop();
+    const img = await loadImage(data);
+    ui.detected = extractGarmentColors(img);
+    if(ui.detected.length) ui.pendingHex = ui.detected[0];
+    renderColorField();
+  }catch(e){
+    toast('No pude leer esa imagen. Probá con JPG o PNG.');
+  }
+}
+function resetForm(){
+  $('#addForm').reset();
+  ui.editingId = null; ui.pendingPhoto = null; ui.pendingHex = null; ui.detected = []; ui.occasions = new Set();
+  renderPhotoDrop(); renderColorField(); renderOccasionChips();
+  $('#submitBtn').textContent = 'Agregar al armario';
+  $('#cancelEditBtn').style.display = 'none';
+}
+function startEdit(id){
+  const it = state.items.find(i => i.id === id); if(!it) return;
+  resetForm();
+  ui.editingId = id;
+  $('#nameInput').value = it.name;
+  $('#categoryInput').value = it.category;
+  $('#seasonInput').value = it.season;
+  $('#priceInput').value = it.price || '';
+  ui.pendingPhoto = it.photo || null; ui.pendingHex = it.hex; ui.occasions = new Set(it.occasions || []);
+  renderPhotoDrop(); renderColorField(); renderOccasionChips();
+  $('#submitBtn').textContent = 'Guardar cambios';
+  $('#cancelEditBtn').style.display = 'block';
+  closeSheet();
+  go('add');
+}
+function submitForm(e){
+  e.preventDefault();
+  if(!ui.pendingHex){
+    toast('Elegí un color (o subí una foto y lo detecto)');
+    $('#colorField').scrollIntoView({ behavior:'smooth', block:'center' });
+    return;
+  }
+  const category = $('#categoryInput').value;
+  const cname = colorName(ui.pendingHex);
+  const name = $('#nameInput').value.trim() || `${CAT_DEFAULT_NAME[category]} ${cname.toLowerCase()}`;
+  const data = {
+    name, category, hex:ui.pendingHex, colorName:cname, season:$('#seasonInput').value,
+    occasions:[...ui.occasions], price:parseFloat($('#priceInput').value) || null, photo:ui.pendingPhoto,
+  };
+  if(ui.editingId){
+    const it = state.items.find(i => i.id === ui.editingId);
+    if(it) Object.assign(it, data);
+    if(ui.current && ui.current.items.some(i => i.id === ui.editingId) && ui.ctx) ui.current = scoreOutfit(ui.current.items, ui.ctx);
+    toast('Cambios guardados');
+  } else {
+    state.items.push({ id:uid(), ...data, usedCount:0, lastUsed:null, createdAt:Date.now() });
+    toast(`"${name}" agregada al armario`);
+  }
+  persist('items');
+  resetForm();
+  renderAll();
+  go('closet');
+}
+
+/* =========================================================
+   Pantalla: Outfit
+   ========================================================= */
+function renderHarmonyChips(){
+  $('#harmonyChips').innerHTML = Object.entries(HARMONY_MODES).map(([k, v]) => `<button class="chip sm ${ui.harmony === k ? 'active' : ''}" data-action="pick-harmony" data-mode="${k}">${v}</button>`).join('');
+}
+function renderInspoPicker(){
+  if(ui.inspoId && !getInspo(ui.inspoId)) ui.inspoId = null;
+  const opts = [{ id:null, name:'Sin inspo' }, ...state.inspos, ...AESTHETICS];
+  $('#inspoPicker').innerHTML = opts.map(o => `
+    <button class="ip ${ui.inspoId === o.id ? 'active' : ''}" data-action="pick-inspo" data-id="${o.id || ''}">
+      <span class="ip-thumb">${o.id === null ? ICONS.none : o.image ? `<img src="${o.image}" alt="">` : `<span class="ip-pal" style="background:${conic(o.palette)}"></span>`}</span>
+      <span class="ip-name">${esc(o.name)}</span>
+    </button>`).join('');
+  const ins = getInspo(ui.inspoId);
+  $('#inspoSelected').innerHTML = ins
+    ? `<div class="inspo-selected"><span>Paleta</span><div class="palette-bar">${ins.palette.map(c => `<span style="background:${c}"></span>`).join('')}</div><button class="link-btn" data-action="open-inspo" data-id="${ins.id}">ver</button></div>`
+    : '';
+}
+function renderLocked(){
+  const locked = state.items.filter(i => ui.locked.has(i.id));
+  $('#lockedInfo').innerHTML = locked.length
+    ? `<div class="locked-info"><span>Fijadas: ${locked.map(i => esc(i.name)).join(', ')}</span><button class="link-btn" data-action="unlock-all">Soltar</button></div>`
+    : '';
+}
+function railItem(item){
+  const locked = ui.locked.has(item.id);
+  return `<div class="rail-item ${locked ? 'locked' : ''}">
+    ${imgBox(item, `data-action="open-item" data-id="${item.id}"`)}
+    <div class="tools">
+      <button class="tool ${locked ? 'on' : ''}" data-action="toggle-lock" data-id="${item.id}" aria-label="${locked ? 'Soltar' : 'Fijar'}" title="${locked ? 'Soltar' : 'Fijar esta prenda'}">${locked ? ICONS.lock : ICONS.unlock}</button>
+      ${locked ? '' : `<button class="tool" data-action="swap" data-id="${item.id}" aria-label="Cambiar" title="Cambiar sólo esta prenda">${ICONS.swap}</button>`}
+    </div>
+    <div class="cat">${CAT_SHORT[item.category]}</div>
+    <div class="name">${esc(item.name)}</div>
+  </div>`;
+}
+function outfitReasons(o, ctx){
+  const r = [];
+  let colorTxt = `<b style="all:unset;font-weight:600">${o.harmony.label}.</b> ${esc(o.harmony.desc)}`;
+  if(ctx.harmony !== 'auto' && !harmonyMatchesMode(o.harmony.key, ctx.harmony)) colorTxt += ` No encontré una combinación "${HARMONY_MODES[ctx.harmony].toLowerCase()}" con tu ropa para estos filtros: esta es la más cercana.`;
+  r.push(['Color', colorTxt]);
+  if(o.insp !== null && ctx.inspo) r.push(['Inspo', `${Math.round(o.insp * 100)}% parecido a la paleta de "${esc(ctx.inspo.name)}".`]);
+  let clima = `Pensado para ${SEASONS[ctx.season].toLowerCase()}`;
+  if(ctx.source === 'weather' && ctx.info) clima += ` (${Math.round(ctx.info.eff)}° efectivos hoy)`;
+  else if(ctx.source === 'month') clima += ' según la época del año (activá el clima para más precisión)';
+  clima += '.';
+  const hasOuter = o.items.some(i => i.category === 'outerwear');
+  if(ctx.needOuter && !hasOuter) clima += state.items.some(i => i.category === 'outerwear') ? ' Hoy convendría un abrigo, pero ninguno encaja con estos filtros.' : ' Hoy convendría un abrigo: cargá alguno en tu armario.';
+  if(ctx.info && ctx.info.rain) clima += ' Puede llover.';
+  r.push(['Clima', clima]);
+  const pal = personalPalette();
+  if(o.pers !== null && pal){
+    r.push(['Tu paleta', o.pers >= 0.6 ? `Los tonos cerca de tu cara favorecen tu colorimetría ${pal.name}.` : `La parte de arriba no es de tu paleta ${pal.name}: compensá con un accesorio o abrigo de tu paleta.`]);
+  }
+  const recent = o.items.filter(i => daysSince(i.lastUsed) < 3);
+  if(recent.length) r.push(['Ojo', `Usaste ${recent.map(i => esc(i.name.toLowerCase())).join(' y ')} hace poco.`]);
+  return r.map(([k, v]) => `<div class="reason"><b>${k}</b><span>${v}</span></div>`).join('');
+}
+function renderOutfit(){
+  renderLocked();
+  const box = $('#outfitResult'), actions = $('#outfitActions');
+  if(ui.outfitError){
+    box.innerHTML = `<p class="rail-empty">${esc(ui.outfitError)}</p>`;
+    actions.style.display = 'none'; return;
+  }
+  const o = ui.current;
+  if(!o){
+    box.innerHTML = state.items.length
+      ? '<p class="rail-empty">Tocá "Sugerime un outfit" y lo armo combinando colorimetría, clima y tu inspo.</p>'
+      : '<p class="rail-empty">Primero agregá algunas prendas a tu armario.<br><br><button class="ghost small" data-action="demo">Probar con prendas de ejemplo</button></p>';
+    actions.style.display = 'none'; return;
+  }
+  const items = sortByCat(o.items);
+  const ctx = ui.ctx || buildContext();
+  box.innerHTML = `<div class="outfit-card">
+    <div class="outfit-head">
+      <div>
+        <div class="section-label" style="margin:0">Opción ${ui.outfitIdx + 1} de ${ui.outfits.length || 1}</div>
+        <div class="outfit-pal">${items.map(i => `<span style="background:${i.hex}" title="${esc(i.colorName)}"></span>`).join('')}</div>
+      </div>
+      <div class="match">${Math.round(clamp01(o.base) * 100)}%<small>match</small></div>
+    </div>
+    <div class="rail">${items.map(railItem).join('')}</div>
+    <div class="reasons">${outfitReasons(o, ctx)}</div>
+  </div>`;
+  actions.style.display = 'flex';
+}
+function renderLooks(){
+  const box = $('#looksList');
+  const looks = state.looks
+    .map(l => ({ ...l, its:l.itemIds.map(id => state.items.find(i => i.id === id)).filter(Boolean) }))
+    .filter(l => l.its.length);
+  if(!looks.length){ box.innerHTML = '<div class="empty small">Guardá con ♥ los looks que te gusten para repetirlos después.</div>'; return; }
+  box.innerHTML = looks.map(l => `
+    <div class="look-row" data-action="look-load" data-id="${l.id}">
+      <div class="look-thumbs">${sortByCat(l.its).map(i => `<div class="lt">${visual(i)}</div>`).join('')}</div>
+      <div class="look-info"><div class="look-name">${esc(l.name || 'Look')}</div><div class="look-date">${fmtDate(l.date)}${l.its.length < l.itemIds.length ? ' · faltan prendas' : ''}</div></div>
+      <button class="icon-btn" data-action="look-delete" data-id="${l.id}" aria-label="Borrar look">×</button>
+    </div>`).join('');
+}
+function renderWeather(){
+  const card = $('#weatherCard'), loc = state.profile.location;
+  if(!loc){
+    card.className = 'weather-card empty-w';
+    card.innerHTML = `<div class="w-desc">Activá el clima</div>
+      <div class="hint" style="font-size:10.5px">Así los outfits se adaptan a la temperatura, la lluvia y el viento de hoy.</div>
+      <div class="btn-row" style="margin:12px 0 0"><button class="primary" data-action="geo">Usar mi ubicación</button><button class="ghost" data-action="city">Elegir ciudad</button></div>`;
+    return;
+  }
+  card.className = 'weather-card';
+  if(!ui.weather){
+    card.innerHTML = ui.weatherStatus === 'error'
+      ? `<div class="w-desc">No pude obtener el clima</div><div class="w-meta">Revisá tu conexión. Mientras tanto uso la época del año.</div>
+         <div class="btn-row" style="margin:12px 0 0"><button class="ghost" data-action="weather-refresh">Reintentar</button><button class="ghost" data-action="city">Cambiar ciudad</button></div>`
+      : `<div class="w-meta">Consultando el clima de hoy en ${esc(loc.name)}…</div>`;
+    return;
+  }
+  const w = ui.weather, info = weatherInfo(w), [desc, kind] = wmo(w.code);
+  card.innerHTML = `
+    <button class="w-loc" data-action="city">${esc(loc.name)} ✎</button>
+    <div class="w-row">
+      <div class="w-icon">${WICONS[kind]}</div>
+      <div class="w-temp">${Math.round(w.temp)}°</div>
+      <div>
+        <div class="w-desc">${desc}</div>
+        <div class="w-meta">Sensación ${Math.round(w.feels)}° · ${Math.round(w.max)}°/${Math.round(w.min)}°<br>Lluvia ${w.rainProb ?? 0}% · Viento ${Math.round(w.wind)} km/h</div>
+      </div>
+    </div>
+    <div class="w-tips">${[`Ropa de ${SEASONS[info.season].toLowerCase()}`, ...info.tips].map(t => `<span class="w-tip">${esc(t)}</span>`).join('')}</div>`;
+}
+
+/* =========================================================
+   Pantalla: Inspo
+   ========================================================= */
+function renderAesthetics(){
+  $('#aesthetics').innerHTML = AESTHETICS.map(a => `
+    <div class="ae" data-action="open-inspo" data-id="${a.id}">
+      <div class="ae-bands">${a.palette.map(c => `<span style="background:${c}"></span>`).join('')}</div>
+      <div class="ae-body"><div class="ae-name">${esc(a.name)}</div><div class="ae-desc">${esc(a.desc)}</div></div>
+    </div>`).join('');
+}
+function renderInspoBoard(){
+  const box = $('#inspoBoard');
+  if(!state.inspos.length){
+    box.style.columnCount = 1;
+    box.innerHTML = '<div class="empty">Tu tablero está vacío.<br>Subí capturas o fotos de Pinterest, Instagram o TikTok y las uso para armarte outfits parecidos con tu ropa.</div>';
+    return;
+  }
+  box.style.columnCount = '';
+  box.innerHTML = state.inspos.map(i => `
+    <div class="pin" data-action="open-inspo" data-id="${i.id}">
+      <img src="${i.image}" alt="" loading="lazy">
+      <div class="pin-pal">${i.palette.map(c => `<span style="background:${c}"></span>`).join('')}</div>
+      <div class="pin-name">${esc(i.name)}</div>
+    </div>`).join('');
+}
+function renderPinSuggestions(){
+  const season = ui.weather ? weatherInfo(ui.weather).season : monthSeason();
+  const m = new Date().getMonth();
+  const autumn = isSouthern() ? (m >= 2 && m <= 4) : (m >= 8 && m <= 10);
+  const s = [`outfit ${season === 'entretiempo' ? (autumn ? 'otoño' : 'primavera') : season}`];
+  const counts = {};
+  state.items.forEach(i => counts[i.colorName] = (counts[i.colorName] || 0) + 1);
+  const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([n]) => n.toLowerCase());
+  if(top.length === 2) s.push(`outfit ${top[0]} y ${top[1]}`);
+  const pal = personalPalette();
+  if(pal) s.push(`colorimetría ${pal.name.toLowerCase()} outfits`);
+  const ins = getInspo(ui.inspoId);
+  if(ins && ins.id.startsWith('ae_')) s.push(`${ins.name.toLowerCase()} outfit`);
+  else s.push('old money outfit');
+  $('#pinSuggestions').innerHTML = s.map(q => `<button class="chip sm" data-action="pin-search" data-q="${esc(q)}">${esc(q)} ↗</button>`).join('');
+}
+function pinSearch(q){
+  if(!q || !q.trim()) return;
+  window.open('https://www.pinterest.com/search/pins/?q=' + encodeURIComponent(q.trim()), '_blank', 'noopener');
+}
+function suggestInspoName(pal){
+  const names = dedupeHexes(pal, 1).map(colorName).filter((v, i, a) => a.indexOf(v) === i).slice(0, 2);
+  return names.length ? names.join(' y ') : 'Inspo';
+}
+async function addInspoFromSrc(src, opts = {}){
+  const data = await compress(src, 1000, 0.82, !!opts.cross);
+  const img = await loadImage(data);
+  const palette = extractPalette(img, 5);
+  const ins = { id:uid(), image:data, palette, name:opts.name || suggestInspoName(palette), link:opts.link || null, createdAt:Date.now() };
+  state.inspos.unshift(ins);
+  persist('inspos');
+  renderInspoBoard(); renderInspoPicker();
+  return ins;
+}
+async function addInspoFiles(files){
+  const list = [...files].filter(f => f.type.startsWith('image/'));
+  if(!list.length) return;
+  toast(list.length > 1 ? `Analizando ${list.length} imágenes…` : 'Analizando colores…');
+  let ok = 0;
+  for(const f of list){
+    try{ await addInspoFromSrc(await readFile(f)); ok++; }catch(e){}
+  }
+  toast(ok ? `${ok === 1 ? 'Inspo agregada' : ok + ' inspos agregadas'} · tocá una para armar un outfit` : 'No pude leer esas imágenes');
+}
+async function addInspoFromUrl(url){
+  url = (url || '').trim();
+  if(!/^https?:\/\//i.test(url)){ toast('Pegá un link que empiece con http'); return; }
+  let imgUrl = url, link = null;
+  if(/pinterest\.|pin\.it/i.test(url) && !/i\.pinimg\.com/i.test(url)){
+    link = url;
+    try{
+      const r = await fetch('https://www.pinterest.com/oembed.json?url=' + encodeURIComponent(url));
+      const j = await r.json();
+      if(!j.thumbnail_url) throw new Error('sin imagen');
+      imgUrl = j.thumbnail_url.replace(/\/\d+x\//, '/736x/');
+    }catch(e){
+      toast('Pinterest no deja leer el pin directo desde acá. Descargá la imagen (o hacé captura) y subila con "+ Subir inspo".');
+      return;
+    }
+  }
+  toast('Analizando colores…');
+  try{
+    await addInspoFromSrc(imgUrl, { cross:true, link });
+    closeSheet();
+    toast('Inspo agregada ✓');
+  }catch(e){
+    toast('Ese sitio no deja leer la imagen. Guardala en tu dispositivo y subila con "+ Subir inspo".');
+  }
+}
+function openInspo(id){
+  const ins = getInspo(id); if(!ins) return;
+  const isUser = !id.startsWith('ae_');
+  const pal = ins.palette || [];
+  const matches = state.items.map(it => ({ it, d:minDE(it.hex, pal) })).filter(m => m.d < 28).sort((a, b) => a.d - b.d).slice(0, 8);
+  const missing = pal.filter(p => !state.items.some(it => dE(it.hex, p) < 22));
+  const pinQ = isUser ? `outfit ${pal.slice(0, 2).map(c => colorName(c).toLowerCase()).join(' y ')}` : `${ins.name} outfit`;
+  openSheet('inspo:' + id, `
+    ${ins.image ? `<div class="detail-img tall"><img src="${ins.image}" alt=""></div>` : `<div class="ae-hero">${pal.map(c => `<span style="background:${c}"></span>`).join('')}</div>`}
+    ${isUser ? `<input class="title-input" id="inspoName" value="${esc(ins.name)}" aria-label="Nombre de la inspo">` : `<h2 class="sheet-title">${esc(ins.name)}</h2><p class="hint" style="margin:-4px 0 0">${esc(ins.desc)}</p>`}
+    <p class="section-label" style="margin-top:16px">Paleta ${isUser ? '<span class="hint">· tocá un color para quitarlo</span>' : ''}</p>
+    <div class="pal-edit">
+      ${pal.map(c => `<button class="sw big" style="background:${c}" title="${colorName(c)}" ${isUser ? `data-action="inspo-remove-color" data-id="${id}" data-hex="${c}"` : ''}></button>`).join('')}
+      ${isUser ? `<label class="custom-color" style="margin-left:0" title="Agregar color">+<input type="color" id="inspoAddColor" value="#B8865B"></label>` : ''}
+    </div>
+    <div class="pal-names hint">${pal.map(colorName).join(' · ')}</div>
+    <button class="accent" data-action="inspo-outfit" data-id="${id}" style="margin-top:18px">Armar outfit con esta inspo</button>
+    ${matches.length
+      ? `<p class="section-label" style="margin-top:22px">De tu armario combinan</p><div class="mini-grid">${matches.map(m => miniItem(m.it)).join('')}</div>`
+      : `<p class="hint" style="margin:16px 0">Todavía no tenés prendas parecidas a esta paleta.</p>`}
+    ${missing.length ? `<p class="section-label">Te faltaría</p><div style="margin-bottom:14px">${missing.map(c => `
+      <div class="miss-row"><i class="dot lg" style="background:${c}"></i><span>Algo en <b>${colorName(c).toLowerCase()}</b></span>
+      <button class="link-btn" data-action="pin-search" data-q="${esc('outfit ' + colorName(c).toLowerCase() + (isUser ? '' : ' ' + ins.name.toLowerCase()))}">ideas ↗</button></div>`).join('')}</div>` : ''}
+    <button class="ghost" data-action="pin-search" data-q="${esc(pinQ)}">Buscar similares en Pinterest ↗</button>
+    ${ins.link ? `<div style="text-align:center;margin-top:8px"><a class="link-btn" href="${esc(ins.link)}" target="_blank" rel="noopener">Abrir pin original ↗</a></div>` : ''}
+    ${isUser ? `<button class="danger" data-action="inspo-delete" data-id="${id}" style="margin-top:10px">Eliminar inspo</button>` : ''}
+  `, () => {
+    const nameEl = $('#inspoName');
+    if(nameEl) nameEl.addEventListener('change', () => { ins.name = nameEl.value.trim() || ins.name; persist('inspos'); renderInspoBoard(); renderInspoPicker(); });
+    const addEl = $('#inspoAddColor');
+    if(addEl) addEl.addEventListener('change', () => {
+      const hex = addEl.value.toUpperCase();
+      if(!ins.palette.includes(hex)){ ins.palette.push(hex); persist('inspos'); renderInspoBoard(); renderInspoPicker(); openInspo(id); }
+    });
+  });
+}
+
+/* =========================================================
+   Pantalla: Stats
+   ========================================================= */
+function statsRow(i, right, cls = 'zero'){
+  return `<div class="stats-row" data-action="open-item" data-id="${i.id}"><span class="name"><i class="dot" style="background:${i.hex}"></i><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(i.name)}</span></span><span class="${cls}">${right}</span></div>`;
+}
+function renderStats(){
+  const box = $('#statsBox'), items = state.items;
+  if(!items.length){ box.innerHTML = '<div class="empty">Agregá prendas para ver estadísticas de uso.</div>'; return; }
+  const used = items.filter(i => i.usedCount > 0);
+  const pctUsed = Math.round(used.length / items.length * 100);
+  const neutrals = items.filter(i => isNeutral(i.hex)).length;
+  const nShoes = Math.max(1, items.filter(i => i.category === 'shoes').length);
+  const count = c => items.filter(i => i.category === c).length;
+  const combos = (count('top') * count('bottom') + count('onepiece')) * nShoes;
+
+  const groups = {};
+  items.forEach(i => { (groups[i.colorName] = groups[i.colorName] || { n:0, hex:i.hex }).n++; });
+  const topColors = Object.entries(groups).sort((a, b) => b[1].n - a[1].n).slice(0, 8);
+  const cats = Object.keys(CATS).map(c => [c, count(c)]);
+  const maxCat = Math.max(...cats.map(c => c[1]), 1);
+  const mostUsed = [...used].sort((a, b) => b.usedCount - a.usedCount).slice(0, 5);
+  const never = items.filter(i => !i.usedCount);
+  const forgotten = used.filter(i => daysSince(i.lastUsed) > 30).sort((a, b) => daysSince(b.lastUsed) - daysSince(a.lastUsed));
+  const priced = items.filter(i => i.price > 0).map(i => ({ i, cpw:i.price / Math.max(1, i.usedCount || 0) })).sort((a, b) => a.cpw - b.cpw);
+  const pal = personalPalette();
+  const face = items.filter(i => FACE_CATS.includes(i.category));
+  const inPal = pal && face.length ? Math.round(face.filter(i => itemPersonalScore(i) >= 0.6).length / face.length * 100) : null;
+  const hist = [...state.history].slice(-7).reverse();
+
+  const insights = [];
+  if(!count('shoes')) insights.push('Sumá al menos un calzado para que los outfits queden completos.');
+  if(!count('outerwear')) insights.push('No tenés abrigos cargados: en días frescos no puedo sugerirte capas.');
+  if(count('top') >= 3 * Math.max(1, count('bottom')) && count('top') >= 4) insights.push('Muchas partes de arriba para pocas de abajo: un pantalón neutro multiplicaría tus combinaciones.');
+  if(count('bottom') >= 3 * Math.max(1, count('top')) && count('bottom') >= 4) insights.push('Muchas partes de abajo para pocas de arriba: sumá un par de básicos arriba.');
+  const nRatio = neutrals / items.length;
+  if(items.length >= 5 && nRatio < 0.3) insights.push('Pocos neutros: básicos en negro, blanco, beige o jean hacen que todo combine más fácil.');
+  if(items.length >= 5 && nRatio > 0.85) insights.push('Tu armario es casi todo neutro: un acento de color le daría vida a tus looks.');
+  if(never.length && never.length / items.length > 0.4 && items.length >= 5) insights.push(`El ${Math.round(never.length / items.length * 100)}% de tu ropa no tiene usos registrados: fijá esas prendas en el generador para darles salida.`);
+  if(pal && inPal !== null && inPal < 40) insights.push(`Solo el ${inPal}% de lo que usás cerca de la cara es de tu paleta ${pal.name}.`);
+
+  box.innerHTML = `
+    <div class="stat-cards">
+      <div class="stat-card"><div class="num">${items.length}</div><div class="lbl">prendas</div></div>
+      <div class="stat-card"><div class="num">${combos}</div><div class="lbl">combinaciones posibles</div></div>
+      <div class="stat-card"><div class="num">${pctUsed}%</div><div class="lbl">de tu ropa usada</div></div>
+      <div class="stat-card"><div class="num">${state.history.length}</div><div class="lbl">outfits registrados</div></div>
+    </div>
+
+    <div class="stats-block">
+      <p class="section-label">La paleta de tu armario</p>
+      <div class="palette-bar big">${sortByColor(items).map(i => `<span style="background:${i.hex}"></span>`).join('')}</div>
+      <p class="hint" style="margin:0 0 10px">${Math.round(nRatio * 100)}% neutros · ${100 - Math.round(nRatio * 100)}% color${inPal !== null ? ` · ${inPal}% de tus prendas de arriba favorecen tu paleta ${pal.name}` : ''}</p>
+      <div class="color-chips">${topColors.map(([n, g]) => `<span class="pill"><i class="dot" style="background:${g.hex}"></i>${esc(n)} · ${g.n}</span>`).join('')}</div>
+    </div>
+
+    ${insights.length ? `<div class="stats-block"><p class="section-label">Sugerencias</p>${insights.map(t => `<div class="insight">${esc(t)}</div>`).join('')}</div>` : ''}
+
+    <div class="stats-block">
+      <p class="section-label">Por categoría</p>
+      ${cats.map(([c, n]) => `<div class="bar-row"><span>${CAT_SHORT[c]}</span><div class="bar"><i style="width:${n / maxCat * 100}%"></i></div><span>${n}</span></div>`).join('')}
+    </div>
+
+    ${mostUsed.length ? `<div class="stats-block"><p class="section-label">Tus favoritas</p><div class="stats-list">${mostUsed.map(i => statsRow(i, `${i.usedCount} usos`, 'ok')).join('')}</div></div>` : ''}
+
+    ${priced.length ? `<div class="stats-block"><p class="section-label">Costo por uso</p><div class="stats-list">${priced.slice(0, 6).map(p => statsRow(p.i, `${money(p.cpw)} / uso`, p.i.usedCount ? 'ok' : 'zero')).join('')}</div></div>` : ''}
+
+    ${forgotten.length ? `<div class="stats-block"><p class="section-label">Olvidadas (+30 días)</p><div class="stats-list">${forgotten.slice(0, 6).map(i => statsRow(i, `hace ${daysSince(i.lastUsed)} días`)).join('')}</div></div>` : ''}
+
+    <div class="stats-block">
+      <p class="section-label">Nunca usadas</p>
+      <div class="stats-list">${never.length ? never.map(i => statsRow(i, '0 usos')).join('') : '<div class="empty small">¡Usaste todas tus prendas al menos una vez!</div>'}</div>
+    </div>
+
+    ${hist.length ? `<div class="stats-block"><p class="section-label">Últimos outfits</p>${hist.map(h => {
+      const its = h.itemIds.map(id => state.items.find(i => i.id === id)).filter(Boolean);
+      return `<div class="hist-row"><span class="hist-date">${fmtDate(h.date)}</span><div class="look-thumbs">${sortByCat(its).map(i => `<div class="lt">${visual(i)}</div>`).join('')}</div></div>`;
+    }).join('')}</div>` : ''}
+  `;
+}
+
+/* =========================================================
+   Ajustes, colorimetría personal, ubicación, backup
+   ========================================================= */
+const QUIZ = [
+  { q:'¿De qué color se ven las venas de tu muñeca?', a:[['Verdosas', 'w', 1], ['Azules o violetas', 'w', -1], ['Una mezcla', 'w', 0]] },
+  { q:'¿Qué joyas te favorecen más?', a:[['Doradas', 'w', 1], ['Plateadas', 'w', -1], ['Las dos por igual', 'w', 0]] },
+  { q:'Cuando tomás sol, tu piel…', a:[['Se broncea fácil', 'w', 1], ['Se pone roja primero', 'w', -1], ['Depende', 'w', 0]] },
+  { q:'Tu pelo natural es…', a:[['Oscuro', 'd', 1], ['Castaño medio', 'd', 0], ['Claro o rubio', 'd', -1]] },
+  { q:'El contraste entre tu pelo, ojos y piel es…', a:[['Alto', 'd', 1], ['Medio', 'd', 0], ['Bajo, todo suave', 'd', -1]] },
+];
+function quizResult(){
+  let w = 0, d = 0;
+  QUIZ.forEach((q, i) => { const a = q.a[ui.quiz[i]]; if(a){ if(a[1] === 'w') w += a[2]; else d += a[2]; } });
+  if(w > 0) return d > 0 ? 'otono' : 'primavera';
+  if(w < 0) return d > 0 ? 'invierno' : 'verano';
+  return d > 0 ? (ui.quiz[4] === 0 ? 'invierno' : 'otono') : (ui.quiz[3] === 2 ? 'primavera' : 'verano');
+}
+function openQuiz(){
+  const done = QUIZ.every((_, i) => ui.quiz[i] != null);
+  const res = done ? PERSONAL_PALETTES[quizResult()] : null;
+  openSheet('quiz', `
+    <h2 class="sheet-title">Test de colorimetría</h2>
+    <p class="hint" style="margin:-2px 0 18px">Orientativo: mirate con luz natural y sin maquillaje. Lo podés cambiar cuando quieras.</p>
+    ${QUIZ.map((q, qi) => `<div class="quiz-q"><p>${q.q}</p><div class="chips wrap" style="margin:0">${q.a.map((a, ai) => `<button class="chip sm ${ui.quiz[qi] === ai ? 'active' : ''}" data-action="quiz-answer" data-q="${qi}" data-a="${ai}">${a[0]}</button>`).join('')}</div></div>`).join('')}
+    ${res ? `<div class="quiz-result">
+      <div class="hint">Tu paleta probable</div>
+      <div class="sheet-title" style="margin:2px 0 8px">${res.name} · <span style="font-size:15px">${res.desc}</span></div>
+      <div class="palette-bar big">${res.colors.map(c => `<span style="background:${c}"></span>`).join('')}</div>
+      <button class="accent" data-action="set-palette" data-key="${quizResult()}">Usar esta paleta</button>
+    </div>` : '<p class="hint">Respondé todo para ver tu resultado.</p>'}
+    <button class="ghost" data-action="settings">Volver a ajustes</button>
+  `);
+}
+function openSettings(){
+  const p = state.profile.palette, loc = state.profile.location;
+  const hasDemo = state.items.some(i => i.demo);
+  openSheet('settings', `
+    <h2 class="sheet-title">Ajustes</h2>
+    <p class="section-label" style="margin-top:16px">Tu colorimetría personal</p>
+    <p class="hint" style="margin:-6px 0 12px">Las prendas que van cerca de la cara (arriba, vestidos, abrigos) suman puntos si son de tu paleta.</p>
+    <div class="season-grid">${Object.entries(PERSONAL_PALETTES).map(([k, v]) => `
+      <button class="season-card ${p === k ? 'active' : ''}" data-action="set-palette" data-key="${k}">
+        <div class="bands">${v.colors.map(c => `<span style="background:${c}"></span>`).join('')}</div>
+        <div class="sc-name">${v.name}</div><div class="sc-desc">${v.desc}</div>
+      </button>`).join('')}</div>
+    <div class="btn-row">
+      <button class="ghost" data-action="quiz">No sé la mía: test</button>
+      ${p ? '<button class="ghost" data-action="set-palette" data-key="">Quitar</button>' : ''}
+    </div>
+
+    <p class="section-label" style="margin-top:24px">Clima</p>
+    <div class="setting-row"><span>${loc ? esc(loc.name) : 'Sin ubicación'}</span><button class="ghost small" data-action="city">${loc ? 'Cambiar' : 'Configurar'}</button></div>
+
+    <p class="section-label" style="margin-top:24px">Tus datos</p>
+    <p class="hint" id="storageInfo" style="margin:-6px 0 12px">Todo se guarda sólo en este dispositivo. Hacé un backup de vez en cuando.</p>
+    <div class="btn-row">
+      <button class="ghost" data-action="export">Exportar backup</button>
+      <button class="ghost" data-action="import">Importar</button>
+    </div>
+    <button class="ghost" data-action="${hasDemo ? 'remove-demo' : 'demo'}" style="margin-bottom:10px">${hasDemo ? 'Quitar prendas de ejemplo' : 'Cargar prendas de ejemplo'}</button>
+    <button class="danger" data-action="wipe">Borrar todo</button>
+  `, () => {
+    if(navigator.storage && navigator.storage.estimate){
+      navigator.storage.estimate().then(e => {
+        const el = $('#storageInfo');
+        if(el && e.usage) el.textContent = `Todo se guarda sólo en este dispositivo (${(e.usage / 1048576).toFixed(1)} MB). Hacé un backup de vez en cuando.`;
+      }).catch(() => {});
+    }
+  });
+}
+function openCity(){
+  openSheet('city', `
+    <h2 class="sheet-title">¿Dónde estás?</h2>
+    <p class="hint" style="margin:-2px 0 16px">Uso el pronóstico de hoy para elegir telas, capas y abrigo.</p>
+    <button class="accent" data-action="geo">Usar mi ubicación</button>
+    <div class="field" style="margin-top:18px">
+      <label for="cityInput">O buscá tu ciudad</label>
+      <div class="pin-search"><input id="cityInput" placeholder="Ej: Buenos Aires" autocomplete="off"><button class="icon-btn dark" data-action="city-search" aria-label="Buscar">→</button></div>
+    </div>
+  `, () => {
+    const inp = $('#cityInput');
+    inp.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); actions['city-search'](); } });
+  });
+}
+function openUrlSheet(){
+  openSheet('url', `
+    <h2 class="sheet-title">Pegar link</h2>
+    <p class="hint" style="margin:-2px 0 16px">Funciona con links directos a imágenes (.jpg, .png) y a veces con pins de Pinterest. Si un sitio lo bloquea, descargá la imagen y subila.</p>
+    <div class="pin-search"><input id="urlInput" placeholder="https://…" inputmode="url" autocomplete="off"><button class="icon-btn dark" data-action="url-submit" aria-label="Agregar">→</button></div>
+  `, () => {
+    const inp = $('#urlInput');
+    inp.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); addInspoFromUrl(inp.value); } });
+    if(navigator.clipboard && navigator.clipboard.readText){
+      navigator.clipboard.readText().then(t => { if(/^https?:\/\//.test(t || '') && !inp.value) inp.value = t; }).catch(() => {});
+    }
+  });
+}
+function loadDemo(){
+  const now = Date.now();
+  DEMO_ITEMS.forEach(([name, category, hex, season, occasions], i) => {
+    state.items.push({ id:uid(), name, category, hex, colorName:colorName(hex), season, occasions, price:null, photo:null, usedCount:0, lastUsed:null, createdAt:now - i, demo:true });
+  });
+  persist('items'); renderAll();
+  toast('Cargué 18 prendas de ejemplo. Probá el generador de outfits.');
+}
+function exportBackup(){
+  const data = { app:'armario-virtual', version:2, exportedAt:new Date().toISOString(), items:state.items, inspos:state.inspos, looks:state.looks, history:state.history, profile:state.profile };
+  const blob = new Blob([JSON.stringify(data)], { type:'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `armario-backup-${today()}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  toast('Backup descargado');
+}
+async function importBackup(file){
+  try{
+    const data = JSON.parse(await file.text());
+    if(!Array.isArray(data.items)) throw new Error('formato');
+    if(!confirm(`Esto reemplaza tu armario actual por el backup (${data.items.length} prendas). ¿Seguir?`)) return;
+    state.items = data.items;
+    state.inspos = Array.isArray(data.inspos) ? data.inspos : [];
+    state.looks = Array.isArray(data.looks) ? data.looks : [];
+    state.history = Array.isArray(data.history) ? data.history : [];
+    state.profile = Object.assign({ palette:null, location:null }, data.profile || {});
+    persist('items', 'inspos', 'looks', 'history', 'profile');
+    ui.current = null; ui.outfits = []; ui.locked.clear();
+    closeSheet(); renderAll(); refreshWeather(true);
+    toast('Backup importado ✓');
+  }catch(e){
+    toast('Ese archivo no parece un backup del armario');
+  }
+}
+
+/* =========================================================
+   Sheet, toast, navegación
+   ========================================================= */
+function openSheet(name, html, onMount){
+  ui.sheet = name;
+  $('#sheetBody').innerHTML = html;
+  $('#sheet').classList.add('show');
+  $('#sheetBackdrop').classList.add('show');
+  document.body.style.overflow = 'hidden';
+  if(onMount) onMount();
+}
+function closeSheet(){
+  ui.sheet = null;
+  $('#sheet').classList.remove('show');
+  $('#sheetBackdrop').classList.remove('show');
+  document.body.style.overflow = '';
+}
+let toastTimer = null;
+function toast(msg, actionLabel, fn){
+  const t = $('#toast');
+  t.innerHTML = `<span>${esc(msg)}</span>${actionLabel ? `<button class="toast-btn">${esc(actionLabel)}</button>` : ''}`;
+  if(actionLabel) t.querySelector('.toast-btn').onclick = () => { fn(); t.classList.remove('show'); };
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), actionLabel ? 5000 : Math.min(6000, 2200 + msg.length * 25));
+}
+const SCREENS = {
+  closet:['Armario', 'catálogo personal'],
+  add:['Agregar', 'sumar una prenda nueva'],
+  outfit:['Outfit', 'colorimetría · clima · inspo'],
+  inspo:['Inspo', 'tu tablero de ideas'],
+  stats:['Estadísticas', 'cómo usás tu ropa'],
+};
+function currentScreen(){ const s = $('.screen.active'); return s ? s.id.replace('screen-', '') : 'closet'; }
+function go(screen){
+  $$('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.screen === screen));
+  $$('.screen').forEach(s => s.classList.toggle('active', s.id === 'screen-' + screen));
+  const [title, sub] = SCREENS[screen];
+  $('#screenTitle').textContent = screen === 'add' && ui.editingId ? 'Editar prenda' : title;
+  $('#screenSub').textContent = screen === 'add' && ui.editingId ? 'actualizá los datos' : sub;
+  window.scrollTo(0, 0);
+  if(screen === 'outfit'){
+    refreshWeather(false);
+    if(!ui.current && !ui.outfitError && state.items.length >= 3) runGenerator(true);
+  }
+  if(screen === 'inspo') renderPinSuggestions();
+}
+function renderAll(){
+  renderGrid(); renderHarmonyChips(); renderInspoPicker(); renderOutfit(); renderLooks();
+  renderWeather(); renderAesthetics(); renderInspoBoard(); renderPinSuggestions(); renderStats();
+}
+
+/* =========================================================
+   Acciones (delegación de eventos con data-action)
+   ========================================================= */
+const regenIfShown = () => { if(ui.current || ui.outfitError) runGenerator(false); };
+const actions = {
+  settings: () => openSettings(),
+  filter: d => { ui.filter = d.cat; renderGrid(); },
+  'open-item': d => openItem(d.id),
+  'item-edit': d => startEdit(d.id),
+  'item-delete': d => deleteItem(d.id),
+  'item-worn': d => {
+    const it = state.items.find(i => i.id === d.id); if(!it) return;
+    const undo = markItemsWorn([it]); persist('items'); renderAll(); openItem(d.id);
+    toast(`Registrado: ${it.name}`, 'Deshacer', () => { undo(); persist('items'); renderAll(); if(ui.sheet === 'item:' + d.id) openItem(d.id); });
+  },
+  'item-outfit': d => { ui.locked.add(d.id); closeSheet(); go('outfit'); runGenerator(false); },
+  'remove-photo': () => { ui.pendingPhoto = null; ui.detected = []; renderPhotoDrop(); renderColorField(); },
+  'pick-color': d => { ui.pendingHex = d.hex; renderColorField(); },
+  'toggle-occ': d => { ui.occasions.has(d.occ) ? ui.occasions.delete(d.occ) : ui.occasions.add(d.occ); renderOccasionChips(); },
+  'pick-harmony': d => { ui.harmony = d.mode; renderHarmonyChips(); regenIfShown(); },
+  'pick-inspo': d => { ui.inspoId = d.id || null; renderInspoPicker(); regenIfShown(); },
+  'toggle-lock': d => { ui.locked.has(d.id) ? ui.locked.delete(d.id) : ui.locked.add(d.id); renderOutfit(); renderGrid(); },
+  'unlock-all': () => { ui.locked.clear(); renderOutfit(); renderGrid(); },
+  swap: d => swapSlot(d.id),
+  'next-outfit': () => {
+    if(ui.outfits.length < 2){ toast('No hay más combinaciones con estos filtros. Sumá prendas o cambiá el clima/ocasión.'); return; }
+    ui.outfitIdx = (ui.outfitIdx + 1) % ui.outfits.length; ui.current = ui.outfits[ui.outfitIdx]; ui.autoGenerated = false; renderOutfit();
+  },
+  'save-look': () => {
+    const o = ui.current; if(!o) return;
+    const key = comboKey(o.items);
+    if(state.looks.some(l => comboKey(l.itemIds.map(id => ({ id }))) === key)){ toast('Ese look ya está guardado'); return; }
+    const ins = ui.ctx && ui.ctx.inspo;
+    state.looks.unshift({ id:uid(), itemIds:o.items.map(i => i.id), name:o.harmony.label + (ins ? ' · ' + ins.name : ''), date:today() });
+    persist('looks'); renderLooks(); toast('Look guardado ♥');
+  },
+  'wear-outfit': () => {
+    const o = ui.current; if(!o) return;
+    const t = today(), key = comboKey(o.items);
+    if(state.history.some(h => h.date === t && comboKey(h.itemIds.map(id => ({ id }))) === key)){ toast('Ya registraste este outfit hoy'); return; }
+    const undoItems = markItemsWorn(o.items);
+    state.history.push({ date:t, itemIds:o.items.map(i => i.id) });
+    persist('items', 'history'); renderAll();
+    toast('Outfit registrado para hoy ✓', 'Deshacer', () => { undoItems(); state.history.pop(); persist('items', 'history'); renderAll(); });
+  },
+  'look-load': d => {
+    const l = state.looks.find(x => x.id === d.id); if(!l) return;
+    const its = l.itemIds.map(id => state.items.find(i => i.id === id)).filter(Boolean);
+    if(!its.length) return;
+    ui.ctx = buildContext(); ui.current = scoreOutfit(its, ui.ctx); ui.outfits = [ui.current]; ui.outfitIdx = 0; ui.outfitError = null; ui.autoGenerated = false;
+    renderOutfit(); $('#outfitResult').scrollIntoView({ behavior:'smooth', block:'start' });
+  },
+  'look-delete': d => {
+    const idx = state.looks.findIndex(l => l.id === d.id); if(idx < 0) return;
+    const [removed] = state.looks.splice(idx, 1); persist('looks'); renderLooks();
+    toast('Look borrado', 'Deshacer', () => { state.looks.splice(idx, 0, removed); persist('looks'); renderLooks(); });
+  },
+  geo: async () => {
+    toast('Buscando tu ubicación…');
+    try{
+      const p = await getPosition();
+      state.profile.location = { ...p, name:'Tu ubicación' };
+      persist('profile'); closeSheet(); await refreshWeather(true);
+      if(currentScreen() === 'outfit' && $('#outfitSeason').value === 'auto') regenIfShown();
+    }catch(e){ toast('No pude acceder a tu ubicación. Buscá tu ciudad.'); openCity(); }
+  },
+  city: () => openCity(),
+  'city-search': async () => {
+    const q = ($('#cityInput') || {}).value;
+    if(!q || !q.trim()) return;
+    try{
+      const loc = await geocode(q.trim());
+      if(!loc){ toast('No encontré esa ciudad'); return; }
+      state.profile.location = loc; persist('profile'); closeSheet();
+      toast(`Clima de ${loc.name} ✓`);
+      await refreshWeather(true);
+      if(currentScreen() === 'outfit' && $('#outfitSeason').value === 'auto') regenIfShown();
+    }catch(e){ toast('No pude buscar la ciudad. Revisá tu conexión.'); }
+  },
+  'weather-refresh': () => refreshWeather(true),
+  'pin-search': d => pinSearch(d.q),
+  'pin-search-input': () => pinSearch($('#pinQuery').value),
+  'add-inspo': () => $('#inspoInput').click(),
+  'add-inspo-url': () => openUrlSheet(),
+  'url-submit': () => addInspoFromUrl(($('#urlInput') || {}).value),
+  'open-inspo': d => openInspo(d.id),
+  'inspo-outfit': d => { ui.inspoId = d.id; closeSheet(); renderInspoPicker(); go('outfit'); runGenerator(false); },
+  'inspo-remove-color': d => {
+    const ins = state.inspos.find(i => i.id === d.id); if(!ins) return;
+    if(ins.palette.length <= 1){ toast('La paleta necesita al menos un color'); return; }
+    ins.palette = ins.palette.filter(c => c !== d.hex); persist('inspos'); renderInspoBoard(); renderInspoPicker(); openInspo(d.id);
+  },
+  'inspo-delete': d => {
+    const idx = state.inspos.findIndex(i => i.id === d.id); if(idx < 0) return;
+    const [removed] = state.inspos.splice(idx, 1);
+    if(ui.inspoId === d.id) ui.inspoId = null;
+    persist('inspos'); closeSheet(); renderInspoBoard(); renderInspoPicker();
+    toast('Inspo eliminada', 'Deshacer', () => { state.inspos.splice(idx, 0, removed); persist('inspos'); renderInspoBoard(); renderInspoPicker(); });
+  },
+  'set-palette': d => {
+    state.profile.palette = d.key || null; persist('profile');
+    renderStats(); renderPinSuggestions();
+    if(ui.current && ui.ctx) { ui.current = scoreOutfit(ui.current.items, ui.ctx); renderOutfit(); }
+    if(d.key) toast(`Paleta ${PERSONAL_PALETTES[d.key].name} activada`);
+    openSettings();
+  },
+  quiz: () => openQuiz(),
+  'quiz-answer': d => { ui.quiz[+d.q] = +d.a; const sc = $('#sheet').scrollTop; openQuiz(); $('#sheet').scrollTop = sc; },
+  export: () => exportBackup(),
+  import: () => $('#importInput').click(),
+  demo: () => { loadDemo(); closeSheet(); },
+  'remove-demo': () => {
+    state.items = state.items.filter(i => !i.demo);
+    ui.current = null; ui.outfits = []; ui.locked.clear();
+    persist('items'); closeSheet(); renderAll(); toast('Prendas de ejemplo eliminadas');
+  },
+  wipe: () => {
+    if(!confirm('¿Borrar TODO el armario, inspos, looks e historial? No se puede deshacer (salvo que tengas un backup).')) return;
+    state.items = []; state.inspos = []; state.looks = []; state.history = [];
+    ui.current = null; ui.outfits = []; ui.locked.clear(); ui.inspoId = null;
+    persist('items', 'inspos', 'looks', 'history'); closeSheet(); renderAll(); toast('Armario vacío');
+  },
+};
+
+function bindEvents(){
+  document.addEventListener('click', e => {
+    const el = e.target.closest('[data-action]');
+    if(!el || !actions[el.dataset.action]) return;
+    e.preventDefault();
+    e.stopPropagation();
+    actions[el.dataset.action](el.dataset, el, e);
+  });
+  $$('.nav-btn').forEach(btn => btn.addEventListener('click', () => {
+    if(btn.dataset.screen === 'add' && ui.editingId) resetForm();
+    go(btn.dataset.screen);
+  }));
+  $('#sheetBackdrop').addEventListener('click', closeSheet);
+  document.addEventListener('keydown', e => { if(e.key === 'Escape' && ui.sheet) closeSheet(); });
+
+  // Armario
+  $('#searchInput').addEventListener('input', e => { ui.search = e.target.value; renderGrid(); });
+  $('#sortSelect').addEventListener('change', e => { ui.sort = e.target.value; renderGrid(); });
+
+  // Agregar
+  const photoDrop = $('#photoDrop'), photoInput = $('#photoInput');
+  photoDrop.addEventListener('click', e => { if(!e.target.closest('.photo-x')) photoInput.click(); });
+  photoDrop.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); photoInput.click(); } });
+  photoDrop.addEventListener('dragover', e => e.preventDefault());
+  photoDrop.addEventListener('drop', e => { e.preventDefault(); handleGarmentPhoto(e.dataTransfer.files[0]); });
+  photoInput.addEventListener('change', e => { handleGarmentPhoto(e.target.files[0]); photoInput.value = ''; });
+  $('#customColor').addEventListener('input', e => { ui.pendingHex = e.target.value.toUpperCase(); renderColorField(); });
+  $('#addForm').addEventListener('submit', submitForm);
+  $('#cancelEditBtn').addEventListener('click', () => { resetForm(); go('closet'); });
+
+  // Outfit
+  $('#generateBtn').addEventListener('click', () => runGenerator(false));
+  $('#outfitSeason').addEventListener('change', regenIfShown);
+  $('#outfitOccasion').addEventListener('change', regenIfShown);
+
+  // Inspo
+  $('#inspoInput').addEventListener('change', e => { addInspoFiles(e.target.files); e.target.value = ''; });
+  $('#pinQuery').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); pinSearch(e.target.value); } });
+  const board = $('#screen-inspo');
+  board.addEventListener('dragover', e => e.preventDefault());
+  board.addEventListener('drop', e => { e.preventDefault(); addInspoFiles(e.dataTransfer.files); });
+
+  // Pegar imagen (Ctrl+V) en Inspo o Agregar
+  document.addEventListener('paste', e => {
+    const item = [...((e.clipboardData && e.clipboardData.items) || [])].find(i => i.type.startsWith('image/'));
+    if(!item) return;
+    const file = item.getAsFile();
+    if(currentScreen() === 'inspo'){ e.preventDefault(); addInspoFiles([file]); }
+    else if(currentScreen() === 'add'){ e.preventDefault(); handleGarmentPhoto(file); }
+  });
+
+  // Backup
+  $('#importInput').addEventListener('change', e => { if(e.target.files[0]) importBackup(e.target.files[0]); e.target.value = ''; });
+}
+
+/* =========================================================
+   Init + migración desde la versión anterior (localStorage)
+   ========================================================= */
+async function migrateV1(){
+  let old;
+  try{ old = JSON.parse(localStorage.getItem('armario_items_v1') || 'null'); }catch(e){ old = null; }
+  if(!Array.isArray(old) || !old.length) return false;
+  for(const it of old){
+    let hex = nameToHex(it.color);
+    if(!hex && it.photo){
+      try{ const img = await loadImage(it.photo); hex = extractGarmentColors(img)[0] || null; }catch(e){}
+    }
+    hex = hex || '#CBB89D';
+    state.items.push({
+      id:it.id || uid(), name:it.name || 'Prenda', category:CATS[it.category] ? it.category : 'top',
+      hex, colorName:it.color ? cap(it.color.trim()) : colorName(hex), season:it.season || 'todo', occasions:[], price:null,
+      photo:it.photo || null, usedCount:it.usedCount || 0, lastUsed:it.lastUsed || null, createdAt:Date.now(),
+    });
+  }
+  persist('items');
+  toast(`Importé ${old.length} prendas de la versión anterior ✓`);
+  return true;
+}
+async function init(){
+  bindEvents();
+  resetForm();
+  renderHarmonyChips();
+  const [items, inspos, looks, history, profile] = await Promise.all(['items', 'inspos', 'looks', 'history', 'profile'].map(k => Store.get(k)));
+  state.items = Array.isArray(items) ? items : [];
+  state.inspos = Array.isArray(inspos) ? inspos : [];
+  state.looks = Array.isArray(looks) ? looks : [];
+  state.history = Array.isArray(history) ? history : [];
+  state.profile = Object.assign({ palette:null, location:null }, profile || {});
+  if(!Array.isArray(items)) await migrateV1();
+  if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  renderAll();
+  if(state.profile.location) refreshWeather(false);
+}
+window.appReady = init();
+</script>
+</body>
+</html>
