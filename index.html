@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   :root{
     --paper: #ECE7DD;
@@ -577,12 +578,76 @@
   .nav-btn.active .nav-add{background:var(--ink); box-shadow:0 6px 16px rgba(36,31,28,0.3);}
   .nav-btn.active .nav-add svg{stroke:var(--paper);}
 
+  /* --- Autenticación + sincronización --- */
+  .app.locked-auth > .topbar,
+  .app.locked-auth > .content,
+  .app.locked-auth > .bottom-nav{ display:none; }
+  .app:not(.locked-auth) > .auth-view{ display:none; }
+  .topbar-subrow{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:2px;}
+  .topbar-subrow .sub{margin-top:0;}
+  .sync-pill{
+    display:inline-flex; align-items:center; gap:5px; width:auto; padding:2px 0;
+    background:none; border:none; cursor:pointer; white-space:nowrap;
+    font-family:'IBM Plex Mono',monospace; font-size:9.5px; letter-spacing:0.04em;
+    text-transform:uppercase; color:var(--ink-soft);
+  }
+  .sync-pill i{width:7px; height:7px; border-radius:50%; background:var(--kraft); display:inline-block;}
+  .sync-pill.ok{color:var(--olive);}
+  .sync-pill.ok i{background:var(--olive);}
+  .sync-pill.syncing i{background:var(--oxblood); animation:pulse-dot 1s infinite;}
+  .sync-pill.err{color:var(--oxblood);}
+  .sync-pill.err i{background:var(--oxblood);}
+  @keyframes pulse-dot{ 0%,100%{opacity:1;} 50%{opacity:.25;} }
+
+  .auth-view{
+    min-height:100vh; display:flex; flex-direction:column; justify-content:center;
+    padding:32px 22px calc(32px + var(--safe-b)); animation:fadein .25s ease;
+  }
+  @media (min-width:520px){ .auth-view{ min-height:calc(100vh - 48px); } }
+  .auth-brand{text-align:center; margin-bottom:24px;}
+  .auth-logo{
+    width:56px; height:56px; border-radius:50%; margin:0 auto 14px;
+    background:var(--oxblood-soft); border:1px solid rgba(122,46,46,0.18);
+    display:flex; align-items:center; justify-content:center; color:var(--oxblood);
+  }
+  .auth-logo svg{width:26px; height:26px; stroke:currentColor; fill:none; stroke-width:1.7;}
+  .auth-brand h1{font-family:'Fraunces',serif; font-weight:600; font-size:28px; margin:0; letter-spacing:-0.015em;}
+  .auth-brand p{font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft); margin:6px 0 0;}
+  .auth-card{background:var(--paper-raised); border:1px solid var(--line); border-radius:20px; padding:20px; box-shadow:var(--shadow-sm);}
+  .auth-tabs{display:grid; grid-template-columns:1fr 1fr; gap:6px; background:var(--paper); padding:4px; border-radius:14px; border:1px solid var(--line); margin-bottom:18px;}
+  .auth-tab{padding:10px 8px; border-radius:10px; background:none; color:var(--ink-soft); font-size:11px;}
+  .auth-tab.active{background:var(--ink); color:var(--paper);}
+  .auth-msg{font-size:13px; line-height:1.45; padding:11px 13px; border-radius:12px; margin-bottom:14px; border:1px solid var(--line); background:var(--paper);}
+  .auth-msg.error{background:rgba(122,46,46,0.09); border-color:rgba(122,46,46,0.3); color:var(--oxblood);}
+  .auth-msg.ok{background:rgba(76,100,68,0.11); border-color:rgba(76,100,68,0.32); color:var(--olive);}
+  .auth-msg.warn{background:rgba(203,184,157,0.32); border-color:rgba(122,46,46,0.22); color:var(--ink);}
+  .auth-foot{text-align:center; margin-top:14px;}
+  .auth-loading{text-align:center; padding:28px 10px; font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-soft); letter-spacing:0.05em; text-transform:uppercase;}
+  .account-card{background:var(--paper-raised); border:1px solid var(--line); border-radius:14px; padding:13px 14px; margin-bottom:10px;}
+  .account-email{font-family:'Fraunces',serif; font-weight:600; font-size:15.5px; word-break:break-all;}
+  .account-meta{font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink-soft); margin-top:4px; letter-spacing:0.03em;}
+  button:disabled{opacity:0.55; cursor:wait; transform:none;}
+
   ::-webkit-scrollbar{display:none;}
   .visually-hidden{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);}
 </style>
 </head>
 <body>
-<div class="app">
+<div class="app locked-auth" id="appRoot">
+
+  <!-- PANTALLA: LOGIN / REGISTRO -->
+  <section class="auth-view" id="authView" aria-label="Acceso">
+    <div class="auth-brand">
+      <div class="auth-logo">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l1 3-4 2-4-2 1-3z"/><path d="M9 6L4 9v11h16V9l-5-3"/><path d="M4 13h16"/></svg>
+      </div>
+      <h1>Mi Armario Virtual</h1>
+      <p>tu catálogo personal en la nube</p>
+    </div>
+    <div class="auth-card" id="authCard">
+      <div class="auth-loading">Cargando sesión…</div>
+    </div>
+  </section>
 
   <header class="topbar">
     <div class="topbar-row">
@@ -594,7 +659,10 @@
         </button>
       </div>
     </div>
-    <div class="sub" id="screenSub">catálogo personal</div>
+    <div class="topbar-subrow">
+      <div class="sub" id="screenSub">catálogo personal</div>
+      <button class="sync-pill" id="syncStatus" data-action="settings" title="Estado de cuenta y sincronización"></button>
+    </div>
   </header>
 
   <main class="content">
@@ -795,6 +863,25 @@
 <script>
 'use strict';
 /* =========================================================
+   CONFIGURACIÓN DE SUPABASE
+   Reemplazá TU_ANON_KEY_AQUI por tu Publishable key de Supabase
+   (en Supabase: Settings -> API Keys -> Publishable key)
+   ========================================================= */
+const SUPABASE_URL = 'https://auxgpodrmuwdgsfchdqb.supabase.co';
+const SUPABASE_ANON_KEY = 'TU_ANON_KEY_AQUI';
+
+function isSupabaseConfigured(){
+  return typeof window.supabase !== 'undefined'
+    && /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(String(SUPABASE_URL || '').trim())
+    && Boolean(SUPABASE_ANON_KEY)
+    && !String(SUPABASE_ANON_KEY).includes('TU_ANON_KEY_AQUI')
+    && !String(SUPABASE_ANON_KEY).includes('TU_PROJECT_URL_AQUI');
+}
+const sb = isSupabaseConfigured()
+  ? window.supabase.createClient(SUPABASE_URL.trim().replace(/\/+$/, ''), SUPABASE_ANON_KEY.trim())
+  : null;
+
+/* =========================================================
    Helpers
    ========================================================= */
 const $ = (s, r = document) => r.querySelector(s);
@@ -913,15 +1000,27 @@ const WICONS = {
 };
 
 /* =========================================================
-   Estado + persistencia (IndexedDB, con fallback)
+   Estado + persistencia (IndexedDB por usuario + Supabase)
    ========================================================= */
-const state = { items:[], inspos:[], looks:[], history:[], profile:{ palette:null, location:null } };
+const emptyState = () => ({ items:[], inspos:[], looks:[], history:[], profile:{ palette:null, location:null } });
+const state = emptyState();
 const ui = {
   filter:'all', search:'', sort:'recent',
   editingId:null, pendingPhoto:null, pendingHex:null, detected:[], occasions:new Set(),
   harmony:'auto', inspoId:null, locked:new Set(),
   outfits:[], outfitIdx:0, current:null, ctx:null, outfitError:null, autoGenerated:false, seed:0, tried:{},
   weather:null, weatherStatus:'idle', sheet:null, quiz:[],
+};
+const auth = {
+  user:null,
+  mode:'login',        // 'login' | 'signup' | 'forgot' | 'recovery'
+  localOnly:false,
+  syncState:'idle',    // 'idle' | 'syncing' | 'synced' | 'error' | 'local'
+  syncError:null,
+  loadedUserId:null,
+  busy:false,
+  msg:'',
+  msgKind:'',
 };
 
 const Store = (() => {
@@ -941,7 +1040,8 @@ const Store = (() => {
     });
     return dbp;
   }
-  async function get(key){
+  const nsKey = key => auth.user ? `u_${auth.user.id}_${key}` : key;
+  async function getRaw(key){
     try{
       const db = await open();
       return await new Promise((res, rej) => {
@@ -952,7 +1052,7 @@ const Store = (() => {
       try{ const v = localStorage.getItem('armario_' + key); return v ? JSON.parse(v) : undefined; }catch(e2){ return undefined; }
     }
   }
-  async function set(key, val){
+  async function setRaw(key, val){
     try{
       const db = await open();
       await new Promise((res, rej) => {
@@ -965,9 +1065,239 @@ const Store = (() => {
       catch(e2){ toast('No hay espacio para guardar. Exportá un backup y borrá algunas fotos.'); }
     }
   }
-  return { get, set };
+  async function delRaw(key){
+    try{
+      const db = await open();
+      await new Promise((res, rej) => {
+        const tx = db.transaction('kv', 'readwrite');
+        tx.objectStore('kv').delete(key);
+        tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error);
+      });
+    }catch(e){}
+    try{ localStorage.removeItem('armario_' + key); }catch(e){}
+  }
+  return {
+    get: key => getRaw(nsKey(key)),
+    set: (key, val) => setRaw(nsKey(key), val),
+    getRaw, setRaw, delRaw,
+  };
 })();
-function persist(...keys){ keys.forEach(k => Store.set(k, state[k])); }
+
+function renderSyncStatus(){
+  const el = $('#syncStatus');
+  if(!el) return;
+  if(auth.localOnly || !auth.user){
+    el.className = 'sync-pill';
+    el.innerHTML = '<i></i>modo local';
+    return;
+  }
+  if(auth.syncState === 'syncing'){
+    el.className = 'sync-pill syncing';
+    el.innerHTML = '<i></i>sincronizando…';
+  } else if(auth.syncState === 'error'){
+    el.className = 'sync-pill err';
+    el.innerHTML = '<i></i>sin sincronizar';
+  } else {
+    el.className = 'sync-pill ok';
+    el.innerHTML = '<i></i>nube ✓';
+  }
+}
+
+function humanizeDbError(err){
+  const msg = String((err && err.message) || err || '');
+  const code = String((err && err.code) || '');
+  if(code === '42P01' || code === 'PGRST205' || /relation .*armario_records|Could not find the table/i.test(msg)){
+    return 'Falta crear la tabla en Supabase (ejecutá supabase_setup.sql en SQL Editor).';
+  }
+  if(code === '42501' || /row-level security/i.test(msg)){
+    return 'Sin permisos en Supabase (revisá las políticas RLS de supabase_setup.sql).';
+  }
+  if(/Failed to fetch|NetworkError|Load failed/i.test(msg)){
+    return 'Sin conexión. Tus cambios quedan guardados en este dispositivo.';
+  }
+  return msg || 'No se pudo sincronizar con Supabase.';
+}
+
+const Cloud = (() => {
+  const synced = { items:new Map(), inspos:new Map(), looks:null, history:null, profile:null };
+  const pending = new Set();
+  let timer = null;
+  let flushing = false;
+  let flushPromise = null;
+
+  function reset(){
+    clearTimeout(timer); timer = null;
+    pending.clear();
+    synced.items.clear(); synced.inspos.clear();
+    synced.looks = null; synced.history = null; synced.profile = null;
+  }
+
+  function setSyncState(st, errMsg = null){
+    auth.syncState = st;
+    auth.syncError = errMsg;
+    renderSyncStatus();
+  }
+
+  async function syncCollection(userId, stateKey, kind){
+    const map = synced[stateKey];
+    const list = Array.isArray(state[stateKey]) ? state[stateKey] : [];
+    const currentIds = new Set();
+    const toUpsert = [];
+    for(const obj of list){
+      if(!obj || !obj.id) continue;
+      currentIds.add(obj.id);
+      const serialized = JSON.stringify(obj);
+      if(map.get(obj.id) !== serialized){
+        toUpsert.push({ row:{ user_id:userId, kind, record_id:obj.id, data:obj }, id:obj.id, serialized });
+      }
+    }
+    const toDelete = [];
+    for(const oldId of map.keys()){
+      if(!currentIds.has(oldId)) toDelete.push(oldId);
+    }
+    for(let i = 0; i < toUpsert.length; i += 5){
+      const chunk = toUpsert.slice(i, i + 5);
+      const { error } = await sb.from('armario_records').upsert(chunk.map(c => c.row), { onConflict:'user_id,kind,record_id' });
+      if(error) throw error;
+      chunk.forEach(c => map.set(c.id, c.serialized));
+    }
+    for(let i = 0; i < toDelete.length; i += 50){
+      const chunk = toDelete.slice(i, i + 50);
+      const { error } = await sb.from('armario_records').delete().eq('user_id', userId).eq('kind', kind).in('record_id', chunk);
+      if(error) throw error;
+      chunk.forEach(id => map.delete(id));
+    }
+  }
+
+  async function syncSingleState(userId, key){
+    const val = state[key];
+    const serialized = JSON.stringify(val);
+    if(synced[key] === serialized) return;
+    const { error } = await sb.from('armario_records').upsert(
+      { user_id:userId, kind:'state', record_id:key, data:val },
+      { onConflict:'user_id,kind,record_id' }
+    );
+    if(error) throw error;
+    synced[key] = serialized;
+  }
+
+  async function runFlush(){
+    if(!sb || !auth.user || auth.localOnly) return;
+    if(flushing) return flushPromise;
+    flushing = true;
+    const userId = auth.user.id;
+    flushPromise = (async () => {
+      while(pending.size > 0 && auth.user && auth.user.id === userId){
+        const keys = [...pending];
+        pending.clear();
+        setSyncState('syncing');
+        const failed = [];
+        let lastErr = null;
+        for(const k of keys){
+          try{
+            if(k === 'items') await syncCollection(userId, 'items', 'item');
+            else if(k === 'inspos') await syncCollection(userId, 'inspos', 'inspo');
+            else if(k === 'looks' || k === 'history' || k === 'profile') await syncSingleState(userId, k);
+          }catch(e){
+            failed.push(k);
+            lastErr = e;
+          }
+        }
+        if(failed.length){
+          failed.forEach(k => pending.add(k));
+          const msg = humanizeDbError(lastErr);
+          const wasErr = auth.syncState === 'error' && auth.syncError === msg;
+          setSyncState('error', msg);
+          if(!wasErr) toast(msg);
+          break;
+        }
+        setSyncState('synced', null);
+      }
+      flushing = false;
+    })();
+    return flushPromise;
+  }
+
+  function scheduleSync(keys){
+    if(!sb || !auth.user || auth.localOnly) return;
+    keys.forEach(k => pending.add(k));
+    clearTimeout(timer);
+    timer = setTimeout(() => { timer = null; runFlush(); }, 350);
+  }
+
+  async function flushNow(){
+    clearTimeout(timer); timer = null;
+    if(pending.size > 0) await runFlush();
+  }
+
+  async function load(userId){
+    reset();
+    if(!sb) return false;
+    setSyncState('syncing');
+    const { data, error } = await sb
+      .from('armario_records')
+      .select('kind, record_id, data')
+      .eq('user_id', userId);
+    if(!auth.user || auth.user.id !== userId) return false;
+    if(error){
+      const msg = humanizeDbError(error);
+      setSyncState('error', msg);
+      toast(msg);
+      return false;
+    }
+    const items = [], inspos = [];
+    let looks = [], history = [], profile = { palette:null, location:null };
+    for(const row of (data || [])){
+      if(row.kind === 'item' && row.data){
+        items.push(row.data);
+        synced.items.set(row.record_id, JSON.stringify(row.data));
+      } else if(row.kind === 'inspo' && row.data){
+        inspos.push(row.data);
+        synced.inspos.set(row.record_id, JSON.stringify(row.data));
+      } else if(row.kind === 'state'){
+        if(row.record_id === 'looks'){ looks = Array.isArray(row.data) ? row.data : []; synced.looks = JSON.stringify(looks); }
+        if(row.record_id === 'history'){ history = Array.isArray(row.data) ? row.data : []; synced.history = JSON.stringify(history); }
+        if(row.record_id === 'profile'){ profile = Object.assign({ palette:null, location:null }, row.data || {}); synced.profile = JSON.stringify(profile); }
+      }
+    }
+    items.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+    inspos.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    state.items = items;
+    state.inspos = inspos;
+    state.looks = looks;
+    state.history = history;
+    state.profile = profile;
+    await Promise.all(['items', 'inspos', 'looks', 'history', 'profile'].map(k => Store.set(k, state[k])));
+    setSyncState('synced', null);
+
+    // Si la cuenta en la nube está vacía, ofrecer subir prendas locales previas
+    if((data || []).length === 0){
+      const [lItems, lInspos, lLooks, lHist, lProf] = await Promise.all(['items', 'inspos', 'looks', 'history', 'profile'].map(k => Store.getRaw(k)));
+      const hasLegacy = (Array.isArray(lItems) && lItems.length) || (Array.isArray(lInspos) && lInspos.length) || (Array.isArray(lLooks) && lLooks.length);
+      if(hasLegacy){
+        const n = Array.isArray(lItems) ? lItems.length : 0;
+        if(confirm(`Encontré ${n} prendas guardadas en este dispositivo antes de crear tu cuenta. ¿Querés subirlas a tu cuenta ahora?`)){
+          state.items = Array.isArray(lItems) ? lItems : [];
+          state.inspos = Array.isArray(lInspos) ? lInspos : [];
+          state.looks = Array.isArray(lLooks) ? lLooks : [];
+          state.history = Array.isArray(lHist) ? lHist : [];
+          state.profile = Object.assign({ palette:null, location:null }, lProf || {});
+          persist('items', 'inspos', 'looks', 'history', 'profile');
+          await Promise.all(['items', 'inspos', 'looks', 'history', 'profile'].map(k => Store.delRaw(k)));
+          toast('Tus prendas locales se están subiendo a la nube ✓');
+        }
+      }
+    }
+    return true;
+  }
+
+  return { reset, load, scheduleSync, flushNow };
+})();
+
+function persist(...keys){
+  keys.forEach(k => Store.set(k, state[k]));
+  Cloud.scheduleSync(keys);
+}
 
 /* =========================================================
    Color: conversiones, distancia perceptual, armonías
@@ -2018,9 +2348,35 @@ function openQuiz(){
 function openSettings(){
   const p = state.profile.palette, loc = state.profile.location;
   const hasDemo = state.items.some(i => i.demo);
+  const syncLabel = auth.syncState === 'syncing'
+    ? 'Sincronizando con Supabase…'
+    : auth.syncState === 'error'
+      ? (auth.syncError || 'Error al sincronizar')
+      : 'Sincronizado en la nube ✓';
+  const accountBlock = auth.user
+    ? `<p class="section-label" style="margin-top:14px">Tu cuenta</p>
+       <div class="account-card">
+         <div class="account-email">${esc(auth.user.email || 'Usuario')}</div>
+         <div class="account-meta" style="${auth.syncState === 'error' ? 'color:var(--oxblood)' : ''}">${esc(syncLabel)}</div>
+       </div>
+       <div class="btn-row">
+         <button class="ghost" data-action="sync-now">Sincronizar</button>
+         <button class="danger" data-action="logout">Cerrar sesión</button>
+       </div>`
+    : `<p class="section-label" style="margin-top:14px">Cuenta</p>
+       <div class="account-card">
+         <div class="account-email">Modo local (sin cuenta)</div>
+         <div class="account-meta">${sb ? 'Iniciá sesión para guardar tu armario en la nube.' : 'Pegá tu Publishable key en index.html para activar cuentas con Supabase.'}</div>
+       </div>
+       ${sb ? '<button class="accent" data-action="open-login" style="margin-bottom:6px">Iniciar sesión o crear cuenta</button>' : ''}`;
+  const defaultStorageText = auth.user
+    ? 'Tus datos se sincronizan en tu cuenta de Supabase y se guardan en caché en este dispositivo.'
+    : 'Todo se guarda sólo en este dispositivo. Hacé un backup de vez en cuando.';
   openSheet('settings', `
     <h2 class="sheet-title">Ajustes</h2>
-    <p class="section-label" style="margin-top:16px">Tu colorimetría personal</p>
+    ${accountBlock}
+
+    <p class="section-label" style="margin-top:22px">Tu colorimetría personal</p>
     <p class="hint" style="margin:-6px 0 12px">Las prendas que van cerca de la cara (arriba, vestidos, abrigos) suman puntos si son de tu paleta.</p>
     <div class="season-grid">${Object.entries(PERSONAL_PALETTES).map(([k, v]) => `
       <button class="season-card ${p === k ? 'active' : ''}" data-action="set-palette" data-key="${k}">
@@ -2036,7 +2392,7 @@ function openSettings(){
     <div class="setting-row"><span>${loc ? esc(loc.name) : 'Sin ubicación'}</span><button class="ghost small" data-action="city">${loc ? 'Cambiar' : 'Configurar'}</button></div>
 
     <p class="section-label" style="margin-top:24px">Tus datos</p>
-    <p class="hint" id="storageInfo" style="margin:-6px 0 12px">Todo se guarda sólo en este dispositivo. Hacé un backup de vez en cuando.</p>
+    <p class="hint" id="storageInfo" style="margin:-6px 0 12px">${defaultStorageText}</p>
     <div class="btn-row">
       <button class="ghost" data-action="export">Exportar backup</button>
       <button class="ghost" data-action="import">Importar</button>
@@ -2047,7 +2403,11 @@ function openSettings(){
     if(navigator.storage && navigator.storage.estimate){
       navigator.storage.estimate().then(e => {
         const el = $('#storageInfo');
-        if(el && e.usage) el.textContent = `Todo se guarda sólo en este dispositivo (${(e.usage / 1048576).toFixed(1)} MB). Hacé un backup de vez en cuando.`;
+        if(el && e.usage){
+          el.textContent = auth.user
+            ? `Sincronizado con tu cuenta · caché local: ${(e.usage / 1048576).toFixed(1)} MB.`
+            : `Todo se guarda sólo en este dispositivo (${(e.usage / 1048576).toFixed(1)} MB). Hacé un backup de vez en cuando.`;
+        }
       }).catch(() => {});
     }
   });
@@ -2290,6 +2650,31 @@ const actions = {
     ui.current = null; ui.outfits = []; ui.locked.clear(); ui.inspoId = null;
     persist('items', 'inspos', 'looks', 'history'); closeSheet(); renderAll(); toast('Armario vacío');
   },
+  'auth-tab': d => { auth.mode = d.mode; auth.msg = ''; auth.msgKind = ''; renderAuthView(); },
+  'auth-forgot': () => { auth.mode = 'forgot'; auth.msg = ''; auth.msgKind = ''; renderAuthView(); },
+  'auth-back-login': () => { auth.mode = 'login'; auth.msg = ''; auth.msgKind = ''; renderAuthView(); },
+  'use-local': () => enterLocalMode(),
+  'open-login': () => {
+    closeSheet();
+    auth.localOnly = false; auth.mode = 'login'; auth.msg = ''; auth.msgKind = '';
+    $('#appRoot').classList.add('locked-auth');
+    renderAuthView();
+  },
+  'sync-now': async () => {
+    if(!sb || !auth.user) return;
+    toast('Sincronizando…');
+    await Cloud.flushNow();
+    if(auth.syncState !== 'error'){
+      const ok = await Cloud.load(auth.user.id);
+      if(ok){
+        renderAll();
+        if(state.profile.location) refreshWeather(false);
+        toast('Armario sincronizado ✓');
+      }
+    }
+    if(ui.sheet === 'settings') openSettings();
+  },
+  logout: () => logout(),
 };
 
 function bindEvents(){
@@ -2336,6 +2721,7 @@ function bindEvents(){
 
   // Pegar imagen (Ctrl+V) en Inspo o Agregar
   document.addEventListener('paste', e => {
+    if($('#appRoot').classList.contains('locked-auth')) return;
     const item = [...((e.clipboardData && e.clipboardData.items) || [])].find(i => i.type.startsWith('image/'));
     if(!item) return;
     const file = item.getAsFile();
@@ -2345,6 +2731,284 @@ function bindEvents(){
 
   // Backup
   $('#importInput').addEventListener('change', e => { if(e.target.files[0]) importBackup(e.target.files[0]); e.target.value = ''; });
+}
+
+/* =========================================================
+   Autenticación (Supabase Auth) + ciclo de vida
+   ========================================================= */
+function humanizeAuthError(err){
+  const m = String((err && err.message) || err || '');
+  if(/Invalid login credentials/i.test(m)) return 'Correo o contraseña incorrectos.';
+  if(/Email not confirmed/i.test(m)) return 'Falta confirmar tu correo. Revisá tu bandeja de entrada o spam.';
+  if(/User already registered/i.test(m)) return 'Ese correo ya está registrado. Probá iniciar sesión.';
+  if(/Password should be at least/i.test(m)) return 'La contraseña debe tener al menos 6 caracteres.';
+  if(/Unable to validate email|Invalid email/i.test(m)) return 'Ingresá un correo electrónico válido.';
+  if(/rate limit|For security purposes/i.test(m)) return 'Demasiados intentos seguidos. Esperá unos segundos y volvé a probar.';
+  if(/Failed to fetch|NetworkError|Load failed/i.test(m)) return 'No se pudo conectar con Supabase. Revisá tu conexión a internet.';
+  return m || 'Ocurrió un error al autenticar. Probá de nuevo.';
+}
+
+function resetAppState(){
+  Object.assign(state, emptyState());
+  ui.filter = 'all'; ui.search = ''; ui.sort = 'recent';
+  ui.locked.clear(); ui.current = null; ui.outfits = []; ui.outfitError = null;
+  ui.inspoId = null; ui.weather = null; ui.weatherStatus = 'idle'; ui.editingId = null;
+  const s = $('#searchInput'); if(s) s.value = '';
+  const st = $('#sortSelect'); if(st) st.value = 'recent';
+  resetForm();
+  closeSheet();
+  Cloud.reset();
+}
+
+function renderAuthView(){
+  const card = $('#authCard');
+  if(!card) return;
+  const msgHtml = auth.msg ? `<div class="auth-msg ${auth.msgKind || ''}">${esc(auth.msg)}</div>` : '';
+
+  if(!sb){
+    const offline = typeof window.supabase === 'undefined';
+    card.innerHTML = `
+      <div class="auth-msg warn">
+        ${offline
+          ? 'No se pudo cargar Supabase (sin conexión a internet). Podés usar tu armario en modo local.'
+          : '<b>Falta un paso:</b> abrí <code>index.html</code> y reemplazá <code>TU_ANON_KEY_AQUI</code> por tu <b>Publishable key</b> de Supabase para activar cuentas y base de datos.'}
+      </div>
+      <button type="button" class="accent" data-action="use-local">Continuar en modo local</button>
+      <p class="hint auth-foot">En modo local tus prendas se guardan sólo en este navegador.</p>`;
+    return;
+  }
+
+  if(auth.mode === 'recovery'){
+    card.innerHTML = `
+      <p class="section-label">Nueva contraseña</p>
+      ${msgHtml}
+      <form id="authForm">
+        <div class="field">
+          <label for="authPass">Nueva contraseña</label>
+          <input type="password" id="authPass" minlength="6" autocomplete="new-password" placeholder="Mínimo 6 caracteres" required>
+        </div>
+        <div class="field">
+          <label for="authPass2">Repetir contraseña</label>
+          <input type="password" id="authPass2" minlength="6" autocomplete="new-password" placeholder="Repetí tu contraseña" required>
+        </div>
+        <button type="submit" class="accent" ${auth.busy ? 'disabled' : ''}>${auth.busy ? 'Guardando…' : 'Guardar contraseña'}</button>
+      </form>`;
+    $('#authForm').addEventListener('submit', submitAuthForm);
+    return;
+  }
+
+  if(auth.mode === 'forgot'){
+    card.innerHTML = `
+      <p class="section-label">Recuperar contraseña</p>
+      <p class="hint" style="margin:-6px 0 14px">Ingresá tu correo y te enviamos un enlace para elegir una nueva contraseña.</p>
+      ${msgHtml}
+      <form id="authForm">
+        <div class="field">
+          <label for="authEmail">Correo electrónico</label>
+          <input type="email" id="authEmail" value="${esc(auth.email || '')}" autocomplete="email" placeholder="tu@correo.com" required>
+        </div>
+        <button type="submit" class="accent" ${auth.busy ? 'disabled' : ''}>${auth.busy ? 'Enviando…' : 'Enviar enlace'}</button>
+      </form>
+      <div class="auth-foot">
+        <button type="button" class="link-btn" data-action="auth-back-login">Volver a iniciar sesión</button>
+      </div>`;
+    $('#authForm').addEventListener('submit', submitAuthForm);
+    return;
+  }
+
+  const isSignup = auth.mode === 'signup';
+  card.innerHTML = `
+    <div class="auth-tabs" role="tablist">
+      <button type="button" class="auth-tab ${!isSignup ? 'active' : ''}" data-action="auth-tab" data-mode="login">Iniciar sesión</button>
+      <button type="button" class="auth-tab ${isSignup ? 'active' : ''}" data-action="auth-tab" data-mode="signup">Crear cuenta</button>
+    </div>
+    ${msgHtml}
+    <form id="authForm">
+      <div class="field">
+        <label for="authEmail">Correo electrónico</label>
+        <input type="email" id="authEmail" value="${esc(auth.email || '')}" autocomplete="email" placeholder="tu@correo.com" required>
+      </div>
+      <div class="field">
+        <label for="authPass">Contraseña</label>
+        <input type="password" id="authPass" minlength="6" autocomplete="${isSignup ? 'new-password' : 'current-password'}" placeholder="${isSignup ? 'Mínimo 6 caracteres' : 'Tu contraseña'}" required>
+      </div>
+      ${isSignup ? `
+        <div class="field">
+          <label for="authPass2">Confirmar contraseña</label>
+          <input type="password" id="authPass2" minlength="6" autocomplete="new-password" placeholder="Repetí tu contraseña" required>
+        </div>` : ''}
+      <button type="submit" class="accent" ${auth.busy ? 'disabled' : ''}>
+        ${auth.busy ? (isSignup ? 'Creando cuenta…' : 'Ingresando…') : (isSignup ? 'Crear cuenta' : 'Iniciar sesión')}
+      </button>
+    </form>
+    <div class="auth-foot">
+      ${!isSignup ? '<button type="button" class="link-btn" data-action="auth-forgot">¿Olvidaste tu contraseña?</button>' : ''}
+      <p class="hint" style="margin:10px 0 0">Cada usuario tiene su propio armario privado sincronizado en la nube.</p>
+    </div>`;
+  $('#authForm').addEventListener('submit', submitAuthForm);
+}
+
+async function submitAuthForm(e){
+  e.preventDefault();
+  if(!sb || auth.busy) return;
+  const email = ($('#authEmail') ? $('#authEmail').value : '').trim();
+  if(email) auth.email = email;
+  const pass = $('#authPass') ? $('#authPass').value : '';
+  const pass2 = $('#authPass2') ? $('#authPass2').value : '';
+
+  auth.msg = ''; auth.msgKind = '';
+
+  if(auth.mode === 'recovery'){
+    if(pass.length < 6){ auth.msg = 'La contraseña debe tener al menos 6 caracteres.'; auth.msgKind = 'error'; renderAuthView(); return; }
+    if(pass !== pass2){ auth.msg = 'Las contraseñas no coinciden.'; auth.msgKind = 'error'; renderAuthView(); return; }
+    auth.busy = true; renderAuthView();
+    const { data, error } = await sb.auth.updateUser({ password:pass });
+    auth.busy = false;
+    if(error){ auth.msg = humanizeAuthError(error); auth.msgKind = 'error'; renderAuthView(); return; }
+    auth.mode = 'login';
+    if(data && data.user){
+      toast('Contraseña actualizada ✓');
+      await enterAppForUser(data.user);
+    } else {
+      auth.msg = 'Contraseña actualizada. Ya podés iniciar sesión.'; auth.msgKind = 'ok';
+      renderAuthView();
+    }
+    return;
+  }
+
+  if(auth.mode === 'forgot'){
+    if(!email){ auth.msg = 'Ingresá tu correo electrónico.'; auth.msgKind = 'error'; renderAuthView(); return; }
+    auth.busy = true; renderAuthView();
+    const redirectTo = window.location.origin + window.location.pathname;
+    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo });
+    auth.busy = false;
+    if(error){ auth.msg = humanizeAuthError(error); auth.msgKind = 'error'; }
+    else { auth.msg = 'Si ese correo está registrado, te enviamos un enlace para restablecer tu contraseña.'; auth.msgKind = 'ok'; }
+    renderAuthView();
+    return;
+  }
+
+  if(auth.mode === 'signup'){
+    if(pass.length < 6){ auth.msg = 'La contraseña debe tener al menos 6 caracteres.'; auth.msgKind = 'error'; renderAuthView(); return; }
+    if(pass !== pass2){ auth.msg = 'Las contraseñas no coinciden.'; auth.msgKind = 'error'; renderAuthView(); return; }
+    auth.busy = true; renderAuthView();
+    const redirectTo = window.location.origin + window.location.pathname;
+    const { data, error } = await sb.auth.signUp({ email, password:pass, options:{ emailRedirectTo:redirectTo } });
+    auth.busy = false;
+    if(error){ auth.msg = humanizeAuthError(error); auth.msgKind = 'error'; renderAuthView(); return; }
+    if(data && data.session && data.session.user){
+      toast('¡Cuenta creada! Bienvenido/a ✓');
+      await enterAppForUser(data.session.user);
+    } else {
+      auth.mode = 'login';
+      auth.msg = '¡Cuenta creada! Revisá tu correo para confirmarla y luego iniciá sesión.';
+      auth.msgKind = 'ok';
+      renderAuthView();
+    }
+    return;
+  }
+
+  // login
+  auth.busy = true; renderAuthView();
+  const { data, error } = await sb.auth.signInWithPassword({ email, password:pass });
+  auth.busy = false;
+  if(error){ auth.msg = humanizeAuthError(error); auth.msgKind = 'error'; renderAuthView(); return; }
+  if(data && data.user) await enterAppForUser(data.user);
+}
+
+async function loadFromLocalStore(runLegacyMigration = false){
+  const [items, inspos, looks, history, profile] = await Promise.all(['items', 'inspos', 'looks', 'history', 'profile'].map(k => Store.get(k)));
+  state.items = Array.isArray(items) ? items : [];
+  state.inspos = Array.isArray(inspos) ? inspos : [];
+  state.looks = Array.isArray(looks) ? looks : [];
+  state.history = Array.isArray(history) ? history : [];
+  state.profile = Object.assign({ palette:null, location:null }, profile || {});
+  if(runLegacyMigration && !Array.isArray(items)) await migrateV1();
+}
+
+async function enterAppForUser(user){
+  if(!user) return;
+  if(auth.loadedUserId === user.id){
+    $('#appRoot').classList.remove('locked-auth');
+    renderSyncStatus();
+    return;
+  }
+  auth.user = user;
+  auth.localOnly = false;
+  auth.loadedUserId = user.id;
+  resetAppState();
+  const card = $('#authCard');
+  if(card && $('#appRoot').classList.contains('locked-auth')){
+    card.innerHTML = '<div class="auth-loading">Cargando tu armario…</div>';
+  }
+  const ok = await Cloud.load(user.id);
+  if(!auth.user || auth.user.id !== user.id) return;
+  if(!ok) await loadFromLocalStore(false);
+  $('#appRoot').classList.remove('locked-auth');
+  renderAll();
+  renderSyncStatus();
+  go('closet');
+  if(state.profile.location) refreshWeather(false);
+}
+
+async function enterLocalMode(){
+  auth.user = null;
+  auth.localOnly = true;
+  auth.loadedUserId = null;
+  auth.syncState = 'local';
+  auth.syncError = null;
+  resetAppState();
+  await loadFromLocalStore(true);
+  $('#appRoot').classList.remove('locked-auth');
+  renderAll();
+  renderSyncStatus();
+  go('closet');
+  if(state.profile.location) refreshWeather(false);
+}
+
+async function logout(){
+  await Cloud.flushNow();
+  closeSheet();
+  if(sb){
+    try{ await sb.auth.signOut(); }catch(e){}
+  }
+  auth.user = null;
+  auth.loadedUserId = null;
+  auth.localOnly = false;
+  auth.syncState = 'idle';
+  auth.syncError = null;
+  auth.mode = 'login';
+  auth.msg = '';
+  auth.msgKind = '';
+  resetAppState();
+  $('#appRoot').classList.add('locked-auth');
+  renderAuthView();
+  toast('Sesión cerrada');
+}
+
+async function handleAuthChange(event, session){
+  if(event === 'PASSWORD_RECOVERY'){
+    auth.mode = 'recovery'; auth.msg = ''; auth.msgKind = '';
+    $('#appRoot').classList.add('locked-auth');
+    renderAuthView();
+    return;
+  }
+  if(event === 'SIGNED_OUT'){
+    if(!auth.localOnly){
+      auth.user = null; auth.loadedUserId = null; auth.mode = 'login';
+      resetAppState();
+      $('#appRoot').classList.add('locked-auth');
+      renderAuthView();
+    }
+    return;
+  }
+  if(session && session.user){
+    if(auth.mode === 'recovery') return;
+    await enterAppForUser(session.user);
+  } else if(!auth.localOnly){
+    $('#appRoot').classList.add('locked-auth');
+    renderAuthView();
+  }
 }
 
 /* =========================================================
@@ -2374,16 +3038,37 @@ async function init(){
   bindEvents();
   resetForm();
   renderHarmonyChips();
-  const [items, inspos, looks, history, profile] = await Promise.all(['items', 'inspos', 'looks', 'history', 'profile'].map(k => Store.get(k)));
-  state.items = Array.isArray(items) ? items : [];
-  state.inspos = Array.isArray(inspos) ? inspos : [];
-  state.looks = Array.isArray(looks) ? looks : [];
-  state.history = Array.isArray(history) ? history : [];
-  state.profile = Object.assign({ palette:null, location:null }, profile || {});
-  if(!Array.isArray(items)) await migrateV1();
   if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-  renderAll();
-  if(state.profile.location) refreshWeather(false);
+
+  if(!sb){
+    $('#appRoot').classList.add('locked-auth');
+    renderAuthView();
+    return;
+  }
+
+  sb.auth.onAuthStateChange((event, session) => {
+    setTimeout(() => handleAuthChange(event, session), 0);
+  });
+
+  try{
+    const { data } = await sb.auth.getSession();
+    const isRecoveryHash = /type=recovery/i.test(window.location.hash || '');
+    if(isRecoveryHash){
+      auth.mode = 'recovery';
+      $('#appRoot').classList.add('locked-auth');
+      renderAuthView();
+    } else if(data && data.session && data.session.user){
+      await enterAppForUser(data.session.user);
+    } else {
+      $('#appRoot').classList.add('locked-auth');
+      renderAuthView();
+    }
+  }catch(e){
+    auth.msg = humanizeAuthError(e);
+    auth.msgKind = 'error';
+    $('#appRoot').classList.add('locked-auth');
+    renderAuthView();
+  }
 }
 window.appReady = init();
 </script>
