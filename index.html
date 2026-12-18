@@ -32,39 +32,54 @@
     --safe-b: env(safe-area-inset-bottom, 0px);
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
-  html,body{height:100%;}
+  html{height:100%; overflow:hidden; overflow:clip;}
   body{
     margin:0;
+    position:fixed; inset:0;
+    width:100%;
+    height:100%;
+    height:100dvh;
+    overflow:hidden;
+    overflow:clip;
     background:var(--paper);
     color:var(--ink);
     font-family:'Work Sans', sans-serif;
     -webkit-font-smoothing:antialiased;
-    overscroll-behavior-y:none;
-  }
-  @media (display-mode: standalone){
-    .topbar{ padding-top:calc(20px + env(safe-area-inset-top, 0px)); }
+    overscroll-behavior:none;
   }
 
   /* --- Shell tipo app móvil, centrado en desktop --- */
   .app{
     max-width:460px;
     margin:0 auto;
-    min-height:100vh;
+    height:100%;
+    display:flex;
+    flex-direction:column;
     background:var(--paper);
     position:relative;
-    box-shadow:var(--shadow-md);
+    overflow:hidden;
+    overflow:clip;
   }
   @media (min-width:520px){
-    body{background:#D8D2C4;}
-    .app{margin:24px auto; min-height:calc(100vh - 48px); border-radius:28px; overflow:hidden;}
+    body{position:static; background:#D8D2C4; padding:24px 0;}
+    .app{
+      height:calc(100vh - 48px);
+      height:calc(100dvh - 48px);
+      border-radius:28px;
+      box-shadow:var(--shadow-md);
+    }
   }
 
   /* --- Header --- */
   .topbar{
-    position:sticky; top:0; z-index:20;
+    flex-shrink:0;
+    position:relative; z-index:20;
     background:var(--paper);
-    padding:20px 20px 14px;
+    padding:16px 20px 12px;
     border-bottom:1px solid var(--line);
+  }
+  @media (display-mode: standalone){
+    .topbar{ padding-top:calc(16px + env(safe-area-inset-top, 0px)); }
   }
   .topbar-row{display:flex; justify-content:space-between; align-items:center; gap:10px;}
   .topbar h1{
@@ -95,8 +110,12 @@
 
   /* --- Contenido / pantallas --- */
   .content{
-    padding:20px 20px calc(var(--nav-h) + var(--safe-b) + 28px);
-    min-height:calc(100vh - 90px);
+    flex:1 1 auto;
+    min-height:0;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior-y:contain;
+    padding:18px 20px 36px;
   }
   .screen{display:none; animation:fadein .22s ease;}
   .screen.active{display:block;}
@@ -162,7 +181,7 @@
     background:var(--paper-raised); border:1px solid var(--line); border-radius:12px; padding:0 12px;
   }
   .search svg{width:15px; height:15px; stroke:var(--ink-soft); fill:none; stroke-width:1.8; flex-shrink:0;}
-  .search input{border:none; background:none; font-family:'Work Sans',sans-serif; font-size:14px; padding:11px 0; width:100%; color:var(--ink); outline:none;}
+  .search input{border:none; background:none; font-family:'Work Sans',sans-serif; font-size:16px; padding:10px 0; width:100%; color:var(--ink); outline:none;}
   .mini-select{
     font-family:'IBM Plex Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.04em;
     border:1px solid var(--line); border-radius:12px; color:var(--ink-soft);
@@ -282,8 +301,8 @@
   }
   .field input, .field select, .pin-search input, .title-input{
     font-family:'Work Sans',sans-serif;
-    font-size:15px;
-    padding:13px 14px;
+    font-size:16px;
+    padding:12px 14px;
     border:1px solid var(--line);
     border-radius:12px;
     background:#fff;
@@ -422,7 +441,7 @@
 
   /* --- Inspo --- */
   .pin-search{display:flex; gap:8px; margin-bottom:10px;}
-  .pin-search input{padding:12px 14px; font-size:14px;}
+  .pin-search input{padding:11px 14px; font-size:16px;}
   .aesthetics{display:flex; gap:12px; overflow-x:auto; margin:0 -20px 22px; padding:2px 20px 6px;}
   .ae{flex-shrink:0; width:138px; background:var(--paper-raised); border:1px solid var(--line); border-radius:16px; overflow:hidden; cursor:pointer; box-shadow:var(--shadow-sm);}
   .ae-bands{display:flex; height:86px;}
@@ -442,16 +461,20 @@
   .pin-name{font-family:'Fraunces',serif; font-weight:600; font-size:13px; padding:8px 10px 10px; line-height:1.25;}
 
   /* --- Sheet --- */
-  .sheet-backdrop{position:fixed; inset:0; background:rgba(36,31,28,0.38); opacity:0; pointer-events:none; transition:opacity .25s ease; z-index:40;}
+  .sheet-backdrop{position:absolute; inset:0; background:rgba(36,31,28,0.38); opacity:0; pointer-events:none; transition:opacity .25s ease; z-index:40;}
   .sheet-backdrop.show{opacity:1; pointer-events:auto;}
   .sheet{
-    position:fixed; left:0; right:0; bottom:0; max-width:460px; margin:0 auto;
-    background:var(--paper); border-radius:24px 24px 0 0; max-height:90vh; overflow-y:auto;
-    transform:translateY(105%); transition:transform .3s cubic-bezier(.2,.8,.2,1);
+    position:absolute; left:0; right:0; bottom:0;
+    background:var(--paper); border-radius:24px 24px 0 0; max-height:88%; overflow-y:auto;
+    transform:translateY(105%); visibility:hidden; pointer-events:none;
+    transition:transform .3s cubic-bezier(.2,.8,.2,1), visibility 0s linear .3s;
     z-index:41; padding:10px 20px calc(26px + var(--safe-b)); box-shadow:var(--shadow-md);
     -webkit-overflow-scrolling:touch;
   }
-  .sheet.show{transform:translateY(0);}
+  .sheet.show{
+    transform:translateY(0); visibility:visible; pointer-events:auto;
+    transition:transform .3s cubic-bezier(.2,.8,.2,1), visibility 0s linear 0s;
+  }
   .sheet-handle{width:40px; height:4px; border-radius:2px; background:rgba(36,31,28,0.18); margin:0 auto 14px;}
   .sheet-title{font-family:'Fraunces',serif; font-size:22px; font-weight:600; margin:0 0 8px; letter-spacing:-0.01em;}
   .title-input{font-family:'Fraunces',serif; font-weight:600; font-size:20px; margin-bottom:4px;}
@@ -528,30 +551,28 @@
 
   /* --- Toast --- */
   .toast{
-    position:fixed; left:50%; bottom:calc(var(--nav-h) + var(--safe-b) + 16px);
+    position:absolute; left:50%; bottom:calc(var(--nav-h) + var(--safe-b) + 14px);
     transform:translate(-50%, 20px); background:var(--ink); color:var(--paper);
     padding:12px 16px; border-radius:14px; font-size:13px; line-height:1.4;
     display:flex; gap:14px; align-items:center; opacity:0; pointer-events:none;
-    transition:all .25s ease; z-index:60; width:max-content; max-width:min(420px, calc(100% - 40px)); box-shadow:var(--shadow-md);
+    transition:all .25s ease; z-index:60; width:max-content; max-width:calc(100% - 36px); box-shadow:var(--shadow-md);
   }
   .toast.show{opacity:1; transform:translate(-50%,0); pointer-events:auto;}
   .toast-btn{width:auto; padding:0; background:none; color:var(--kraft); font-size:11px; flex-shrink:0;}
 
   /* --- Bottom nav tipo app --- */
   .bottom-nav{
-    position:fixed;
-    bottom:0; left:0; right:0;
-    max-width:460px;
-    margin:0 auto;
-    background:rgba(247,243,234,0.92);
+    flex-shrink:0;
+    position:relative;
+    width:100%;
+    background:rgba(247,243,234,0.96);
     backdrop-filter:blur(10px);
     -webkit-backdrop-filter:blur(10px);
     border-top:1px solid var(--line);
     display:flex;
-    padding:10px 8px calc(10px + var(--safe-b));
+    padding:8px 8px calc(8px + var(--safe-b));
     z-index:30;
   }
-  @media (min-width:520px){ .bottom-nav{ border-radius:0 0 28px 28px; } }
   .nav-btn{
     flex:1;
     display:flex; flex-direction:column; align-items:center; gap:4px;
@@ -583,6 +604,7 @@
   .app.locked-auth > .content,
   .app.locked-auth > .bottom-nav{ display:none; }
   .app:not(.locked-auth) > .auth-view{ display:none; }
+  .app.locked-auth > .toast{ bottom:calc(20px + var(--safe-b)); }
   .topbar-subrow{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:2px;}
   .topbar-subrow .sub{margin-top:0;}
   .sync-pill{
@@ -600,11 +622,11 @@
   @keyframes pulse-dot{ 0%,100%{opacity:1;} 50%{opacity:.25;} }
 
   .auth-view{
-    min-height:100vh; display:flex; flex-direction:column; justify-content:center;
-    padding:32px 22px calc(32px + var(--safe-b)); animation:fadein .25s ease;
+    flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
+    display:flex; flex-direction:column;
+    padding:28px 22px calc(28px + var(--safe-b)); animation:fadein .25s ease;
   }
-  @media (min-width:520px){ .auth-view{ min-height:calc(100vh - 48px); } }
-  .auth-brand{text-align:center; margin-bottom:24px;}
+  .auth-brand{text-align:center; margin:auto 0 24px;}
   .auth-logo{
     width:56px; height:56px; border-radius:50%; margin:0 auto 14px;
     background:var(--oxblood-soft); border:1px solid rgba(122,46,46,0.18);
@@ -613,7 +635,7 @@
   .auth-logo svg{width:26px; height:26px; stroke:currentColor; fill:none; stroke-width:1.7;}
   .auth-brand h1{font-family:'Fraunces',serif; font-weight:600; font-size:28px; margin:0; letter-spacing:-0.015em;}
   .auth-brand p{font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft); margin:6px 0 0;}
-  .auth-card{background:var(--paper-raised); border:1px solid var(--line); border-radius:20px; padding:20px; box-shadow:var(--shadow-sm);}
+  .auth-card{background:var(--paper-raised); border:1px solid var(--line); border-radius:20px; padding:20px; box-shadow:var(--shadow-sm); margin-bottom:auto;}
   .auth-tabs{display:grid; grid-template-columns:1fr 1fr; gap:6px; background:var(--paper); padding:4px; border-radius:14px; border:1px solid var(--line); margin-bottom:18px;}
   .auth-tab{padding:10px 8px; border-radius:10px; background:none; color:var(--ink-soft); font-size:11px;}
   .auth-tab.active{background:var(--ink); color:var(--paper);}
@@ -702,7 +724,7 @@
       <form id="addForm" autocomplete="off">
         <div class="field">
           <label for="nameInput">Nombre <span class="hint">(opcional)</span></label>
-          <input type="text" id="nameInput" placeholder="Ej: campera de jean">
+          <input type="text" id="nameInput" placeholder="Ej: chaqueta de mezclilla">
         </div>
         <div class="field">
           <label for="categoryInput">Categoría</label>
@@ -720,8 +742,8 @@
           <div class="color-current">
             <span class="swatch-lg" id="colorPreview"></span>
             <div style="min-width:0">
-              <div class="cname" id="colorNameLabel">Elegí un color</div>
-              <div class="hint" id="colorHint">Subí una foto y lo detecto solo, o elegí abajo</div>
+              <div class="cname" id="colorNameLabel">Elige un color</div>
+              <div class="hint" id="colorHint">Sube una foto y lo detecto solo, o elige abajo</div>
             </div>
             <label class="custom-color" title="Color personalizado">+<input type="color" id="customColor" value="#7A2E2E"></label>
           </div>
@@ -744,7 +766,7 @@
           </div>
         </div>
         <div class="field">
-          <label>Ocasión <span class="hint">(dejalo vacío si sirve para todo)</span></label>
+          <label>Ocasión <span class="hint">(déjalo vacío si sirve para todo)</span></label>
           <div class="chips wrap" id="occasionChips" style="margin-bottom:0"></div>
         </div>
         <button type="submit" class="accent" id="submitBtn">Agregar al armario</button>
@@ -792,7 +814,7 @@
       <div id="lockedInfo"></div>
       <div id="outfitResult"></div>
 
-      <button class="accent" id="generateBtn" style="margin-bottom:10px;">Sugerime un outfit</button>
+      <button class="accent" id="generateBtn" style="margin-bottom:10px;">Sugiéreme un outfit</button>
       <div class="btn-row" id="outfitActions" style="display:none">
         <button class="ghost" data-action="next-outfit">Otra opción</button>
         <button class="ghost" data-action="save-look">♥ Guardar</button>
@@ -816,7 +838,7 @@
         <button class="ghost" data-action="add-inspo-url">Pegar link</button>
       </div>
       <input type="file" accept="image/*" multiple id="inspoInput" class="visually-hidden">
-      <p class="hint" style="margin:0 0 22px">Tip: en Pinterest mantené apretado un pin → <b>Descargar imagen</b> (o hacé captura) y subila acá. Extraigo su paleta y armo outfits con tu ropa que se parezcan.</p>
+      <p class="hint" style="margin:0 0 22px">Tip: en Pinterest mantén presionado un pin → <b>Descargar imagen</b> (o saca pantallazo) y súbela aquí. Extraigo su paleta y armo outfits con tu ropa que se parezcan.</p>
 
       <p class="section-label">Estéticas</p>
       <div class="aesthetics" id="aesthetics"></div>
@@ -864,7 +886,7 @@
 'use strict';
 /* =========================================================
    CONFIGURACIÓN DE SUPABASE
-   Reemplazá TU_ANON_KEY_AQUI por tu Publishable key de Supabase
+   Reemplaza TU_ANON_KEY_AQUI por tu Publishable key de Supabase
    (en Supabase: Settings -> API Keys -> Publishable key)
    ========================================================= */
 const SUPABASE_URL = 'https://auxgpodrmuwdgsfchdqb.supabase.co';
@@ -898,7 +920,7 @@ const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
 function fmtDate(iso){
   if(!iso) return '';
   const d = new Date(iso.length <= 10 ? iso + 'T12:00:00' : iso);
-  return d.toLocaleDateString('es-AR', { day:'numeric', month:'short' });
+  return d.toLocaleDateString('es-CL', { day:'numeric', month:'short' });
 }
 function daysSince(iso){
   if(!iso) return Infinity;
@@ -907,7 +929,7 @@ function daysSince(iso){
   const now = new Date(); now.setHours(0, 0, 0, 0);
   return Math.round((now - then) / 86400000);
 }
-const money = n => '$' + Math.round(n).toLocaleString('es-AR');
+const money = n => '$' + Math.round(n).toLocaleString('es-CL');
 function hashStr(s){ let h = 2166136261; for(let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967295; }
 
 /* =========================================================
@@ -915,7 +937,7 @@ function hashStr(s){ let h = 2166136261; for(let i = 0; i < s.length; i++){ h ^=
    ========================================================= */
 const CATS = { top:'Parte de arriba', bottom:'Parte de abajo', onepiece:'Vestido / enterito', shoes:'Calzado', outerwear:'Abrigo', accessory:'Accesorio' };
 const CAT_SHORT = { top:'Arriba', bottom:'Abajo', onepiece:'Vestido', shoes:'Calzado', outerwear:'Abrigo', accessory:'Accesorio' };
-const CAT_DEFAULT_NAME = { top:'Top', bottom:'Pantalón', onepiece:'Vestido', shoes:'Calzado', outerwear:'Abrigo', accessory:'Accesorio' };
+const CAT_DEFAULT_NAME = { top:'Polera', bottom:'Pantalón', onepiece:'Vestido', shoes:'Calzado', outerwear:'Abrigo', accessory:'Accesorio' };
 const CAT_ORDER = ['outerwear', 'top', 'onepiece', 'bottom', 'shoes', 'accessory'];
 const FACE_CATS = ['top', 'onepiece', 'outerwear'];
 const SEASONS = { todo:'Todo el año', verano:'Verano', entretiempo:'Entretiempo', invierno:'Invierno', cualquiera:'Cualquier clima' };
@@ -924,17 +946,18 @@ const HARMONY_MODES = { auto:'Auto', neutral:'Neutros + acento', mono:'Monocromo
 
 const NAMED_COLORS = [
   ['Negro','#1C1C1C'],['Gris oscuro','#4A4A4A'],['Gris','#8A8A88'],['Gris claro','#C9C9C6'],['Blanco','#F5F5F2'],['Crema','#EFE6D2'],['Beige','#D8C3A5'],
-  ['Camel','#B8865B'],['Marrón','#6B4430'],['Chocolate','#3E2A20'],['Azul marino','#1F2A44'],['Azul','#2F5DA8'],['Jean','#4F6D8F'],['Celeste','#9EC5E8'],
+  ['Camel','#B8865B'],['Café','#6B4430'],['Chocolate','#3E2A20'],['Azul marino','#1F2A44'],['Azul','#2F5DA8'],['Mezclilla','#4F6D8F'],['Celeste','#9EC5E8'],
   ['Petróleo','#1F5560'],['Turquesa','#3FB8AF'],['Verde bosque','#2F4F3A'],['Verde','#3E8E5A'],['Verde oliva','#6B6B3A'],['Verde salvia','#9CB59A'],['Verde menta','#A8D5BA'],
-  ['Bordó','#6D1F2A'],['Rojo','#C0302B'],['Terracota','#B5583A'],['Coral','#F08070'],['Naranja','#E07A2E'],['Mostaza','#C9A227'],['Amarillo','#F2D04B'],
-  ['Rosa','#E8A0B4'],['Rosa viejo','#C48E8E'],['Fucsia','#D6337F'],['Lila','#B9A3D0'],['Violeta','#6B3FA0'],['Dorado','#C9A54A'],['Plateado','#BFC1C2'],
+  ['Burdeo','#6D1F2A'],['Rojo','#C0302B'],['Terracota','#B5583A'],['Coral','#F08070'],['Naranja','#E07A2E'],['Mostaza','#C9A227'],['Amarillo','#F2D04B'],
+  ['Rosado','#E8A0B4'],['Rosa palo','#C48E8E'],['Fucsia','#D6337F'],['Lila','#B9A3D0'],['Morado','#6B3FA0'],['Dorado','#C9A54A'],['Plateado','#BFC1C2'],
 ];
 const COLOR_SYNONYMS = {
-  denim:'Jean', jean:'Jean', bordo:'Bordó', burdeos:'Bordó', vino:'Bordó', granate:'Bordó', cafe:'Marrón', marron:'Marrón',
-  morado:'Violeta', purpura:'Violeta', lavanda:'Lila', marino:'Azul marino', navy:'Azul marino', oliva:'Verde oliva', militar:'Verde oliva',
-  caqui:'Verde oliva', kaki:'Verde oliva', khaki:'Beige', arena:'Beige', nude:'Beige', hueso:'Crema', marfil:'Crema', natural:'Crema', crudo:'Crema',
-  plata:'Plateado', oro:'Dorado', salmon:'Coral', cobre:'Terracota', ladrillo:'Terracota', carbon:'Gris oscuro', topo:'Gris oscuro',
-  black:'Negro', white:'Blanco', grey:'Gris', gray:'Gris', red:'Rojo', blue:'Azul', green:'Verde', pink:'Rosa', brown:'Marrón',
+  denim:'Mezclilla', jean:'Mezclilla', jeans:'Mezclilla', mezclilla:'Mezclilla', bordo:'Burdeo', burdeo:'Burdeo', burdeos:'Burdeo', vino:'Burdeo', granate:'Burdeo',
+  cafe:'Café', marron:'Café', morado:'Morado', purpura:'Morado', violeta:'Morado', lavanda:'Lila', marino:'Azul marino', navy:'Azul marino',
+  oliva:'Verde oliva', militar:'Verde oliva', caqui:'Verde oliva', kaki:'Verde oliva', khaki:'Beige', arena:'Beige', nude:'Beige',
+  hueso:'Crema', marfil:'Crema', natural:'Crema', crudo:'Crema', plata:'Plateado', oro:'Dorado', salmon:'Coral', cobre:'Terracota',
+  ladrillo:'Terracota', carbon:'Gris oscuro', topo:'Gris oscuro', rosa:'Rosado',
+  black:'Negro', white:'Blanco', grey:'Gris', gray:'Gris', red:'Rojo', blue:'Azul', green:'Verde', pink:'Rosado', brown:'Café',
 };
 
 const PERSONAL_PALETTES = {
@@ -948,7 +971,7 @@ const AESTHETICS = [
   { id:'ae_oldmoney', name:'Old money',     desc:'Quiet luxury, clásico y pulido',     palette:['#1F2A44','#EFE6D2','#B8865B','#F5F5F2','#5A3825'] },
   { id:'ae_minimal',  name:'Minimal',       desc:'Líneas limpias, blanco y negro',     palette:['#1C1C1C','#F5F5F2','#8A8A88','#D8C3A5'] },
   { id:'ae_street',   name:'Streetwear',    desc:'Urbano, oversize, un acento fuerte', palette:['#1C1C1C','#F5F5F2','#8A8A88','#4B5320','#C0302B'] },
-  { id:'ae_academia', name:'Dark academia', desc:'Tweed, bordó y verdes profundos',    palette:['#5A3825','#6D1F2A','#2F4F3A','#D8C3A5','#1C1C1C'] },
+  { id:'ae_academia', name:'Dark academia', desc:'Tweed, burdeo y verdes profundos',   palette:['#5A3825','#6D1F2A','#2F4F3A','#D8C3A5','#1C1C1C'] },
   { id:'ae_clean',    name:'Clean girl',    desc:'Cremas suaves y frescos',            palette:['#EFE6D2','#D8C3A5','#F5F5F2','#E8C4C4','#C9C9C6'] },
   { id:'ae_y2k',      name:'Y2K',           desc:'Pastel, brillo y nostalgia 2000',    palette:['#F4A6C6','#A7C7E7','#C8B6E2','#BFC1C2','#F5F5F2'] },
   { id:'ae_boho',     name:'Boho',          desc:'Tierra, texturas y calidez',         palette:['#B5583A','#C9A227','#EFE6D2','#6B6B3A','#6B4430'] },
@@ -956,22 +979,22 @@ const AESTHETICS = [
 ];
 
 const DEMO_ITEMS = [
-  ['Remera blanca básica','top','#F5F5F2','todo',['casual']],
+  ['Polera blanca básica','top','#F5F5F2','todo',['casual']],
   ['Camisa celeste','top','#9EC5E8','todo',['trabajo','casual']],
-  ['Sweater camel','top','#B8865B','invierno',['casual','trabajo']],
-  ['Remera negra','top','#1C1C1C','todo',['casual','noche']],
-  ['Blusa rosa viejo','top','#C48E8E','entretiempo',['trabajo','noche']],
-  ['Jean azul','bottom','#4F6D8F','todo',['casual']],
-  ['Pantalón sastrero negro','bottom','#1C1C1C','todo',['trabajo','formal','noche']],
+  ['Suéter camel','top','#B8865B','invierno',['casual','trabajo']],
+  ['Polera negra','top','#1C1C1C','todo',['casual','noche']],
+  ['Blusa rosa palo','top','#C48E8E','entretiempo',['trabajo','noche']],
+  ['Jeans azul','bottom','#4F6D8F','todo',['casual']],
+  ['Pantalón de vestir negro','bottom','#1C1C1C','todo',['trabajo','formal','noche']],
   ['Pantalón de lino beige','bottom','#D8C3A5','verano',['casual','trabajo']],
-  ['Pollera verde oliva','bottom','#6B6B3A','entretiempo',['casual']],
-  ['Vestido bordó','onepiece','#6D1F2A','entretiempo',['noche','formal']],
+  ['Falda verde oliva','bottom','#6B6B3A','entretiempo',['casual']],
+  ['Vestido burdeo','onepiece','#6D1F2A','entretiempo',['noche','formal']],
   ['Zapatillas blancas','shoes','#F5F5F2','todo',['casual','deporte']],
-  ['Botas marrones','shoes','#6B4430','invierno',['casual','trabajo']],
+  ['Botas café','shoes','#6B4430','invierno',['casual','trabajo']],
   ['Mocasines negros','shoes','#1C1C1C','todo',['trabajo','formal']],
   ['Trench beige','outerwear','#D8C3A5','entretiempo',['trabajo','casual']],
-  ['Campera de jean','outerwear','#4F6D8F','entretiempo',['casual']],
-  ['Tapado azul marino','outerwear','#1F2A44','invierno',['trabajo','formal']],
+  ['Chaqueta de mezclilla','outerwear','#4F6D8F','entretiempo',['casual']],
+  ['Abrigo azul marino','outerwear','#1F2A44','invierno',['trabajo','formal']],
   ['Cartera negra','accessory','#1C1C1C','todo',[]],
   ['Pañuelo terracota','accessory','#B5583A','todo',[]],
 ];
@@ -1062,7 +1085,7 @@ const Store = (() => {
       });
     }catch(e){
       try{ localStorage.setItem('armario_' + key, JSON.stringify(val)); }
-      catch(e2){ toast('No hay espacio para guardar. Exportá un backup y borrá algunas fotos.'); }
+      catch(e2){ toast('No hay espacio para guardar. Exporta un backup y borra algunas fotos.'); }
     }
   }
   async function delRaw(key){
@@ -1107,10 +1130,10 @@ function humanizeDbError(err){
   const msg = String((err && err.message) || err || '');
   const code = String((err && err.code) || '');
   if(code === '42P01' || code === 'PGRST205' || /relation .*armario_records|Could not find the table/i.test(msg)){
-    return 'Falta crear la tabla en Supabase (ejecutá supabase_setup.sql en SQL Editor).';
+    return 'Falta crear la tabla en Supabase (ejecuta supabase_setup.sql en SQL Editor).';
   }
   if(code === '42501' || /row-level security/i.test(msg)){
-    return 'Sin permisos en Supabase (revisá las políticas RLS de supabase_setup.sql).';
+    return 'Sin permisos en Supabase (revisa las políticas RLS de supabase_setup.sql).';
   }
   if(/Failed to fetch|NetworkError|Load failed/i.test(msg)){
     return 'Sin conexión. Tus cambios quedan guardados en este dispositivo.';
@@ -1276,7 +1299,7 @@ const Cloud = (() => {
       const hasLegacy = (Array.isArray(lItems) && lItems.length) || (Array.isArray(lInspos) && lInspos.length) || (Array.isArray(lLooks) && lLooks.length);
       if(hasLegacy){
         const n = Array.isArray(lItems) ? lItems.length : 0;
-        if(confirm(`Encontré ${n} prendas guardadas en este dispositivo antes de crear tu cuenta. ¿Querés subirlas a tu cuenta ahora?`)){
+        if(confirm(`Encontré ${n} prendas guardadas en este dispositivo antes de crear tu cuenta. ¿Quieres subirlas a tu cuenta ahora?`)){
           state.items = Array.isArray(lItems) ? lItems : [];
           state.inspos = Array.isArray(lInspos) ? lInspos : [];
           state.looks = Array.isArray(lLooks) ? lLooks : [];
@@ -1574,14 +1597,24 @@ function weatherInfo(w){
   const needOuter = eff < 18 || rain || (w.max - w.min >= 10 && w.min < 14);
   const tips = [];
   if(eff < 8) tips.push('Mucho frío: capas + abrigo');
-  else if(eff < 14) tips.push('Fresco: sumá abrigo');
+  else if(eff < 14) tips.push('Fresco: agrega abrigo');
   else if(eff >= 28) tips.push('Calor: telas livianas y colores claros');
-  if(rain) tips.push('Posible lluvia: evitá gamuza');
-  if(w.max - w.min >= 10) tips.push('Amplitud térmica: vestite en capas');
+  if(rain) tips.push('Posible lluvia: evita gamuza');
+  if(w.max - w.min >= 10) tips.push('Amplitud térmica: vístete en capas');
   if(w.wind >= 30) tips.push('Viento fuerte: algo que abrigue el cuello');
-  if(w.uv != null && w.uv >= 7) tips.push('UV alto: lentes y gorra');
+  if(w.uv != null && w.uv >= 7) tips.push('UV alto: lentes y gorro');
   return { eff, rain, season, needOuter, tips };
 }
+const QUICK_CITIES = [
+  { name:'Santiago, Chile', lat:-33.4489, lon:-70.6693 },
+  { name:'Valparaíso, Chile', lat:-33.0472, lon:-71.6127 },
+  { name:'Viña del Mar, Chile', lat:-33.0245, lon:-71.5518 },
+  { name:'Concepción, Chile', lat:-36.8201, lon:-73.0444 },
+  { name:'La Serena, Chile', lat:-29.9027, lon:-71.2519 },
+  { name:'Antofagasta, Chile', lat:-23.6509, lon:-70.3975 },
+  { name:'Temuco, Chile', lat:-38.7359, lon:-72.5904 },
+  { name:'Puerto Montt, Chile', lat:-41.4693, lon:-72.9424 },
+];
 async function fetchWeather(lat, lon){
   const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
     `&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m` +
@@ -1596,17 +1629,17 @@ async function fetchWeather(lat, lon){
   };
 }
 async function geocode(name){
-  const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}&count=1&language=es&format=json`);
+  const parts = String(name || '').split(',').map(s => s.trim()).filter(Boolean);
+  const city = parts[0] || '';
+  const hint = norm(parts.slice(1).join(' '));
+  if(!city) return null;
+  const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=8&language=es&format=json`);
   const j = await r.json();
-  const g = j.results && j.results[0];
-  if(!g) return null;
-  return { lat:g.latitude, lon:g.longitude, name:[g.name, g.admin1 || g.country].filter(Boolean).join(', ') };
-}
-function getPosition(){
-  return new Promise((res, rej) => {
-    if(!navigator.geolocation) return rej(new Error('sin geolocalización'));
-    navigator.geolocation.getCurrentPosition(p => res({ lat:p.coords.latitude, lon:p.coords.longitude }), rej, { timeout:10000, maximumAge:1800000 });
-  });
+  const list = j.results || [];
+  if(!list.length) return null;
+  let g = hint ? list.find(x => norm([x.country, x.admin1].filter(Boolean).join(' ')).includes(hint)) : null;
+  if(!g) g = list.find(x => x.country_code === 'CL') || list[0];
+  return { lat:g.latitude, lon:g.longitude, name:[g.name, g.country || g.admin1].filter(Boolean).join(', ') };
 }
 async function refreshWeather(force = false){
   const loc = state.profile.location;
@@ -1696,7 +1729,7 @@ function generateOutfits(){
   if(!lockedOne){ const tops = pick('top'), bottoms = pick('bottom'); tops.forEach(t => bottoms.forEach(b => bases.push([t, b]))); }
   if(!lockedSep){ pick('onepiece').forEach(o => bases.push([o])); }
   if(!bases.length){
-    return { ctx, error:`Me faltan prendas para "${SEASONS[ctx.season].toLowerCase()}"${ctx.occasion !== 'any' ? ' / ' + OCCASIONS[ctx.occasion].toLowerCase() : ''}: necesito al menos una parte de arriba y una de abajo (o un vestido). Probá con otro clima u ocasión, o sumá prendas.` };
+    return { ctx, error:`Me faltan prendas para "${SEASONS[ctx.season].toLowerCase()}"${ctx.occasion !== 'any' ? ' / ' + OCCASIONS[ctx.occasion].toLowerCase() : ''}: necesito al menos una parte de arriba y una de abajo (o un vestido). Prueba con otro clima u ocasión, o agrega prendas.` };
   }
   const shoes = pick('shoes'); const shoeOpts = shoes.length ? shoes : [null];
   const outers = pick('outerwear');
@@ -1798,7 +1831,7 @@ function renderGrid(){
   $$('#chips .chip').forEach(c => c.classList.toggle('active', c.dataset.cat === ui.filter));
   if(!state.items.length){
     pal.style.display = 'none';
-    grid.innerHTML = `<div class="empty" style="grid-column:1/-1;">Tu armario está vacío.<br>Tocá <b>+</b> abajo para sumar tu primera prenda.<br><br><button class="ghost small" data-action="demo">Probar con prendas de ejemplo</button></div>`;
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1;">Tu armario está vacío.<br>Toca <b>+</b> abajo para agregar tu primera prenda.<br><br><button class="ghost small" data-action="demo">Probar con prendas de ejemplo</button></div>`;
     return;
   }
   pal.style.display = 'flex';
@@ -1885,16 +1918,16 @@ function renderPhotoDrop(){
     d.innerHTML = `<img src="${ui.pendingPhoto}" alt=""><button type="button" class="photo-x" data-action="remove-photo" aria-label="Quitar foto">×</button>`;
   } else {
     d.classList.remove('has-photo');
-    d.innerHTML = `<span class="plus-circle">+</span><span>Tocá para subir o sacar una foto</span><span class="hint">detecto el color automáticamente</span>`;
+    d.innerHTML = `<span class="plus-circle">+</span><span>Toca para subir o sacar una foto</span><span class="hint">detecto el color automáticamente</span>`;
   }
 }
 function renderColorField(){
   const hex = ui.pendingHex;
   $('#colorPreview').style.background = hex || '';
-  $('#colorNameLabel').textContent = hex ? colorName(hex) : 'Elegí un color';
+  $('#colorNameLabel').textContent = hex ? colorName(hex) : 'Elige un color';
   $('#colorHint').textContent = hex
-    ? (ui.detected.includes(hex) ? 'Detectado de la foto · tocá otro si no es' : `${hex} · ${isNeutral(hex) ? 'neutro' : 'color'}`)
-    : 'Subí una foto y lo detecto solo, o elegí abajo';
+    ? (ui.detected.includes(hex) ? 'Detectado de la foto · toca otro si no es' : `${hex} · ${isNeutral(hex) ? 'neutro' : 'color'}`)
+    : 'Sube una foto y lo detecto solo, o elige abajo';
   $('#detectedRow').innerHTML = ui.detected.length
     ? `<span class="hint">De la foto:</span>${ui.detected.map(h => `<button type="button" class="sw ${h === hex ? 'selected' : ''}" style="background:${h}" data-action="pick-color" data-hex="${h}" title="${colorName(h)}"></button>`).join('')}`
     : '';
@@ -1914,7 +1947,7 @@ async function handleGarmentPhoto(file){
     if(ui.detected.length) ui.pendingHex = ui.detected[0];
     renderColorField();
   }catch(e){
-    toast('No pude leer esa imagen. Probá con JPG o PNG.');
+    toast('No pude leer esa imagen. Prueba con JPG o PNG.');
   }
 }
 function resetForm(){
@@ -1942,7 +1975,7 @@ function startEdit(id){
 function submitForm(e){
   e.preventDefault();
   if(!ui.pendingHex){
-    toast('Elegí un color (o subí una foto y lo detecto)');
+    toast('Elige un color (o sube una foto y lo detecto)');
     $('#colorField').scrollIntoView({ behavior:'smooth', block:'center' });
     return;
   }
@@ -2013,15 +2046,15 @@ function outfitReasons(o, ctx){
   if(o.insp !== null && ctx.inspo) r.push(['Inspo', `${Math.round(o.insp * 100)}% parecido a la paleta de "${esc(ctx.inspo.name)}".`]);
   let clima = `Pensado para ${SEASONS[ctx.season].toLowerCase()}`;
   if(ctx.source === 'weather' && ctx.info) clima += ` (${Math.round(ctx.info.eff)}° efectivos hoy)`;
-  else if(ctx.source === 'month') clima += ' según la época del año (activá el clima para más precisión)';
+  else if(ctx.source === 'month') clima += ' según la época del año (activa el clima para más precisión)';
   clima += '.';
   const hasOuter = o.items.some(i => i.category === 'outerwear');
-  if(ctx.needOuter && !hasOuter) clima += state.items.some(i => i.category === 'outerwear') ? ' Hoy convendría un abrigo, pero ninguno encaja con estos filtros.' : ' Hoy convendría un abrigo: cargá alguno en tu armario.';
+  if(ctx.needOuter && !hasOuter) clima += state.items.some(i => i.category === 'outerwear') ? ' Hoy convendría un abrigo, pero ninguno encaja con estos filtros.' : ' Hoy convendría un abrigo: agrega alguno en tu armario.';
   if(ctx.info && ctx.info.rain) clima += ' Puede llover.';
   r.push(['Clima', clima]);
   const pal = personalPalette();
   if(o.pers !== null && pal){
-    r.push(['Tu paleta', o.pers >= 0.6 ? `Los tonos cerca de tu cara favorecen tu colorimetría ${pal.name}.` : `La parte de arriba no es de tu paleta ${pal.name}: compensá con un accesorio o abrigo de tu paleta.`]);
+    r.push(['Tu paleta', o.pers >= 0.6 ? `Los tonos cerca de tu cara favorecen tu colorimetría ${pal.name}.` : `La parte de arriba no es de tu paleta ${pal.name}: compensa con un accesorio o abrigo de tu paleta.`]);
   }
   const recent = o.items.filter(i => daysSince(i.lastUsed) < 3);
   if(recent.length) r.push(['Ojo', `Usaste ${recent.map(i => esc(i.name.toLowerCase())).join(' y ')} hace poco.`]);
@@ -2037,8 +2070,8 @@ function renderOutfit(){
   const o = ui.current;
   if(!o){
     box.innerHTML = state.items.length
-      ? '<p class="rail-empty">Tocá "Sugerime un outfit" y lo armo combinando colorimetría, clima y tu inspo.</p>'
-      : '<p class="rail-empty">Primero agregá algunas prendas a tu armario.<br><br><button class="ghost small" data-action="demo">Probar con prendas de ejemplo</button></p>';
+      ? '<p class="rail-empty">Toca "Sugiéreme un outfit" y lo armo combinando colorimetría, clima y tu inspo.</p>'
+      : '<p class="rail-empty">Primero agrega algunas prendas a tu armario.<br><br><button class="ghost small" data-action="demo">Probar con prendas de ejemplo</button></p>';
     actions.style.display = 'none'; return;
   }
   const items = sortByCat(o.items);
@@ -2061,7 +2094,7 @@ function renderLooks(){
   const looks = state.looks
     .map(l => ({ ...l, its:l.itemIds.map(id => state.items.find(i => i.id === id)).filter(Boolean) }))
     .filter(l => l.its.length);
-  if(!looks.length){ box.innerHTML = '<div class="empty small">Guardá con ♥ los looks que te gusten para repetirlos después.</div>'; return; }
+  if(!looks.length){ box.innerHTML = '<div class="empty small">Guarda con ♥ los looks que te gusten para repetirlos después.</div>'; return; }
   box.innerHTML = looks.map(l => `
     <div class="look-row" data-action="look-load" data-id="${l.id}">
       <div class="look-thumbs">${sortByCat(l.its).map(i => `<div class="lt">${visual(i)}</div>`).join('')}</div>
@@ -2073,15 +2106,15 @@ function renderWeather(){
   const card = $('#weatherCard'), loc = state.profile.location;
   if(!loc){
     card.className = 'weather-card empty-w';
-    card.innerHTML = `<div class="w-desc">Activá el clima</div>
-      <div class="hint" style="font-size:10.5px">Así los outfits se adaptan a la temperatura, la lluvia y el viento de hoy.</div>
-      <div class="btn-row" style="margin:12px 0 0"><button class="primary" data-action="geo">Usar mi ubicación</button><button class="ghost" data-action="city">Elegir ciudad</button></div>`;
+    card.innerHTML = `<div class="w-desc">Activa el clima</div>
+      <div class="hint" style="font-size:10.5px">Así los outfits se adaptan a la temperatura, la lluvia y el viento de tu ciudad.</div>
+      <div class="btn-row" style="margin:12px 0 0"><button class="primary" data-action="city-pick" data-idx="0">Santiago, Chile</button><button class="ghost" data-action="city">Otra ciudad</button></div>`;
     return;
   }
   card.className = 'weather-card';
   if(!ui.weather){
     card.innerHTML = ui.weatherStatus === 'error'
-      ? `<div class="w-desc">No pude obtener el clima</div><div class="w-meta">Revisá tu conexión. Mientras tanto uso la época del año.</div>
+      ? `<div class="w-desc">No pude obtener el clima</div><div class="w-meta">Revisa tu conexión. Mientras tanto uso la época del año.</div>
          <div class="btn-row" style="margin:12px 0 0"><button class="ghost" data-action="weather-refresh">Reintentar</button><button class="ghost" data-action="city">Cambiar ciudad</button></div>`
       : `<div class="w-meta">Consultando el clima de hoy en ${esc(loc.name)}…</div>`;
     return;
@@ -2114,7 +2147,7 @@ function renderInspoBoard(){
   const box = $('#inspoBoard');
   if(!state.inspos.length){
     box.style.columnCount = 1;
-    box.innerHTML = '<div class="empty">Tu tablero está vacío.<br>Subí capturas o fotos de Pinterest, Instagram o TikTok y las uso para armarte outfits parecidos con tu ropa.</div>';
+    box.innerHTML = '<div class="empty">Tu tablero está vacío.<br>Sube capturas o fotos de Pinterest, Instagram o TikTok y las uso para armarte outfits parecidos con tu ropa.</div>';
     return;
   }
   box.style.columnCount = '';
@@ -2167,11 +2200,11 @@ async function addInspoFiles(files){
   for(const f of list){
     try{ await addInspoFromSrc(await readFile(f)); ok++; }catch(e){}
   }
-  toast(ok ? `${ok === 1 ? 'Inspo agregada' : ok + ' inspos agregadas'} · tocá una para armar un outfit` : 'No pude leer esas imágenes');
+  toast(ok ? `${ok === 1 ? 'Inspo agregada' : ok + ' inspos agregadas'} · toca una para armar un outfit` : 'No pude leer esas imágenes');
 }
 async function addInspoFromUrl(url){
   url = (url || '').trim();
-  if(!/^https?:\/\//i.test(url)){ toast('Pegá un link que empiece con http'); return; }
+  if(!/^https?:\/\//i.test(url)){ toast('Pega un link que empiece con http'); return; }
   let imgUrl = url, link = null;
   if(/pinterest\.|pin\.it/i.test(url) && !/i\.pinimg\.com/i.test(url)){
     link = url;
@@ -2181,7 +2214,7 @@ async function addInspoFromUrl(url){
       if(!j.thumbnail_url) throw new Error('sin imagen');
       imgUrl = j.thumbnail_url.replace(/\/\d+x\//, '/736x/');
     }catch(e){
-      toast('Pinterest no deja leer el pin directo desde acá. Descargá la imagen (o hacé captura) y subila con "+ Subir inspo".');
+      toast('Pinterest no deja leer el pin directo desde aquí. Descarga la imagen (o saca pantallazo) y súbela con "+ Subir inspo".');
       return;
     }
   }
@@ -2191,7 +2224,7 @@ async function addInspoFromUrl(url){
     closeSheet();
     toast('Inspo agregada ✓');
   }catch(e){
-    toast('Ese sitio no deja leer la imagen. Guardala en tu dispositivo y subila con "+ Subir inspo".');
+    toast('Ese sitio no deja leer la imagen. Guárdala en tu dispositivo y súbela con "+ Subir inspo".');
   }
 }
 function openInspo(id){
@@ -2204,7 +2237,7 @@ function openInspo(id){
   openSheet('inspo:' + id, `
     ${ins.image ? `<div class="detail-img tall"><img src="${ins.image}" alt=""></div>` : `<div class="ae-hero">${pal.map(c => `<span style="background:${c}"></span>`).join('')}</div>`}
     ${isUser ? `<input class="title-input" id="inspoName" value="${esc(ins.name)}" aria-label="Nombre de la inspo">` : `<h2 class="sheet-title">${esc(ins.name)}</h2><p class="hint" style="margin:-4px 0 0">${esc(ins.desc)}</p>`}
-    <p class="section-label" style="margin-top:16px">Paleta ${isUser ? '<span class="hint">· tocá un color para quitarlo</span>' : ''}</p>
+    <p class="section-label" style="margin-top:16px">Paleta ${isUser ? '<span class="hint">· toca un color para quitarlo</span>' : ''}</p>
     <div class="pal-edit">
       ${pal.map(c => `<button class="sw big" style="background:${c}" title="${colorName(c)}" ${isUser ? `data-action="inspo-remove-color" data-id="${id}" data-hex="${c}"` : ''}></button>`).join('')}
       ${isUser ? `<label class="custom-color" style="margin-left:0" title="Agregar color">+<input type="color" id="inspoAddColor" value="#B8865B"></label>` : ''}
@@ -2213,7 +2246,7 @@ function openInspo(id){
     <button class="accent" data-action="inspo-outfit" data-id="${id}" style="margin-top:18px">Armar outfit con esta inspo</button>
     ${matches.length
       ? `<p class="section-label" style="margin-top:22px">De tu armario combinan</p><div class="mini-grid">${matches.map(m => miniItem(m.it)).join('')}</div>`
-      : `<p class="hint" style="margin:16px 0">Todavía no tenés prendas parecidas a esta paleta.</p>`}
+      : `<p class="hint" style="margin:16px 0">Todavía no tienes prendas parecidas a esta paleta.</p>`}
     ${missing.length ? `<p class="section-label">Te faltaría</p><div style="margin-bottom:14px">${missing.map(c => `
       <div class="miss-row"><i class="dot lg" style="background:${c}"></i><span>Algo en <b>${colorName(c).toLowerCase()}</b></span>
       <button class="link-btn" data-action="pin-search" data-q="${esc('outfit ' + colorName(c).toLowerCase() + (isUser ? '' : ' ' + ins.name.toLowerCase()))}">ideas ↗</button></div>`).join('')}</div>` : ''}
@@ -2239,7 +2272,7 @@ function statsRow(i, right, cls = 'zero'){
 }
 function renderStats(){
   const box = $('#statsBox'), items = state.items;
-  if(!items.length){ box.innerHTML = '<div class="empty">Agregá prendas para ver estadísticas de uso.</div>'; return; }
+  if(!items.length){ box.innerHTML = '<div class="empty">Agrega prendas para ver estadísticas de uso.</div>'; return; }
   const used = items.filter(i => i.usedCount > 0);
   const pctUsed = Math.round(used.length / items.length * 100);
   const neutrals = items.filter(i => isNeutral(i.hex)).length;
@@ -2262,15 +2295,15 @@ function renderStats(){
   const hist = [...state.history].slice(-7).reverse();
 
   const insights = [];
-  if(!count('shoes')) insights.push('Sumá al menos un calzado para que los outfits queden completos.');
-  if(!count('outerwear')) insights.push('No tenés abrigos cargados: en días frescos no puedo sugerirte capas.');
+  if(!count('shoes')) insights.push('Agrega al menos un calzado para que los outfits queden completos.');
+  if(!count('outerwear')) insights.push('No tienes abrigos cargados: en días frescos no puedo sugerirte capas.');
   if(count('top') >= 3 * Math.max(1, count('bottom')) && count('top') >= 4) insights.push('Muchas partes de arriba para pocas de abajo: un pantalón neutro multiplicaría tus combinaciones.');
-  if(count('bottom') >= 3 * Math.max(1, count('top')) && count('bottom') >= 4) insights.push('Muchas partes de abajo para pocas de arriba: sumá un par de básicos arriba.');
+  if(count('bottom') >= 3 * Math.max(1, count('top')) && count('bottom') >= 4) insights.push('Muchas partes de abajo para pocas de arriba: agrega un par de básicos arriba.');
   const nRatio = neutrals / items.length;
-  if(items.length >= 5 && nRatio < 0.3) insights.push('Pocos neutros: básicos en negro, blanco, beige o jean hacen que todo combine más fácil.');
+  if(items.length >= 5 && nRatio < 0.3) insights.push('Pocos neutros: básicos en negro, blanco, beige o mezclilla hacen que todo combine más fácil.');
   if(items.length >= 5 && nRatio > 0.85) insights.push('Tu armario es casi todo neutro: un acento de color le daría vida a tus looks.');
-  if(never.length && never.length / items.length > 0.4 && items.length >= 5) insights.push(`El ${Math.round(never.length / items.length * 100)}% de tu ropa no tiene usos registrados: fijá esas prendas en el generador para darles salida.`);
-  if(pal && inPal !== null && inPal < 40) insights.push(`Solo el ${inPal}% de lo que usás cerca de la cara es de tu paleta ${pal.name}.`);
+  if(never.length && never.length / items.length > 0.4 && items.length >= 5) insights.push(`El ${Math.round(never.length / items.length * 100)}% de tu ropa no tiene usos registrados: fija esas prendas en el generador para darles salida.`);
+  if(pal && inPal !== null && inPal < 40) insights.push(`Solo el ${inPal}% de lo que usas cerca de la cara es de tu paleta ${pal.name}.`);
 
   box.innerHTML = `
     <div class="stat-cards">
@@ -2313,12 +2346,12 @@ function renderStats(){
 }
 
 /* =========================================================
-   Ajustes, colorimetría personal, ubicación, backup
+   Ajustes, colorimetría personal, ciudad, backup
    ========================================================= */
 const QUIZ = [
-  { q:'¿De qué color se ven las venas de tu muñeca?', a:[['Verdosas', 'w', 1], ['Azules o violetas', 'w', -1], ['Una mezcla', 'w', 0]] },
+  { q:'¿De qué color se ven las venas de tu muñeca?', a:[['Verdosas', 'w', 1], ['Azules o moradas', 'w', -1], ['Una mezcla', 'w', 0]] },
   { q:'¿Qué joyas te favorecen más?', a:[['Doradas', 'w', 1], ['Plateadas', 'w', -1], ['Las dos por igual', 'w', 0]] },
-  { q:'Cuando tomás sol, tu piel…', a:[['Se broncea fácil', 'w', 1], ['Se pone roja primero', 'w', -1], ['Depende', 'w', 0]] },
+  { q:'Cuando tomas sol, tu piel…', a:[['Se broncea fácil', 'w', 1], ['Se pone roja primero', 'w', -1], ['Depende', 'w', 0]] },
   { q:'Tu pelo natural es…', a:[['Oscuro', 'd', 1], ['Castaño medio', 'd', 0], ['Claro o rubio', 'd', -1]] },
   { q:'El contraste entre tu pelo, ojos y piel es…', a:[['Alto', 'd', 1], ['Medio', 'd', 0], ['Bajo, todo suave', 'd', -1]] },
 ];
@@ -2334,14 +2367,14 @@ function openQuiz(){
   const res = done ? PERSONAL_PALETTES[quizResult()] : null;
   openSheet('quiz', `
     <h2 class="sheet-title">Test de colorimetría</h2>
-    <p class="hint" style="margin:-2px 0 18px">Orientativo: mirate con luz natural y sin maquillaje. Lo podés cambiar cuando quieras.</p>
+    <p class="hint" style="margin:-2px 0 18px">Orientativo: mírate con luz natural y sin maquillaje. Lo puedes cambiar cuando quieras.</p>
     ${QUIZ.map((q, qi) => `<div class="quiz-q"><p>${q.q}</p><div class="chips wrap" style="margin:0">${q.a.map((a, ai) => `<button class="chip sm ${ui.quiz[qi] === ai ? 'active' : ''}" data-action="quiz-answer" data-q="${qi}" data-a="${ai}">${a[0]}</button>`).join('')}</div></div>`).join('')}
     ${res ? `<div class="quiz-result">
       <div class="hint">Tu paleta probable</div>
       <div class="sheet-title" style="margin:2px 0 8px">${res.name} · <span style="font-size:15px">${res.desc}</span></div>
       <div class="palette-bar big">${res.colors.map(c => `<span style="background:${c}"></span>`).join('')}</div>
       <button class="accent" data-action="set-palette" data-key="${quizResult()}">Usar esta paleta</button>
-    </div>` : '<p class="hint">Respondé todo para ver tu resultado.</p>'}
+    </div>` : '<p class="hint">Responde todo para ver tu resultado.</p>'}
     <button class="ghost" data-action="settings">Volver a ajustes</button>
   `);
 }
@@ -2366,12 +2399,12 @@ function openSettings(){
     : `<p class="section-label" style="margin-top:14px">Cuenta</p>
        <div class="account-card">
          <div class="account-email">Modo local (sin cuenta)</div>
-         <div class="account-meta">${sb ? 'Iniciá sesión para guardar tu armario en la nube.' : 'Pegá tu Publishable key en index.html para activar cuentas con Supabase.'}</div>
+         <div class="account-meta">${sb ? 'Inicia sesión para guardar tu armario en la nube.' : 'Pega tu Publishable key en index.html para activar cuentas con Supabase.'}</div>
        </div>
        ${sb ? '<button class="accent" data-action="open-login" style="margin-bottom:6px">Iniciar sesión o crear cuenta</button>' : ''}`;
   const defaultStorageText = auth.user
     ? 'Tus datos se sincronizan en tu cuenta de Supabase y se guardan en caché en este dispositivo.'
-    : 'Todo se guarda sólo en este dispositivo. Hacé un backup de vez en cuando.';
+    : 'Todo se guarda solo en este dispositivo. Haz un backup de vez en cuando.';
   openSheet('settings', `
     <h2 class="sheet-title">Ajustes</h2>
     ${accountBlock}
@@ -2389,7 +2422,7 @@ function openSettings(){
     </div>
 
     <p class="section-label" style="margin-top:24px">Clima</p>
-    <div class="setting-row"><span>${loc ? esc(loc.name) : 'Sin ubicación'}</span><button class="ghost small" data-action="city">${loc ? 'Cambiar' : 'Configurar'}</button></div>
+    <div class="setting-row"><span>${loc ? esc(loc.name) : 'Sin ciudad'}</span><button class="ghost small" data-action="city">${loc ? 'Cambiar' : 'Elegir'}</button></div>
 
     <p class="section-label" style="margin-top:24px">Tus datos</p>
     <p class="hint" id="storageInfo" style="margin:-6px 0 12px">${defaultStorageText}</p>
@@ -2406,7 +2439,7 @@ function openSettings(){
         if(el && e.usage){
           el.textContent = auth.user
             ? `Sincronizado con tu cuenta · caché local: ${(e.usage / 1048576).toFixed(1)} MB.`
-            : `Todo se guarda sólo en este dispositivo (${(e.usage / 1048576).toFixed(1)} MB). Hacé un backup de vez en cuando.`;
+            : `Todo se guarda solo en este dispositivo (${(e.usage / 1048576).toFixed(1)} MB). Haz un backup de vez en cuando.`;
         }
       }).catch(() => {});
     }
@@ -2414,12 +2447,15 @@ function openSettings(){
 }
 function openCity(){
   openSheet('city', `
-    <h2 class="sheet-title">¿Dónde estás?</h2>
-    <p class="hint" style="margin:-2px 0 16px">Uso el pronóstico de hoy para elegir telas, capas y abrigo.</p>
-    <button class="accent" data-action="geo">Usar mi ubicación</button>
-    <div class="field" style="margin-top:18px">
-      <label for="cityInput">O buscá tu ciudad</label>
-      <div class="pin-search"><input id="cityInput" placeholder="Ej: Buenos Aires" autocomplete="off"><button class="icon-btn dark" data-action="city-search" aria-label="Buscar">→</button></div>
+    <h2 class="sheet-title">Elige tu ciudad</h2>
+    <p class="hint" style="margin:-2px 0 16px">Uso el pronóstico de hoy para sugerirte telas, capas y abrigo.</p>
+    <div class="field">
+      <label for="cityInput">Busca tu ciudad</label>
+      <div class="pin-search"><input id="cityInput" placeholder="Ej: Santiago, Chile" autocomplete="off"><button class="icon-btn dark" data-action="city-search" aria-label="Buscar">→</button></div>
+    </div>
+    <p class="section-label" style="margin-top:8px">Ciudades rápidas</p>
+    <div class="chips wrap" style="margin-bottom:4px">
+      ${QUICK_CITIES.map((c, idx) => `<button type="button" class="chip sm" data-action="city-pick" data-idx="${idx}">${esc(c.name.replace(', Chile', ''))}</button>`).join('')}
     </div>
   `, () => {
     const inp = $('#cityInput');
@@ -2429,7 +2465,7 @@ function openCity(){
 function openUrlSheet(){
   openSheet('url', `
     <h2 class="sheet-title">Pegar link</h2>
-    <p class="hint" style="margin:-2px 0 16px">Funciona con links directos a imágenes (.jpg, .png) y a veces con pins de Pinterest. Si un sitio lo bloquea, descargá la imagen y subila.</p>
+    <p class="hint" style="margin:-2px 0 16px">Funciona con links directos a imágenes (.jpg, .png) y a veces con pins de Pinterest. Si un sitio lo bloquea, descarga la imagen y súbela.</p>
     <div class="pin-search"><input id="urlInput" placeholder="https://…" inputmode="url" autocomplete="off"><button class="icon-btn dark" data-action="url-submit" aria-label="Agregar">→</button></div>
   `, () => {
     const inp = $('#urlInput');
@@ -2445,7 +2481,7 @@ function loadDemo(){
     state.items.push({ id:uid(), name, category, hex, colorName:colorName(hex), season, occasions, price:null, photo:null, usedCount:0, lastUsed:null, createdAt:now - i, demo:true });
   });
   persist('items'); renderAll();
-  toast('Cargué 18 prendas de ejemplo. Probá el generador de outfits.');
+  toast('Cargué 18 prendas de ejemplo. Prueba el generador de outfits.');
 }
 function exportBackup(){
   const data = { app:'armario-virtual', version:2, exportedAt:new Date().toISOString(), items:state.items, inspos:state.inspos, looks:state.looks, history:state.history, profile:state.profile };
@@ -2482,16 +2518,15 @@ async function importBackup(file){
 function openSheet(name, html, onMount){
   ui.sheet = name;
   $('#sheetBody').innerHTML = html;
+  $('#sheet').scrollTop = 0;
   $('#sheet').classList.add('show');
   $('#sheetBackdrop').classList.add('show');
-  document.body.style.overflow = 'hidden';
   if(onMount) onMount();
 }
 function closeSheet(){
   ui.sheet = null;
   $('#sheet').classList.remove('show');
   $('#sheetBackdrop').classList.remove('show');
-  document.body.style.overflow = '';
 }
 let toastTimer = null;
 function toast(msg, actionLabel, fn){
@@ -2504,10 +2539,10 @@ function toast(msg, actionLabel, fn){
 }
 const SCREENS = {
   closet:['Armario', 'catálogo personal'],
-  add:['Agregar', 'sumar una prenda nueva'],
+  add:['Agregar', 'agregar una prenda nueva'],
   outfit:['Outfit', 'colorimetría · clima · inspo'],
   inspo:['Inspo', 'tu tablero de ideas'],
-  stats:['Estadísticas', 'cómo usás tu ropa'],
+  stats:['Estadísticas', 'cómo usas tu ropa'],
 };
 function currentScreen(){ const s = $('.screen.active'); return s ? s.id.replace('screen-', '') : 'closet'; }
 function go(screen){
@@ -2515,7 +2550,9 @@ function go(screen){
   $$('.screen').forEach(s => s.classList.toggle('active', s.id === 'screen-' + screen));
   const [title, sub] = SCREENS[screen];
   $('#screenTitle').textContent = screen === 'add' && ui.editingId ? 'Editar prenda' : title;
-  $('#screenSub').textContent = screen === 'add' && ui.editingId ? 'actualizá los datos' : sub;
+  $('#screenSub').textContent = screen === 'add' && ui.editingId ? 'actualiza los datos' : sub;
+  const contentEl = $('.content');
+  if(contentEl) contentEl.scrollTop = 0;
   window.scrollTo(0, 0);
   if(screen === 'outfit'){
     refreshWeather(false);
@@ -2553,7 +2590,7 @@ const actions = {
   'unlock-all': () => { ui.locked.clear(); renderOutfit(); renderGrid(); },
   swap: d => swapSlot(d.id),
   'next-outfit': () => {
-    if(ui.outfits.length < 2){ toast('No hay más combinaciones con estos filtros. Sumá prendas o cambiá el clima/ocasión.'); return; }
+    if(ui.outfits.length < 2){ toast('No hay más combinaciones con estos filtros. Agrega prendas o cambia el clima/ocasión.'); return; }
     ui.outfitIdx = (ui.outfitIdx + 1) % ui.outfits.length; ui.current = ui.outfits[ui.outfitIdx]; ui.autoGenerated = false; renderOutfit();
   },
   'save-look': () => {
@@ -2585,16 +2622,16 @@ const actions = {
     const [removed] = state.looks.splice(idx, 1); persist('looks'); renderLooks();
     toast('Look borrado', 'Deshacer', () => { state.looks.splice(idx, 0, removed); persist('looks'); renderLooks(); });
   },
-  geo: async () => {
-    toast('Buscando tu ubicación…');
-    try{
-      const p = await getPosition();
-      state.profile.location = { ...p, name:'Tu ubicación' };
-      persist('profile'); closeSheet(); await refreshWeather(true);
-      if(currentScreen() === 'outfit' && $('#outfitSeason').value === 'auto') regenIfShown();
-    }catch(e){ toast('No pude acceder a tu ubicación. Buscá tu ciudad.'); openCity(); }
-  },
   city: () => openCity(),
+  'city-pick': async d => {
+    const loc = QUICK_CITIES[+d.idx];
+    if(!loc) return;
+    state.profile.location = { ...loc };
+    persist('profile'); closeSheet();
+    toast(`Clima de ${loc.name} ✓`);
+    await refreshWeather(true);
+    if(currentScreen() === 'outfit' && $('#outfitSeason').value === 'auto') regenIfShown();
+  },
   'city-search': async () => {
     const q = ($('#cityInput') || {}).value;
     if(!q || !q.trim()) return;
@@ -2605,7 +2642,7 @@ const actions = {
       toast(`Clima de ${loc.name} ✓`);
       await refreshWeather(true);
       if(currentScreen() === 'outfit' && $('#outfitSeason').value === 'auto') regenIfShown();
-    }catch(e){ toast('No pude buscar la ciudad. Revisá tu conexión.'); }
+    }catch(e){ toast('No pude buscar la ciudad. Revisa tu conexión.'); }
   },
   'weather-refresh': () => refreshWeather(true),
   'pin-search': d => pinSearch(d.q),
@@ -2739,13 +2776,13 @@ function bindEvents(){
 function humanizeAuthError(err){
   const m = String((err && err.message) || err || '');
   if(/Invalid login credentials/i.test(m)) return 'Correo o contraseña incorrectos.';
-  if(/Email not confirmed/i.test(m)) return 'Falta confirmar tu correo. Revisá tu bandeja de entrada o spam.';
-  if(/User already registered/i.test(m)) return 'Ese correo ya está registrado. Probá iniciar sesión.';
+  if(/Email not confirmed/i.test(m)) return 'Falta confirmar tu correo. Revisa tu bandeja de entrada o spam.';
+  if(/User already registered/i.test(m)) return 'Ese correo ya está registrado. Prueba iniciar sesión.';
   if(/Password should be at least/i.test(m)) return 'La contraseña debe tener al menos 6 caracteres.';
-  if(/Unable to validate email|Invalid email/i.test(m)) return 'Ingresá un correo electrónico válido.';
-  if(/rate limit|For security purposes/i.test(m)) return 'Demasiados intentos seguidos. Esperá unos segundos y volvé a probar.';
-  if(/Failed to fetch|NetworkError|Load failed/i.test(m)) return 'No se pudo conectar con Supabase. Revisá tu conexión a internet.';
-  return m || 'Ocurrió un error al autenticar. Probá de nuevo.';
+  if(/Unable to validate email|Invalid email/i.test(m)) return 'Ingresa un correo electrónico válido.';
+  if(/rate limit|For security purposes/i.test(m)) return 'Demasiados intentos seguidos. Espera unos segundos y vuelve a probar.';
+  if(/Failed to fetch|NetworkError|Load failed/i.test(m)) return 'No se pudo conectar con Supabase. Revisa tu conexión a internet.';
+  return m || 'Ocurrió un error al autenticar. Prueba de nuevo.';
 }
 
 function resetAppState(){
@@ -2770,11 +2807,11 @@ function renderAuthView(){
     card.innerHTML = `
       <div class="auth-msg warn">
         ${offline
-          ? 'No se pudo cargar Supabase (sin conexión a internet). Podés usar tu armario en modo local.'
-          : '<b>Falta un paso:</b> abrí <code>index.html</code> y reemplazá <code>TU_ANON_KEY_AQUI</code> por tu <b>Publishable key</b> de Supabase para activar cuentas y base de datos.'}
+          ? 'No se pudo cargar Supabase (sin conexión a internet). Puedes usar tu armario en modo local.'
+          : '<b>Falta un paso:</b> abre <code>index.html</code> y reemplaza <code>TU_ANON_KEY_AQUI</code> por tu <b>Publishable key</b> de Supabase para activar cuentas y base de datos.'}
       </div>
       <button type="button" class="accent" data-action="use-local">Continuar en modo local</button>
-      <p class="hint auth-foot">En modo local tus prendas se guardan sólo en este navegador.</p>`;
+      <p class="hint auth-foot">En modo local tus prendas se guardan solo en este navegador.</p>`;
     return;
   }
 
@@ -2789,7 +2826,7 @@ function renderAuthView(){
         </div>
         <div class="field">
           <label for="authPass2">Repetir contraseña</label>
-          <input type="password" id="authPass2" minlength="6" autocomplete="new-password" placeholder="Repetí tu contraseña" required>
+          <input type="password" id="authPass2" minlength="6" autocomplete="new-password" placeholder="Repite tu contraseña" required>
         </div>
         <button type="submit" class="accent" ${auth.busy ? 'disabled' : ''}>${auth.busy ? 'Guardando…' : 'Guardar contraseña'}</button>
       </form>`;
@@ -2800,7 +2837,7 @@ function renderAuthView(){
   if(auth.mode === 'forgot'){
     card.innerHTML = `
       <p class="section-label">Recuperar contraseña</p>
-      <p class="hint" style="margin:-6px 0 14px">Ingresá tu correo y te enviamos un enlace para elegir una nueva contraseña.</p>
+      <p class="hint" style="margin:-6px 0 14px">Ingresa tu correo y te enviamos un enlace para elegir una nueva contraseña.</p>
       ${msgHtml}
       <form id="authForm">
         <div class="field">
@@ -2835,7 +2872,7 @@ function renderAuthView(){
       ${isSignup ? `
         <div class="field">
           <label for="authPass2">Confirmar contraseña</label>
-          <input type="password" id="authPass2" minlength="6" autocomplete="new-password" placeholder="Repetí tu contraseña" required>
+          <input type="password" id="authPass2" minlength="6" autocomplete="new-password" placeholder="Repite tu contraseña" required>
         </div>` : ''}
       <button type="submit" class="accent" ${auth.busy ? 'disabled' : ''}>
         ${auth.busy ? (isSignup ? 'Creando cuenta…' : 'Ingresando…') : (isSignup ? 'Crear cuenta' : 'Iniciar sesión')}
@@ -2870,14 +2907,14 @@ async function submitAuthForm(e){
       toast('Contraseña actualizada ✓');
       await enterAppForUser(data.user);
     } else {
-      auth.msg = 'Contraseña actualizada. Ya podés iniciar sesión.'; auth.msgKind = 'ok';
+      auth.msg = 'Contraseña actualizada. Ya puedes iniciar sesión.'; auth.msgKind = 'ok';
       renderAuthView();
     }
     return;
   }
 
   if(auth.mode === 'forgot'){
-    if(!email){ auth.msg = 'Ingresá tu correo electrónico.'; auth.msgKind = 'error'; renderAuthView(); return; }
+    if(!email){ auth.msg = 'Ingresa tu correo electrónico.'; auth.msgKind = 'error'; renderAuthView(); return; }
     auth.busy = true; renderAuthView();
     const redirectTo = window.location.origin + window.location.pathname;
     const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo });
@@ -2901,7 +2938,7 @@ async function submitAuthForm(e){
       await enterAppForUser(data.session.user);
     } else {
       auth.mode = 'login';
-      auth.msg = '¡Cuenta creada! Revisá tu correo para confirmarla y luego iniciá sesión.';
+      auth.msg = '¡Cuenta creada! Revisa tu correo para confirmarla y luego inicia sesión.';
       auth.msgKind = 'ok';
       renderAuthView();
     }

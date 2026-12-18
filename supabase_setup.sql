@@ -2,9 +2,9 @@
 -- Armario Virtual - Esquema de base de datos para Supabase
 -- =========================================================
 -- Cómo usarlo:
--- 1. Entrá a tu proyecto en Supabase.
--- 2. En el menú izquierdo abrí "SQL Editor" -> "New query".
--- 3. Pegá todo este archivo y hacé clic en "Run".
+-- 1. Entra a tu proyecto en Supabase.
+-- 2. En el menú izquierdo abre "SQL Editor" -> "New query".
+-- 3. Pega todo este archivo y haz clic en "Run".
 -- =========================================================
 
 create table if not exists public.armario_records (
