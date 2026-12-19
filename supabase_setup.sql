@@ -39,6 +39,10 @@ create trigger trg_armario_records_updated_at
   for each row
   execute function public.set_armario_updated_at();
 
+-- Permisos explícitos para usuarios autenticados
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on table public.armario_records to authenticated;
+
 -- Row Level Security (RLS): cada usuario solo puede ver y modificar SUS propios datos
 alter table public.armario_records enable row level security;
 
@@ -46,18 +50,21 @@ drop policy if exists "armario_select_own" on public.armario_records;
 create policy "armario_select_own"
   on public.armario_records
   for select
+  to authenticated
   using (auth.uid() = user_id);
 
 drop policy if exists "armario_insert_own" on public.armario_records;
 create policy "armario_insert_own"
   on public.armario_records
   for insert
+  to authenticated
   with check (auth.uid() = user_id);
 
 drop policy if exists "armario_update_own" on public.armario_records;
 create policy "armario_update_own"
   on public.armario_records
   for update
+  to authenticated
   using (auth.uid() = user_id)
   with check (auth.uid() = user_id);
 
@@ -65,6 +72,7 @@ drop policy if exists "armario_delete_own" on public.armario_records;
 create policy "armario_delete_own"
   on public.armario_records
   for delete
+  to authenticated
   using (auth.uid() = user_id);
 
 -- =========================================================
