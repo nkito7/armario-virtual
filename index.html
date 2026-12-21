@@ -1183,6 +1183,28 @@
     border-radius:12px; box-shadow:var(--shadow-md); display:block;
   }
 
+  /* --- Filtros plegables en pantalla Outfit --- */
+  details.outfit-filters{
+    background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--r-card);
+    padding:10px 13px; margin-bottom:14px;
+  }
+  details.outfit-filters > summary{
+    list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:10px;
+    font-family:var(--font-mono); font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink);
+    outline:none;
+  }
+  details.outfit-filters > summary > span:first-child{white-space:nowrap; flex-shrink:0;}
+  details.outfit-filters > summary::-webkit-details-marker{display:none;}
+  details.outfit-filters > summary .of-meta{
+    color:var(--ink-soft); font-size:9.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; text-align:right; flex:1;
+  }
+  details.outfit-filters > summary::after{
+    content:'▾'; font-size:12px; color:var(--ink-soft); transition:transform .18s ease; flex-shrink:0;
+  }
+  details.outfit-filters[open] > summary::after{transform:rotate(180deg);}
+  .of-body{margin-top:12px; padding-top:12px; border-top:1px solid var(--line);}
+  details.outfit-filters .inspo-picker{margin:0 -13px 10px; padding-left:13px; padding-right:13px;}
+
   ::-webkit-scrollbar{display:none;}
   .visually-hidden{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);}
 </style>
@@ -1405,54 +1427,54 @@
     <section class="screen" id="screen-outfit">
       <div class="weather-card" id="weatherCard"></div>
 
-      <div class="btn-row" style="margin-bottom:14px">
-        <button class="ghost" data-action="open-builder">+ Armar manual</button>
-        <button class="ghost" data-action="open-trip">✈ Modo maleta</button>
-      </div>
+      <details class="outfit-filters" id="outfitFilters">
+        <summary>
+          <span>Filtros</span>
+          <span class="of-meta" id="outfitFilterSummary">Según el día · Auto</span>
+        </summary>
+        <div class="of-body">
+          <div class="row2">
+            <div class="field compact">
+              <label for="outfitSeason">Clima</label>
+              <select id="outfitSeason">
+                <option value="auto">Según el día</option>
+                <option value="cualquiera">Cualquiera</option>
+                <option value="verano">Verano</option>
+                <option value="entretiempo">Entretiempo</option>
+                <option value="invierno">Invierno</option>
+              </select>
+            </div>
+            <div class="field compact">
+              <label for="outfitOccasion">Ocasión</label>
+              <select id="outfitOccasion">
+                <option value="any">Cualquiera</option>
+                <option value="casual">Casual</option>
+                <option value="trabajo">Trabajo</option>
+                <option value="formal">Formal</option>
+                <option value="noche">Noche</option>
+                <option value="deporte">Deporte</option>
+              </select>
+            </div>
+          </div>
 
-      <div class="row2">
-        <div class="field compact">
-          <label for="outfitSeason">Clima</label>
-          <select id="outfitSeason">
-            <option value="auto">Según el día</option>
-            <option value="cualquiera">Cualquiera</option>
-            <option value="verano">Verano</option>
-            <option value="entretiempo">Entretiempo</option>
-            <option value="invierno">Invierno</option>
-          </select>
+          <div class="field compact">
+            <label>Estilo del outfit</label>
+            <div class="chips" id="styleChips" style="margin-bottom:0"></div>
+          </div>
+
+          <div class="field compact">
+            <label>Armonía de color</label>
+            <div class="chips" id="harmonyChips" style="margin-bottom:0"></div>
+          </div>
+
+          <p class="section-label" style="margin-top:8px">Inspiración</p>
+          <div class="inspo-picker" id="inspoPicker"></div>
+          <div id="inspoSelected"></div>
         </div>
-        <div class="field compact">
-          <label for="outfitOccasion">Ocasión</label>
-          <select id="outfitOccasion">
-            <option value="any">Cualquiera</option>
-            <option value="casual">Casual</option>
-            <option value="trabajo">Trabajo</option>
-            <option value="formal">Formal</option>
-            <option value="noche">Noche</option>
-            <option value="deporte">Deporte</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="field compact">
-        <label>Estilo del outfit</label>
-        <div class="chips" id="styleChips" style="margin-bottom:0"></div>
-      </div>
-
-      <div class="field compact">
-        <label>Armonía de color</label>
-        <div class="chips" id="harmonyChips" style="margin-bottom:0"></div>
-      </div>
-
-      <p class="section-label" style="margin-top:8px">Inspiración</p>
-      <div class="inspo-picker" id="inspoPicker"></div>
-      <div id="inspoSelected"></div>
-
-      <div id="lockedInfo"></div>
-      <div id="outfitResult"></div>
+      </details>
 
       <button class="accent" id="generateBtn" style="margin-bottom:10px;">Sugiéreme un outfit</button>
-      <div class="btn-row" id="outfitActions" style="display:none">
+      <div class="btn-row" id="outfitActions" style="display:none; margin-bottom:8px">
         <button class="ghost" data-action="next-outfit">Otra opción</button>
         <button class="ghost" data-action="save-look">♥ Guardar</button>
         <button class="ghost" data-action="wear-outfit">Usado hoy</button>
@@ -1462,7 +1484,15 @@
         <button class="ghost" data-action="outfit-never-pair">⊘ Nunca juntar…</button>
       </div>
 
-      <p class="section-label" style="margin-top:26px">Looks guardados</p>
+      <div id="lockedInfo"></div>
+      <div id="outfitResult"></div>
+
+      <div class="btn-row" style="margin-top:4px; margin-bottom:14px">
+        <button class="ghost" data-action="open-builder">+ Armar manual</button>
+        <button class="ghost" data-action="open-trip">✈ Modo maleta</button>
+      </div>
+
+      <p class="section-label" style="margin-top:20px">Looks guardados</p>
       <div id="looksList"></div>
     </section>
 
@@ -1928,6 +1958,7 @@ const ui = {
   editingId:null, buyingWishId:null, pendingPhoto:null, pendingHex:null, detected:[], occasions:new Set(),
   harmony:'auto', style:'auto', inspoId:null, locked:new Set(),
   outfits:[], outfitIdx:0, current:null, ctx:null, outfitError:null, autoGenerated:false, seed:0, tried:{},
+  recentKeys:[], recentItemCounts:{},
   weather:null, weatherStatus:'idle', sheet:null, quiz:[],
   builder:{ selected:new Set(), cat:'all', q:'', name:'' },
   trip:{ dest:null, days:4, occasions:new Set(['casual']), forecast:null, loading:false, itemIds:[], packed:new Set(), seed:0 },
@@ -3145,35 +3176,59 @@ function generateOutfits(){
   const allowedCombos = combos.filter(c => !hasNeverPairConflict(c));
   const useCombos = allowedCombos.length ? allowedCombos : combos;
   const allScored = useCombos.map(c => scoreOutfit(c, ctx)).filter(s => !seen.has(s.key) && seen.add(s.key)).sort((a, b) => b.total - a.total);
-  const good = allScored.filter(s => !s.style.isClash && s.base >= 0.62);
-  const scored = good.length >= 3 ? good : allScored;
+  const strictGood = allScored.filter(s => !s.style.isClash && !s.harmony.clash && s.base >= 0.70);
+  const softGood = allScored.filter(s => !s.style.isClash && s.base >= 0.62);
+  const scored = strictGood.length >= 4 ? strictGood : (softGood.length >= 3 ? softGood : allScored);
 
-  // Diversidad: variar prendas y combinaciones de capas entre opciones
-  const pool = scored.slice(0, 220), chosen = [];
+  // Novedad entre sesiones + exploración real dentro de los outfits buenos (sin bajar el criterio de estilo)
+  const recKeys = Array.isArray(ui.recentKeys) ? ui.recentKeys : [];
+  const recCounts = (ui.recentItemCounts && typeof ui.recentItemCounts === 'object') ? ui.recentItemCounts : {};
+  const rankedPool = scored.map(s => {
+    const nonLocked = s.items.filter(x => !ui.locked.has(x.id));
+    const recentOutfitPen = recKeys.includes(s.key) ? 0.45 : 0;
+    const recentItemPen = nonLocked.length
+      ? avg(nonLocked.map(x => Math.min(4, recCounts[x.id] || 0))) * 0.14
+      : 0;
+    const jitter = hashStr(s.key + ':' + ui.seed) * 0.11;
+    return { ...s, _rank: s.total + jitter - recentOutfitPen - recentItemPen };
+  }).sort((a, b) => b._rank - a._rank);
+
+  // Diversidad fuerte entre las 12 opciones: rota poleras, pantalones y calzado
+  const pool = rankedPool.slice(0, 260), chosen = [];
+  const usedInList = {};
   while(chosen.length < 12 && pool.length){
     let bi = 0, bv = -Infinity;
     pool.forEach((s, i) => {
-      const overlap = chosen.reduce((m, c) => Math.max(m, s.items.filter(x => c.items.includes(x)).length / Math.max(s.items.length, c.items.length)), 0);
-      const v = s.total - overlap * 0.11;
+      const nl = s.items.filter(x => !ui.locked.has(x.id));
+      const overlap = chosen.reduce((m, c) => {
+        const shared = nl.filter(x => c.items.includes(x)).length;
+        return Math.max(m, shared / Math.max(1, nl.length));
+      }, 0);
+      const repAvg = nl.length ? avg(nl.map(x => usedInList[x.id] || 0)) : 0;
+      const v = s._rank - overlap * 0.22 - repAvg * 0.14;
       if(v > bv){ bv = v; bi = i; }
     });
-    chosen.push(pool.splice(bi, 1)[0]);
+    const pickOpt = pool.splice(bi, 1)[0];
+    chosen.push(pickOpt);
+    pickOpt.items.forEach(x => {
+      if(!ui.locked.has(x.id)) usedInList[x.id] = (usedInList[x.id] || 0) + 1;
+    });
   }
 
-  // Bolso y hasta 2 accesorios compatibles (permite looks de 5, 6 o 7+ prendas)
+  // Bolso y hasta 2 accesorios compatibles (permite looks de 5, 6 o 7+ prendas y varía entre opciones)
   const bags = usable.filter(i => i.category === 'bag');
   const forcedBag = lockedBy('bag')[0];
   const accs = usable.filter(i => i.category === 'accessory' && !(ctx.season === 'verano' && i.subtype === 'bufanda'));
   const forcedAccs = lockedBy('accessory');
 
-  const final = chosen.map(s => {
+  const final = chosen.map((s, optIdx) => {
     let best = s;
     if(forcedBag){
       best = scoreOutfit([...best.items, forcedBag], ctx);
     } else if(bags.length){
       const bagRanked = bags.map(b => scoreOutfit([...best.items, b], ctx))
         .filter(t => !t.style.isClash && !t.harmony.clash && t.base >= best.base - 0.035)
-        .sort((a, b) => b.base - a.base);
+        .sort((a, b) => (b.base + hashStr(b.key + ':' + ui.seed + ':' + optIdx) * 0.05) - (a.base + hashStr(a.key + ':' + ui.seed + ':' + optIdx) * 0.05));
       if(bagRanked.length) best = bagRanked[0];
     }
 
@@ -3192,16 +3247,42 @@ function generateOutfits(){
         if(!cands.length) break;
         const ranked = cands.map(a => ({ a, res:scoreOutfit([...best.items, a], ctx) }))
           .filter(x => !x.res.style.isClash && !x.res.harmony.clash && x.res.base >= best.base - 0.035)
-          .sort((x, y) => y.res.base - x.res.base);
+          .sort((x, y) => (y.res.base + hashStr(y.res.key + ':' + ui.seed + ':' + optIdx) * 0.05) - (x.res.base + hashStr(x.res.key + ':' + ui.seed + ':' + optIdx) * 0.05));
         if(!ranked.length) break;
         best = ranked[0].res;
         usedAccSubs.add(ranked[0].a.subtype || ranked[0].a.id);
         addedAutoAcc++;
       }
     }
+    best.baseKey = s.key;
     return best;
   });
   return { ctx, list:final };
+}
+function recordShownOutfit(o){
+  if(!o || !o.items) return;
+  if(!Array.isArray(ui.recentKeys)) ui.recentKeys = [];
+  if(!ui.recentItemCounts || typeof ui.recentItemCounts !== 'object') ui.recentItemCounts = {};
+  const keysToTrack = [o.baseKey, o.key].filter(Boolean);
+  keysToTrack.forEach(k => {
+    const idx = ui.recentKeys.indexOf(k);
+    if(idx >= 0) ui.recentKeys.splice(idx, 1);
+    ui.recentKeys.push(k);
+  });
+  while(ui.recentKeys.length > 32) ui.recentKeys.shift();
+  o.items.forEach(it => {
+    if(it && it.id && it.category !== 'bag' && it.category !== 'accessory' && !ui.locked.has(it.id)){
+      ui.recentItemCounts[it.id] = (ui.recentItemCounts[it.id] || 0) + 1;
+    }
+  });
+  const maxC = Math.max(0, ...Object.values(ui.recentItemCounts));
+  if(maxC >= 6){
+    Object.keys(ui.recentItemCounts).forEach(k => {
+      const next = Math.max(0, ui.recentItemCounts[k] - 1);
+      if(next === 0) delete ui.recentItemCounts[k];
+      else ui.recentItemCounts[k] = next;
+    });
+  }
 }
 function runGenerator(auto = false){
   if(!state.items.length){ ui.current = null; ui.outfits = []; ui.outfitError = null; renderOutfit(); return; }
@@ -3209,7 +3290,10 @@ function runGenerator(auto = false){
   const res = generateOutfits();
   ui.ctx = res.ctx;
   if(res.error){ ui.outfitError = res.error; ui.current = null; ui.outfits = []; }
-  else { ui.outfitError = null; ui.outfits = res.list; ui.outfitIdx = 0; ui.current = res.list[0]; }
+  else {
+    ui.outfitError = null; ui.outfits = res.list; ui.outfitIdx = 0; ui.current = res.list[0];
+    if(!auto || !ui.recentKeys.includes(ui.current.baseKey || ui.current.key)) recordShownOutfit(ui.current);
+  }
   ui.autoGenerated = auto;
   renderOutfit();
 }
@@ -3807,13 +3891,32 @@ function submitForm(e){
 /* =========================================================
    Pantalla: Outfit
    ========================================================= */
+function updateOutfitFilterSummary(){
+  const el = $('#outfitFilterSummary');
+  if(!el) return;
+  const sSel = $('#outfitSeason'), oSel = $('#outfitOccasion');
+  const sVal = sSel ? sSel.value : 'auto';
+  const oVal = oSel ? oSel.value : 'any';
+  const parts = [];
+  if(sVal === 'auto') parts.push('Según el día');
+  else parts.push(SEASONS[sVal] || sVal);
+  if(oVal !== 'any' && OCCASIONS[oVal]) parts.push(OCCASIONS[oVal]);
+  if(ui.style && ui.style !== 'auto' && STYLE_MODES[ui.style]) parts.push(STYLE_MODES[ui.style]);
+  if(ui.harmony && ui.harmony !== 'auto' && HARMONY_MODES[ui.harmony]) parts.push(HARMONY_MODES[ui.harmony]);
+  const ins = getInspo(ui.inspoId);
+  if(ins) parts.push(ins.name);
+  if(parts.length === 1) parts.push('Auto');
+  el.textContent = parts.join(' · ');
+}
 function renderStyleChips(){
   const el = $('#styleChips');
   if(!el) return;
   el.innerHTML = Object.entries(STYLE_MODES).map(([k, v]) => `<button class="chip sm ${ui.style === k ? 'active' : ''}" data-action="pick-style" data-style="${k}">${v}</button>`).join('');
+  updateOutfitFilterSummary();
 }
 function renderHarmonyChips(){
   $('#harmonyChips').innerHTML = Object.entries(HARMONY_MODES).map(([k, v]) => `<button class="chip sm ${ui.harmony === k ? 'active' : ''}" data-action="pick-harmony" data-mode="${k}">${v}</button>`).join('');
+  updateOutfitFilterSummary();
 }
 function renderInspoPicker(){
   if(ui.inspoId && !getInspo(ui.inspoId)) ui.inspoId = null;
@@ -3827,6 +3930,7 @@ function renderInspoPicker(){
   $('#inspoSelected').innerHTML = ins
     ? `<div class="inspo-selected"><span>Paleta</span><div class="palette-bar">${ins.palette.map(c => `<span style="background:${c}"></span>`).join('')}</div><button class="link-btn" data-action="open-inspo" data-id="${ins.id}">ver</button></div>`
     : '';
+  updateOutfitFilterSummary();
 }
 function renderLocked(){
   const locked = state.items.filter(i => ui.locked.has(i.id));
@@ -5682,7 +5786,11 @@ function renderAll(){
 /* =========================================================
    Acciones (delegación de eventos con data-action)
    ========================================================= */
-const regenIfShown = () => { if(ui.current || ui.outfitError) runGenerator(false); };
+const regenIfShown = () => {
+  ui.recentKeys = []; ui.recentItemCounts = {};
+  updateOutfitFilterSummary();
+  if(ui.current || ui.outfitError) runGenerator(false);
+};
 const actions = {
   settings: () => openSettings(),
   appearance: () => openAppearance(),
@@ -5852,7 +5960,9 @@ const actions = {
   },
   'next-outfit': () => {
     if(ui.outfits.length < 2){ toast('No hay más combinaciones con estos filtros. Agrega prendas o cambia el clima/ocasión.'); return; }
-    ui.outfitIdx = (ui.outfitIdx + 1) % ui.outfits.length; ui.current = ui.outfits[ui.outfitIdx]; ui.autoGenerated = false; renderOutfit();
+    ui.outfitIdx = (ui.outfitIdx + 1) % ui.outfits.length; ui.current = ui.outfits[ui.outfitIdx]; ui.autoGenerated = false;
+    recordShownOutfit(ui.current);
+    renderOutfit();
   },
   'save-look': () => {
     const o = ui.current; if(!o) return;
