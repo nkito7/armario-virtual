@@ -494,20 +494,29 @@
   /* --- Clima --- */
   .weather-card{
     background:var(--card-hero-bg); color:var(--card-hero-ink); border:1px solid var(--line);
-    border-radius:var(--r-lg); padding:16px 18px; margin-bottom:16px; position:relative; overflow:hidden;
+    border-radius:var(--r-lg); padding:15px 17px; margin-bottom:16px; position:relative; overflow:hidden;
   }
   .weather-card.empty-w{background:var(--paper-raised); color:var(--ink); border:1.5px dashed var(--line);}
+  .w-head{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  :root[data-theme="minimal"] .w-head{border-bottom-color:rgba(255,255,255,0.12);}
+  .w-loc{
+    width:auto; padding:0; background:none; color:inherit; opacity:.78;
+    font-family:var(--font-mono); font-size:10px; letter-spacing:.05em; text-transform:uppercase;
+    display:inline-flex; align-items:center; gap:6px; min-width:0; max-width:100%; text-align:left;
+  }
+  .w-loc span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
   .w-row{display:flex; gap:14px; align-items:center;}
+  .w-icon{flex-shrink:0; display:flex; align-items:center;}
   .w-icon svg{width:30px; height:30px; stroke:var(--kraft); fill:none; stroke-width:1.5;}
-  .w-temp{font-family:var(--font-display); font-size:46px; font-weight:500; line-height:1; letter-spacing:-0.03em;}
-  .w-desc{font-family:var(--font-display); font-size:16px; font-weight:600; margin-bottom:2px;}
-  .w-meta{font-family:'IBM Plex Mono',monospace; font-size:10.5px; opacity:.75; letter-spacing:.02em; line-height:1.6;}
+  .w-temp{font-family:var(--font-display); font-size:44px; font-weight:500; line-height:1; letter-spacing:-0.03em; flex-shrink:0;}
+  .w-info{min-width:0; flex:1;}
+  .w-desc{font-family:var(--font-display); font-size:16.5px; font-weight:600; line-height:1.2; margin-bottom:3px; text-wrap:balance;}
+  .w-meta{font-family:'IBM Plex Mono',monospace; font-size:10.5px; opacity:.78; letter-spacing:.02em; line-height:1.55;}
   .w-tips{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;}
   .w-tip{font-family:'IBM Plex Mono',monospace; font-size:10px; background:var(--card-hero-tip); padding:5px 9px; border-radius:var(--r-pill);}
-  .w-loc{
-    position:absolute; top:12px; right:14px; width:auto; padding:2px 0; background:none; color:inherit; opacity:.6;
-    font-size:9.5px; max-width:45%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
-  }
 
   /* --- Inspo picker (outfit) --- */
   .inspo-picker{display:flex; gap:10px; overflow-x:auto; padding:4px 2px 8px; margin:0 -20px 10px; padding-left:20px; padding-right:20px;}
@@ -1060,6 +1069,120 @@
   :root[data-theme="oled"] .wish-sil svg.silhouette path,
   :root[data-theme="midnight"] .wish-sil svg.silhouette path{stroke:rgba(255,255,255,0.28);}
 
+  /* --- Tipografía balanceada + distribución limpia en móvil --- */
+  .topbar h1, .sheet-title, .gap-title, .sim-v-title, .tag .name{text-wrap:balance;}
+  .sheet-sub, .gap-reason, .sim-v-desc, .insight, .reason span, .detail-line{text-wrap:pretty;}
+  .topbar .sub{line-height:1.35;}
+  .stat-card .lbl{line-height:1.35; text-wrap:balance;}
+  .outfit-head > div:first-child{min-width:0; flex:1;}
+  .outfit-actions-extra{display:flex; gap:8px; margin-bottom:14px;}
+  .outfit-actions-extra button{flex:1; padding:9px 10px; font-size:11px;}
+
+  /* --- Favoritas y Reglas "Nunca juntar" --- */
+  .fav-badge{
+    position:absolute; bottom:56px; right:16px;
+    width:24px; height:24px; border-radius:50%;
+    background:var(--paper-raised); border:1px solid var(--oxblood-line); color:var(--oxblood);
+    display:flex; align-items:center; justify-content:center; font-size:12px; line-height:1;
+    box-shadow:var(--shadow-sm); pointer-events:none;
+  }
+  :root[data-grid="3"] .fav-badge{bottom:46px; right:10px; width:20px; height:20px; font-size:10px;}
+  .rule-box{
+    background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--r-card);
+    padding:11px 12px; margin:12px 0 14px;
+  }
+  .rule-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;}
+  .rule-head .section-label{margin:0;}
+  .rule-list{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;}
+  .rule-chip{
+    display:inline-flex; align-items:center; gap:6px;
+    background:var(--surface-input); border:1px solid var(--line); border-radius:var(--r-pill);
+    padding:5px 9px; font-size:11.5px; color:var(--ink);
+  }
+  .rule-chip button{
+    width:auto; padding:0 2px; background:none; border:none; color:var(--ink-soft);
+    font-size:14px; line-height:1; text-transform:none; letter-spacing:0;
+  }
+  .pair-pick-grid{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; margin-top:10px;}
+  .pair-pick{
+    background:var(--paper-raised); border:1.5px solid var(--line); border-radius:var(--r-card);
+    padding:7px; text-align:center; cursor:pointer; min-width:0;
+  }
+  .pair-pick.blocked{border-color:var(--oxblood); background:var(--oxblood-soft);}
+  .pair-pick .mname{font-size:11px; margin-top:5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+
+  /* --- Valor del armario y Presupuesto de deseos --- */
+  .budget-box{
+    background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--r-card);
+    padding:12px 13px; margin-bottom:10px;
+  }
+  .budget-top{display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap;}
+  .budget-nums{font-family:var(--font-display); font-weight:600; font-size:15px;}
+  .budget-sub{font-family:var(--font-mono); font-size:10px; color:var(--ink-soft); margin-top:3px;}
+  .budget-bar{height:8px; border-radius:99px; background:var(--surface-sil); overflow:hidden; margin-top:8px;}
+  .budget-bar i{display:block; height:100%; border-radius:99px; background:var(--olive); transition:width .25s ease;}
+  .budget-bar.over i{background:var(--oxblood);}
+  .wish-price-btn{
+    display:inline-flex; align-items:center; gap:3px;
+    background:var(--surface-input); border:1px solid var(--line); border-radius:var(--r-pill);
+    padding:2px 7px; font-family:var(--font-mono); font-size:9.5px; color:var(--ink);
+    width:auto; text-transform:none; letter-spacing:0;
+  }
+  .wish-meta{display:flex; align-items:center; flex-wrap:wrap; gap:5px;}
+  .wish-price-btn.empty-p{color:var(--ink-soft); border-style:dashed;}
+
+  /* --- Recorte interactivo 1:1 y Subida rápida en lote --- */
+  .photo-drop-acts{display:flex; gap:8px; margin:-6px 0 16px;}
+  .photo-drop-acts button{flex:1; padding:9px 10px; font-size:11px;}
+  .crop-stage{
+    position:relative; width:100%; max-width:300px; aspect-ratio:1; margin:8px auto 14px;
+    border-radius:var(--r-card); overflow:hidden; background:#141414;
+    border:1.5px solid var(--line); touch-action:none; cursor:grab; user-select:none;
+  }
+  .crop-stage:active{cursor:grabbing;}
+  .crop-stage canvas{width:100%; height:100%; display:block;}
+  .crop-grid{
+    position:absolute; inset:0; pointer-events:none;
+    background:
+      linear-gradient(to right, rgba(255,255,255,0.22) 1px, transparent 1px) 33.33% 0 / 33.33% 100% repeat-x,
+      linear-gradient(to bottom, rgba(255,255,255,0.22) 1px, transparent 1px) 0 33.33% / 100% 33.33% repeat-y;
+  }
+  .crop-controls{display:flex; align-items:center; gap:10px; margin-bottom:12px;}
+  .crop-controls input[type="range"]{flex:1; accent-color:var(--oxblood); padding:0; border:none; background:none;}
+  .batch-list{display:flex; flex-direction:column; gap:10px; margin:12px 0 14px;}
+  .batch-row{
+    display:flex; gap:10px; align-items:flex-start;
+    background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--r-card);
+    padding:10px;
+  }
+  .batch-thumb-wrap{position:relative; width:64px; height:64px; flex-shrink:0;}
+  .batch-thumb{width:64px; height:64px; border-radius:9px; object-fit:cover; border:1px solid var(--line); display:block;}
+  .batch-crop-btn{
+    position:absolute; right:-4px; bottom:-4px; width:24px; height:24px; border-radius:50%;
+    padding:0; background:var(--ink); color:var(--paper); border:1.5px solid var(--paper);
+    font-size:11px; display:flex; align-items:center; justify-content:center;
+  }
+  .batch-fields{flex:1; min-width:0; display:flex; flex-direction:column; gap:6px;}
+  .batch-fields select, .batch-fields input{
+    font-size:13px; padding:7px 10px; border-radius:var(--r-input);
+    border:1px solid var(--line); background:var(--surface-input); color:var(--ink); width:100%;
+  }
+  .batch-color-row{display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-family:var(--font-mono); font-size:10px; color:var(--ink-soft);}
+  .batch-sw{width:20px; height:20px; border-radius:50%; border:1px solid var(--dot-ring); padding:0; flex-shrink:0;}
+  .batch-sw.active{box-shadow:0 0 0 2px var(--paper-raised), 0 0 0 3.5px var(--oxblood);}
+  .batch-x{width:28px; height:28px; padding:0; flex-shrink:0; font-size:15px;}
+
+  /* --- Tarjeta compartible Outfit del día --- */
+  .share-canvas-wrap{
+    display:flex; justify-content:center; align-items:center;
+    background:var(--surface-sil); border:1px solid var(--line); border-radius:var(--r-card);
+    padding:12px; margin:12px 0 14px;
+  }
+  .share-canvas-wrap img{
+    max-width:100%; max-height:380px; width:auto; height:auto;
+    border-radius:12px; box-shadow:var(--shadow-md); display:block;
+  }
+
   ::-webkit-scrollbar{display:none;}
   .visually-hidden{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);}
 </style>
@@ -1115,6 +1238,7 @@
       </div>
       <div class="chips" id="chips">
         <button class="chip active" data-action="filter" data-cat="all">Todo</button>
+        <button class="chip" data-action="filter" data-cat="fav">★ Favoritas</button>
         <button class="chip" data-action="filter" data-cat="top">Arriba</button>
         <button class="chip" data-action="filter" data-cat="midlayer">Capas</button>
         <button class="chip" data-action="filter" data-cat="bottom">Abajo</button>
@@ -1132,7 +1256,12 @@
     <!-- PANTALLA: AGREGAR / EDITAR -->
     <section class="screen" id="screen-add">
       <div class="photo-drop" id="photoDrop" role="button" tabindex="0"></div>
+      <div class="photo-drop-acts" id="photoDropActs">
+        <button type="button" class="ghost" id="cropPhotoBtn" data-action="crop-current" style="display:none">✂ Encuadrar 1:1</button>
+        <button type="button" class="ghost" data-action="open-batch">+ Subir varias fotos</button>
+      </div>
       <input type="file" accept="image/*" id="photoInput" class="visually-hidden">
+      <input type="file" accept="image/*" multiple id="batchInput" class="visually-hidden">
 
       <form id="addForm" autocomplete="off">
         <div class="field">
@@ -1327,6 +1456,10 @@
         <button class="ghost" data-action="next-outfit">Otra opción</button>
         <button class="ghost" data-action="save-look">♥ Guardar</button>
         <button class="ghost" data-action="wear-outfit">Usado hoy</button>
+      </div>
+      <div class="outfit-actions-extra" id="outfitActionsExtra" style="display:none">
+        <button class="ghost" data-action="share-outfit">Compartir tarjeta ↗</button>
+        <button class="ghost" data-action="outfit-never-pair">⊘ Nunca juntar…</button>
       </div>
 
       <p class="section-label" style="margin-top:26px">Looks guardados</p>
@@ -1687,7 +1820,7 @@ const FONTS = {
   street:   { name:'Urbana',    sub:'Street',  fam:"'Space Grotesk',sans-serif" },
 };
 
-const emptyState = () => ({ items:[], inspos:[], looks:[], history:[], profile:{ palette:null, location:null, prefs:{ ...DEFAULT_PREFS }, wishlist:[], dismissedGaps:[] } });
+const emptyState = () => ({ items:[], inspos:[], looks:[], history:[], profile:{ palette:null, location:null, prefs:{ ...DEFAULT_PREFS }, wishlist:[], dismissedGaps:[], neverPair:[], budget:{ monthly:null } } });
 const state = emptyState();
 
 function getWishlist(){
@@ -1699,6 +1832,49 @@ function getDismissedGaps(){
   if(!state.profile) state.profile = emptyState().profile;
   if(!Array.isArray(state.profile.dismissedGaps)) state.profile.dismissedGaps = [];
   return state.profile.dismissedGaps;
+}
+function getNeverPairs(){
+  if(!state.profile) state.profile = emptyState().profile;
+  if(!Array.isArray(state.profile.neverPair)) state.profile.neverPair = [];
+  return state.profile.neverPair;
+}
+function normPairKey(a, b){ return a < b ? [a, b] : [b, a]; }
+function isNeverPaired(aId, bId){
+  if(!aId || !bId || aId === bId) return false;
+  const [x, y] = normPairKey(aId, bId);
+  return getNeverPairs().some(p => Array.isArray(p) && ((p[0] === x && p[1] === y) || (p[0] === y && p[1] === x)));
+}
+function hasNeverPairConflict(items){
+  if(!items || items.length < 2) return false;
+  const pairs = getNeverPairs();
+  if(!pairs.length) return false;
+  const ids = new Set(items.map(i => i && i.id).filter(Boolean));
+  return pairs.some(p => Array.isArray(p) && ids.has(p[0]) && ids.has(p[1]));
+}
+function toggleNeverPair(aId, bId){
+  if(!aId || !bId || aId === bId) return false;
+  const [x, y] = normPairKey(aId, bId);
+  const pairs = getNeverPairs();
+  const idx = pairs.findIndex(p => Array.isArray(p) && ((p[0] === x && p[1] === y) || (p[0] === y && p[1] === x)));
+  if(idx >= 0){
+    pairs.splice(idx, 1);
+    persist('profile');
+    return false;
+  }
+  pairs.push([x, y]);
+  persist('profile');
+  return true;
+}
+function getBudget(){
+  if(!state.profile) state.profile = emptyState().profile;
+  if(!state.profile.budget || typeof state.profile.budget !== 'object') state.profile.budget = { monthly:null };
+  return state.profile.budget;
+}
+function setMonthlyBudget(amount){
+  const b = getBudget();
+  const n = Number(amount);
+  b.monthly = (Number.isFinite(n) && n > 0) ? Math.round(n) : null;
+  persist('profile');
 }
 
 function getPrefs(){
@@ -1757,6 +1933,8 @@ const ui = {
   trip:{ dest:null, days:4, occasions:new Set(['casual']), forecast:null, loading:false, itemIds:[], packed:new Set(), seed:0 },
   sim:{ catVal:'bottom:pantalon', hex:'#D8C3A5', style:'', season:'todo' },
   gapCache:[],
+  batch:[],
+  share:{ ratio:'story', items:[], evalObj:null, dataUrl:'' },
 };
 const auth = {
   user:null,
@@ -2089,7 +2267,7 @@ const Cloud = (() => {
       return false;
     }
     const items = [], inspos = [];
-    let looks = [], history = [], profile = { palette:null, location:null, prefs:{ ...DEFAULT_PREFS }, wishlist:[], dismissedGaps:[] };
+    let looks = [], history = [], profile = { palette:null, location:null, prefs:{ ...DEFAULT_PREFS }, wishlist:[], dismissedGaps:[], neverPair:[], budget:{ monthly:null } };
     for(const row of (data || [])){
       if(row.kind === 'item' && row.data){
         items.push(row.data);
@@ -2100,7 +2278,7 @@ const Cloud = (() => {
       } else if(row.kind === 'state'){
         if(row.record_id === 'looks'){ looks = Array.isArray(row.data) ? row.data : []; synced.looks = JSON.stringify(looks); }
         if(row.record_id === 'history'){ history = Array.isArray(row.data) ? row.data : []; synced.history = JSON.stringify(history); }
-        if(row.record_id === 'profile'){ profile = Object.assign({ palette:null, location:null, prefs:{ ...DEFAULT_PREFS }, wishlist:[], dismissedGaps:[] }, row.data || {}); synced.profile = JSON.stringify(profile); }
+        if(row.record_id === 'profile'){ profile = Object.assign({ palette:null, location:null, prefs:{ ...DEFAULT_PREFS }, wishlist:[], dismissedGaps:[], neverPair:[], budget:{ monthly:null } }, row.data || {}); synced.profile = JSON.stringify(profile); }
       }
     }
     items.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
@@ -2116,7 +2294,7 @@ const Cloud = (() => {
         state.inspos = Array.isArray(uInspos) ? uInspos : [];
         state.looks = Array.isArray(uLooks) ? uLooks : [];
         state.history = Array.isArray(uHist) ? uHist : [];
-        state.profile = Object.assign({ palette:null, location:null, prefs:{ ...DEFAULT_PREFS }, wishlist:[], dismissedGaps:[] }, uProf || {});
+        state.profile = Object.assign({ palette:null, location:null, prefs:{ ...DEFAULT_PREFS }, wishlist:[], dismissedGaps:[], neverPair:[], budget:{ monthly:null } }, uProf || {});
         setSyncState('synced', null);
         scheduleSync(['items', 'inspos', 'looks', 'history', 'profile']);
         return true;
@@ -2145,7 +2323,7 @@ const Cloud = (() => {
           state.inspos = Array.isArray(lInspos) ? lInspos : [];
           state.looks = Array.isArray(lLooks) ? lLooks : [];
           state.history = Array.isArray(lHist) ? lHist : [];
-          state.profile = Object.assign({ palette:null, location:null, prefs:{ ...DEFAULT_PREFS }, wishlist:[], dismissedGaps:[] }, lProf || {});
+          state.profile = Object.assign({ palette:null, location:null, prefs:{ ...DEFAULT_PREFS }, wishlist:[], dismissedGaps:[], neverPair:[], budget:{ monthly:null } }, lProf || {});
           persist('items', 'inspos', 'looks', 'history', 'profile');
           await Promise.all(['items', 'inspos', 'looks', 'history', 'profile'].map(k => Store.delRaw(k)));
           toast('Tus prendas locales se están subiendo a la nube ✓');
@@ -2880,16 +3058,25 @@ function scoreOutfit(items, ctx = {}){
   const sum = w.s * style.score + w.h * hScore + w.i * (insp ?? 0) + w.p * (pers ?? 0) + w.wt * weather + w.o * occ + w.f * fresh;
   let base = sum / (w.s + w.h + w.i + w.p + w.wt + w.o + w.f);
 
+  // Regla personal: "Nunca juntar"
+  const blockedRule = hasNeverPairConflict(items);
+  if(blockedRule){
+    style.clashes.push('Regla personal: marcaste que estas prendas no se junten.');
+    style.isClash = true;
+  }
+
   // Penalizaciones y techos estrictos para que un mal outfit NUNCA muestre 90%
   if(!items.some(i => i.category === 'shoes')) base -= 0.08;
-  if(style.isClash && harmony.clash) base = Math.min(base, 0.48);
+  if(blockedRule) base = Math.min(base, 0.42);
+  else if(style.isClash && harmony.clash) base = Math.min(base, 0.48);
   else if(style.clashes.length >= 2) base = Math.min(base, 0.46);
   else if(style.isClash) base = Math.min(base, 0.56);
   else if(harmony.clash) base = Math.min(base, 0.66);
   base = clamp01(base);
 
+  const favBoost = (!style.isClash && !harmony.clash) ? Math.min(0.06, items.filter(i => i.favorite).length * 0.025) : 0;
   const key = comboKey(items);
-  return { items, harmony, style, insp, pers, weather, fresh, base, total:base + hashStr(key + ui.seed) * 0.025, key };
+  return { items, harmony, style, insp, pers, weather, fresh, base, blockedRule, total:base + favBoost + hashStr(key + ui.seed) * 0.025, key };
 }
 function usablePool(ctx){
   return state.items.filter(i => ui.locked.has(i.id) || (!i.inLaundry && seasonFit(i, ctx.season) > 0 && occasionFit(i, ctx.occasion) > 0));
@@ -2955,7 +3142,9 @@ function generateOutfits(){
   else { for(let n = 0; n < 2600; n++) combos.push(make(rnd(bases), rnd(shoeOpts), rnd(outerOpts))); }
 
   const seen = new Set();
-  const allScored = combos.map(c => scoreOutfit(c, ctx)).filter(s => !seen.has(s.key) && seen.add(s.key)).sort((a, b) => b.total - a.total);
+  const allowedCombos = combos.filter(c => !hasNeverPairConflict(c));
+  const useCombos = allowedCombos.length ? allowedCombos : combos;
+  const allScored = useCombos.map(c => scoreOutfit(c, ctx)).filter(s => !seen.has(s.key) && seen.add(s.key)).sort((a, b) => b.total - a.total);
   const good = allScored.filter(s => !s.style.isClash && s.base >= 0.62);
   const scored = good.length >= 3 ? good : allScored;
 
@@ -3147,14 +3336,14 @@ function renderGrid(){
   pal.style.display = 'flex';
   pal.innerHTML = sortByColor(state.items).map(i => `<span style="background:${i.hex}"></span>`).join('');
   const q = norm(ui.search);
-  let list = state.items.filter(i => (ui.filter === 'all' || i.category === ui.filter) && (!ui.showLaundryOnly || i.inLaundry));
+  let list = state.items.filter(i => (ui.filter === 'all' || (ui.filter === 'fav' ? Boolean(i.favorite) : i.category === ui.filter)) && (!ui.showLaundryOnly || i.inLaundry));
   if(q) list = list.filter(i => norm([
     i.name, typeInfo(i).label, i.colorName, i.brand, i.size, i.notes,
     CATS[i.category], SEASONS[i.season], ...(i.occasions || []).map(o => OCCASIONS[o]),
   ].filter(Boolean).join(' ')).includes(q));
   list = sortItems(list, ui.sort);
   if(!list.length){
-    grid.innerHTML = `<div class="empty" style="grid-column:1/-1;">${q ? 'No encontré prendas con esa búsqueda.' : ui.showLaundryOnly ? 'No hay prendas en lavadora en esta categoría.' : 'No hay prendas en esta categoría.'}</div>`;
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1;">${q ? 'No encontré prendas con esa búsqueda.' : ui.filter === 'fav' ? 'Todavía no marcas prendas favoritas. Abre cualquier prenda y toca ★ Favorita.' : ui.showLaundryOnly ? 'No hay prendas en lavadora en esta categoría.' : 'No hay prendas en esta categoría.'}</div>`;
     return;
   }
   grid.innerHTML = list.map(item => `
@@ -3165,6 +3354,7 @@ function renderGrid(){
       ${item.usedCount > 0 ? `<div class="used">usado ${item.usedCount}×${item.lastUsed ? ' · ' + fmtDate(item.lastUsed) : ''}</div>` : `<div class="used muted">0 usos</div>`}
       ${ui.locked.has(item.id) ? '<span class="lock-badge">fijada</span>' : ''}
       ${item.inLaundry ? '<span class="laundry-badge">lavadora</span>' : ''}
+      ${item.favorite ? '<span class="fav-badge" title="Favorita">★</span>' : ''}
     </div>`).join('');
 }
 
@@ -3182,7 +3372,7 @@ function bestMatches(it, n){
   }[it.category] || [];
   const seasonClash = (a, b) => (a.season === 'verano' && b.season === 'invierno') || (a.season === 'invierno' && b.season === 'verano');
   return state.items
-    .filter(o => o.id !== it.id && !o.inLaundry && targets.includes(o.category))
+    .filter(o => o.id !== it.id && !o.inLaundry && targets.includes(o.category) && !isNeverPaired(it.id, o.id))
     .map(o => {
       const h = analyzeHarmony([it.hex, o.hex], [it, o]);
       const st = analyzeStyle([it, o]);
@@ -3202,10 +3392,12 @@ function openItem(id){
   const persPill = (pal && FACE_CATS.includes(it.category))
     ? (ps >= 0.6 ? `<span class="pill good">Favorece tu paleta ${pal.name}</span>` : `<span class="pill warn">Fuera de tu paleta ${pal.name}</span>`) : '';
   const cpw = it.price ? money(it.price / Math.max(1, it.usedCount || 0)) : null;
+  const blockedItems = state.items.filter(o => o.id !== id && isNeverPaired(id, o.id));
   openSheet('item:' + id, `
     <div class="detail-img">${visual(it)}</div>
     <h2 class="sheet-title">${esc(it.name)}</h2>
     <div class="pills">
+      ${it.favorite ? '<span class="pill good">★ Favorita</span>' : ''}
       <span class="pill"><i class="dot" style="background:${it.hex}"></i>${esc(it.colorName)}</span>
       <span class="pill">${esc(typeInfo(it).label)}</span>
       ${stLabel ? `<span class="pill">${esc(stLabel)}</span>` : ''}
@@ -3219,10 +3411,20 @@ function openItem(id){
     <p class="detail-line">Usada <b>${it.usedCount || 0}×</b> · ${it.lastUsed ? 'última vez el ' + fmtDate(it.lastUsed) : 'todavía sin usar'}${cpw ? ` · <b>${cpw}</b> por uso` : ''}</p>
     ${it.notes ? `<div class="note-box"><b>Notas</b>${esc(it.notes)}</div>` : ''}
     ${matches.length ? `<p class="section-label">Combina con</p><div class="mini-grid">${matches.map(m => miniItem(m.item)).join('')}</div>` : ''}
+    <div class="rule-box">
+      <div class="rule-head">
+        <p class="section-label">Nunca juntar con</p>
+        <button type="button" class="link-btn" data-action="item-never-pair" data-id="${id}">+ Elegir prenda</button>
+      </div>
+      ${blockedItems.length
+        ? `<div class="rule-list">${blockedItems.map(b => `<span class="rule-chip"><i class="dot" style="background:${b.hex}"></i>${esc(b.name)}<button type="button" data-action="toggle-never-pair" data-a="${id}" data-b="${b.id}" data-from="item" aria-label="Quitar regla">×</button></span>`).join('')}</div>`
+        : '<p class="hint" style="margin:0">Sin bloqueos: el generador puede combinar esta prenda libremente.</p>'}
+    </div>
     <button class="accent" data-action="item-outfit" data-id="${id}">Armar outfit con esta prenda</button>
     <div class="btn-row" style="margin-top:10px">
+      <button class="ghost" data-action="item-fav" data-id="${id}">${it.favorite ? '★ Favorita' : '☆ Favorita'}</button>
       <button class="ghost" data-action="item-worn" data-id="${id}">Usada hoy</button>
-      <button class="ghost" data-action="item-laundry" data-id="${id}">${it.inLaundry ? 'Marcar limpia ✓' : 'A la lavadora'}</button>
+      <button class="ghost" data-action="item-laundry" data-id="${id}">${it.inLaundry ? 'Limpia ✓' : 'Lavadora'}</button>
     </div>
     <div class="btn-row">
       <button class="ghost" data-action="item-edit" data-id="${id}">Editar</button>
@@ -3230,10 +3432,55 @@ function openItem(id){
     </div>
   `);
 }
+function openNeverPairPicker(itemId){
+  const it = state.items.find(i => i.id === itemId); if(!it) return;
+  const others = sortByCat(state.items.filter(o => o.id !== itemId));
+  openSheet('never-pair:' + itemId, `
+    <h2 class="sheet-title">Nunca juntar con…</h2>
+    <p class="sheet-sub">Toca las prendas que nunca quieres combinar con <b>${esc(it.name)}</b>. El generador respetará tus reglas siempre.</p>
+    ${others.length
+      ? `<div class="pair-pick-grid">${others.map(o => {
+          const blk = isNeverPaired(itemId, o.id);
+          return `<div class="pair-pick ${blk ? 'blocked' : ''}" data-action="toggle-never-pair" data-a="${itemId}" data-b="${o.id}" data-from="picker">
+            ${imgBox(o)}
+            <div class="mname">${blk ? '⊘ ' : ''}${esc(o.name)}</div>
+          </div>`;
+        }).join('')}</div>`
+      : '<div class="empty small">Agrega más prendas para crear reglas.</div>'}
+    <button type="button" class="accent" style="margin-top:14px" data-action="open-item" data-id="${itemId}">Listo</button>
+  `);
+}
+function openOutfitNeverPairPicker(){
+  if(!ui.current || !ui.current.items || ui.current.items.length < 2) return;
+  const its = sortByCat(ui.current.items);
+  const pairs = [];
+  for(let i = 0; i < its.length; i++){
+    for(let j = i + 1; j < its.length; j++){
+      pairs.push([its[i], its[j]]);
+    }
+  }
+  openSheet('outfit-never-pair', `
+    <h2 class="sheet-title">¿Qué prendas no juntarías?</h2>
+    <p class="sheet-sub">Elige el par que no te convence de este outfit. Lo guardaré en tus reglas y armaré otra opción al tiro.</p>
+    <div class="wish-list">${pairs.map(([a, b]) => `
+      <div class="wish-row">
+        <div class="wish-info">
+          <div class="wish-name"><i class="dot" style="background:${a.hex}"></i>${esc(a.name)}</div>
+          <div class="wish-meta" style="margin-top:4px">× <i class="dot" style="background:${b.hex}"></i>${esc(b.name)}</div>
+        </div>
+        <div class="wish-acts">
+          <button type="button" class="ghost" data-action="block-outfit-pair" data-a="${a.id}" data-b="${b.id}">⊘ Bloquear</button>
+        </div>
+      </div>`).join('')}</div>
+  `);
+}
 function deleteItem(id){
   const idx = state.items.findIndex(i => i.id === id); if(idx < 0) return;
   const [removed] = state.items.splice(idx, 1);
   ui.locked.delete(id);
+  const pairs = getNeverPairs();
+  const kept = pairs.filter(p => !(Array.isArray(p) && (p[0] === id || p[1] === id)));
+  if(kept.length !== pairs.length){ state.profile.neverPair = kept; persist('profile'); }
   if(ui.current && ui.current.items.some(i => i.id === id)){ ui.current = null; ui.outfits = []; }
   persist('items'); closeSheet(); renderAll();
   toast(`"${removed.name}" eliminada`, 'Deshacer', () => { state.items.splice(idx, 0, removed); persist('items'); renderAll(); });
@@ -3250,12 +3497,15 @@ function markItemsWorn(items){
    ========================================================= */
 function renderPhotoDrop(){
   const d = $('#photoDrop');
+  const cropBtn = $('#cropPhotoBtn');
   if(ui.pendingPhoto){
     d.classList.add('has-photo');
     d.innerHTML = `<img src="${ui.pendingPhoto}" alt=""><button type="button" class="photo-x" data-action="remove-photo" aria-label="Quitar foto">×</button>`;
+    if(cropBtn) cropBtn.style.display = 'block';
   } else {
     d.classList.remove('has-photo');
     d.innerHTML = `<span class="plus-circle">+</span><span>Toca para subir o sacar una foto</span><span class="hint">detecto el color automáticamente</span>`;
+    if(cropBtn) cropBtn.style.display = 'none';
   }
 }
 function renderColorField(){
@@ -3273,19 +3523,205 @@ function renderColorField(){
 function renderOccasionChips(){
   $('#occasionChips').innerHTML = Object.entries(OCCASIONS).map(([k, v]) => `<button type="button" class="chip sm ${ui.occasions.has(k) ? 'active' : ''}" data-action="toggle-occ" data-occ="${k}">${v}</button>`).join('');
 }
+async function applyCroppedToSingle(dataUrl){
+  ui.pendingPhoto = dataUrl;
+  renderPhotoDrop();
+  try{
+    const img = await loadImage(dataUrl);
+    ui.detected = extractGarmentColors(img);
+    if(ui.detected.length) ui.pendingHex = ui.detected[0];
+    renderColorField();
+  }catch(e){}
+}
+async function openPhotoCropper(src, onApply, onCancel){
+  let img;
+  try{ img = await loadImage(src); }
+  catch(e){ toast('No pude abrir esa foto para recortar.'); return; }
+  const stateCrop = { zoom:1, ox:0, oy:0, dragging:false, sx:0, sy:0, startOx:0, startOy:0 };
+  openSheet('crop', `
+    <h2 class="sheet-title">Encuadrar foto 1:1</h2>
+    <p class="sheet-sub">Arrastra la foto para centrar la prenda y usa el zoom para que quede como catálogo.</p>
+    <div class="crop-stage" id="cropStage">
+      <canvas id="cropCanvas" width="600" height="600"></canvas>
+      <div class="crop-grid"></div>
+    </div>
+    <div class="crop-controls">
+      <span class="hint" style="margin:0">Zoom</span>
+      <input type="range" id="cropZoom" min="1" max="3" step="0.02" value="1">
+      <span class="hint" id="cropZoomLbl" style="margin:0; min-width:34px; text-align:right">1.0×</span>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="ghost" id="cropCancelBtn">Cancelar</button>
+      <button type="button" class="accent" id="cropApplyBtn">Aplicar recorte ✓</button>
+    </div>
+  `, () => {
+    const stage = $('#cropStage'), canvas = $('#cropCanvas'), zEl = $('#cropZoom'), zLbl = $('#cropZoomLbl');
+    if(!stage || !canvas) return;
+    const ctx = canvas.getContext('2d');
+    const S = canvas.width;
+    const baseScale = Math.max(S / img.width, S / img.height);
+
+    function clampOffsets(){
+      const drawW = img.width * baseScale * stateCrop.zoom;
+      const drawH = img.height * baseScale * stateCrop.zoom;
+      const maxX = Math.max(0, (drawW - S) / 2);
+      const maxY = Math.max(0, (drawH - S) / 2);
+      stateCrop.ox = Math.max(-maxX, Math.min(maxX, stateCrop.ox));
+      stateCrop.oy = Math.max(-maxY, Math.min(maxY, stateCrop.oy));
+    }
+    function draw(){
+      clampOffsets();
+      const drawW = img.width * baseScale * stateCrop.zoom;
+      const drawH = img.height * baseScale * stateCrop.zoom;
+      ctx.fillStyle = '#141414';
+      ctx.fillRect(0, 0, S, S);
+      ctx.drawImage(img, (S - drawW) / 2 + stateCrop.ox, (S - drawH) / 2 + stateCrop.oy, drawW, drawH);
+    }
+    draw();
+
+    if(zEl){
+      zEl.addEventListener('input', () => {
+        stateCrop.zoom = parseFloat(zEl.value) || 1;
+        if(zLbl) zLbl.textContent = stateCrop.zoom.toFixed(1) + '×';
+        draw();
+      });
+    }
+    stage.addEventListener('pointerdown', e => {
+      stateCrop.dragging = true;
+      stateCrop.sx = e.clientX; stateCrop.sy = e.clientY;
+      stateCrop.startOx = stateCrop.ox; stateCrop.startOy = stateCrop.oy;
+      try{ stage.setPointerCapture(e.pointerId); }catch(err){}
+    });
+    stage.addEventListener('pointermove', e => {
+      if(!stateCrop.dragging) return;
+      const rect = stage.getBoundingClientRect();
+      const factor = S / Math.max(1, rect.width);
+      stateCrop.ox = stateCrop.startOx + (e.clientX - stateCrop.sx) * factor;
+      stateCrop.oy = stateCrop.startOy + (e.clientY - stateCrop.sy) * factor;
+      draw();
+    });
+    const endDrag = () => { stateCrop.dragging = false; };
+    stage.addEventListener('pointerup', endDrag);
+    stage.addEventListener('pointercancel', endDrag);
+
+    $('#cropCancelBtn').addEventListener('click', () => {
+      if(typeof onCancel === 'function') onCancel();
+      else closeSheet();
+    });
+    $('#cropApplyBtn').addEventListener('click', () => {
+      const out = document.createElement('canvas');
+      out.width = 800; out.height = 800;
+      const octx = out.getContext('2d');
+      const sc = 800 / S;
+      const drawW = img.width * baseScale * stateCrop.zoom * sc;
+      const drawH = img.height * baseScale * stateCrop.zoom * sc;
+      octx.fillStyle = '#141414';
+      octx.fillRect(0, 0, 800, 800);
+      octx.drawImage(img, (800 - drawW) / 2 + stateCrop.ox * sc, (800 - drawH) / 2 + stateCrop.oy * sc, drawW, drawH);
+      const dataUrl = out.toDataURL('image/jpeg', 0.84);
+      closeSheet();
+      if(typeof onApply === 'function') onApply(dataUrl);
+    });
+  });
+}
 async function handleGarmentPhoto(file){
   if(!file) return;
   try{
     const raw = await readFile(file);
     const data = await compress(raw, 900, 0.82);
-    ui.pendingPhoto = data; renderPhotoDrop();
-    const img = await loadImage(data);
-    ui.detected = extractGarmentColors(img);
-    if(ui.detected.length) ui.pendingHex = ui.detected[0];
-    renderColorField();
+    await applyCroppedToSingle(data);
+    openPhotoCropper(data, cropped => {
+      applyCroppedToSingle(cropped);
+      toast('Foto encuadrada 1:1 ✓');
+    });
   }catch(e){
     toast('No pude leer esa imagen. Prueba con JPG o PNG.');
   }
+}
+async function handleBatchPhotos(files){
+  const list = [...(files || [])].filter(f => f && f.type && f.type.startsWith('image/')).slice(0, 15);
+  if(!list.length) return;
+  toast(`Preparando ${list.length} ${list.length === 1 ? 'foto' : 'fotos'}…`);
+  ui.batch = [];
+  for(const f of list){
+    try{
+      const raw = await readFile(f);
+      const data = await compress(raw, 800, 0.82);
+      const img = await loadImage(data);
+      const detected = extractGarmentColors(img);
+      const hex = (detected[0] || '#1C1C1C').toUpperCase();
+      ui.batch.push({
+        id: uid(),
+        photo: data,
+        detected: detected.length ? detected.slice(0, 5) : [hex],
+        hex,
+        catVal: 'top:polera',
+        name: '',
+      });
+    }catch(e){}
+  }
+  if(!ui.batch.length){ toast('No pude leer esas imágenes.'); return; }
+  openBatchQueue();
+}
+function openBatchQueue(){
+  if(!ui.batch.length){ closeSheet(); return; }
+  const catOpts = $('#categoryInput') ? $('#categoryInput').innerHTML : '';
+  openSheet('batch', `
+    <h2 class="sheet-title">Subida rápida (${ui.batch.length})</h2>
+    <p class="sheet-sub">Detecté el color de cada foto. Elige el tipo de prenda y nombre (opcional) y guárdalas todas de una.</p>
+    <div class="batch-list">${ui.batch.map((b, idx) => `
+      <div class="batch-row" data-idx="${idx}">
+        <div class="batch-thumb-wrap">
+          <img class="batch-thumb" src="${b.photo}" alt="">
+          <button type="button" class="batch-crop-btn" data-action="batch-crop" data-idx="${idx}" title="Encuadrar 1:1" aria-label="Encuadrar">✂</button>
+        </div>
+        <div class="batch-fields">
+          <select class="batch-cat" data-idx="${idx}">${catOpts}</select>
+          <input type="text" class="batch-name" data-idx="${idx}" value="${esc(b.name)}" placeholder="Nombre (ej: Polera ${colorName(b.hex).toLowerCase()})">
+          <div class="batch-color-row">
+            ${b.detected.map(h => `<button type="button" class="batch-sw ${h === b.hex ? 'active' : ''}" style="background:${h}" data-action="batch-color" data-idx="${idx}" data-hex="${h}" title="${colorName(h)}"></button>`).join('')}
+            <span>${esc(colorName(b.hex))}</span>
+          </div>
+        </div>
+        <button type="button" class="ghost batch-x" data-action="batch-remove" data-idx="${idx}" aria-label="Quitar">×</button>
+      </div>`).join('')}
+    </div>
+    <button type="button" class="accent" data-action="batch-save">Guardar todas (${ui.batch.length})</button>
+  `, () => {
+    $$('.batch-cat').forEach(sel => {
+      const idx = +sel.dataset.idx;
+      if(ui.batch[idx]) sel.value = ui.batch[idx].catVal;
+      sel.addEventListener('change', () => { if(ui.batch[idx]) ui.batch[idx].catVal = sel.value; });
+    });
+    $$('.batch-name').forEach(inp => {
+      const idx = +inp.dataset.idx;
+      inp.addEventListener('input', () => { if(ui.batch[idx]) ui.batch[idx].name = inp.value; });
+    });
+  });
+}
+function saveBatchQueue(){
+  if(!ui.batch.length) return;
+  const now = Date.now();
+  let added = 0;
+  ui.batch.forEach((b, i) => {
+    const { category, subtype } = parseCatVal(b.catVal);
+    const cname = colorName(b.hex);
+    const tLabel = typeInfo({ category, subtype }).label;
+    const name = (b.name || '').trim() || `${tLabel} ${cname.toLowerCase()}`;
+    state.items.push({
+      id: uid(),
+      name, category, subtype, hex: b.hex, colorName: cname,
+      season: 'todo', occasions: [], price: null, brand: '', size: '', style: '', notes: '',
+      photo: b.photo, inLaundry: false, favorite: false, usedCount: 0, lastUsed: null, createdAt: now + i,
+    });
+    added++;
+  });
+  ui.batch = [];
+  persist('items');
+  closeSheet();
+  renderAll();
+  go('closet');
+  toast(`${added} ${added === 1 ? 'prenda agregada' : 'prendas agregadas'} al armario ✓`);
 }
 function resetForm(){
   $('#addForm').reset();
@@ -3321,6 +3757,7 @@ function prefillAddFromSpec(spec, wishId = null){
   $('#categoryInput').value = catSelectVal(spec);
   $('#seasonInput').value = spec.season || 'todo';
   $('#styleInput').value = spec.style || '';
+  if(spec.price) $('#priceInput').value = spec.price;
   ui.pendingHex = (spec.hex || '#1C1C1C').toUpperCase();
   renderPhotoDrop(); renderColorField(); renderOccasionChips();
   closeSheet();
@@ -3447,17 +3884,21 @@ function outfitReasons(o, ctx){
 }
 function renderOutfit(){
   renderLocked();
-  const box = $('#outfitResult'), actions = $('#outfitActions');
+  const box = $('#outfitResult'), actions = $('#outfitActions'), extra = $('#outfitActionsExtra');
   if(ui.outfitError){
     box.innerHTML = `<p class="rail-empty">${esc(ui.outfitError)}</p>`;
-    actions.style.display = 'none'; return;
+    actions.style.display = 'none';
+    if(extra) extra.style.display = 'none';
+    return;
   }
   const o = ui.current;
   if(!o){
     box.innerHTML = state.items.length
       ? '<p class="rail-empty">Toca "Sugiéreme un outfit" y lo armo evaluando estilo, colorimetría, clima y tu inspo.</p>'
       : '<p class="rail-empty">Primero agrega algunas prendas a tu armario.<br><br><button class="ghost small" data-action="demo">Probar con prendas de ejemplo</button></p>';
-    actions.style.display = 'none'; return;
+    actions.style.display = 'none';
+    if(extra) extra.style.display = 'none';
+    return;
   }
   const items = sortByCat(o.items);
   const ctx = ui.ctx || buildContext();
@@ -3488,6 +3929,268 @@ function renderOutfit(){
     <div class="reasons">${outfitReasons(o, ctx)}</div>
   </div>`;
   actions.style.display = 'flex';
+  if(extra) extra.style.display = 'flex';
+}
+
+/* =========================================================
+   Tarjeta visual compartible ("Outfit del día") — 9:16 y 1:1
+   ========================================================= */
+function roundRectPath(ctx, x, y, w, h, r){
+  const rr = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rr);
+  ctx.arcTo(x + w, y + h, x, y + h, rr);
+  ctx.arcTo(x, y + h, x, y, rr);
+  ctx.arcTo(x, y, x + w, y, rr);
+  ctx.closePath();
+}
+function loadSvgImage(shapeKey, hex, isDark){
+  const stroke = isDark ? 'rgba(255,255,255,0.34)' : 'rgba(36,31,28,0.32)';
+  const raw = shapeSvg(shapeKey, hex).replace(/rgba\(36,31,28,\.3\)/g, stroke).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ');
+  return loadImage('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(raw));
+}
+async function loadItemCanvasVisual(item, isDark){
+  if(item.photo){
+    try{
+      const img = await loadImage(item.photo, !String(item.photo).startsWith('data:'));
+      return { img, isPhoto:true };
+    }catch(e){}
+  }
+  const img = await loadSvgImage(typeInfo(item).shape, item.hex, isDark);
+  return { img, isPhoto:false };
+}
+async function renderOutfitCardDataUrl(items, evalObj, ratio = 'story'){
+  const cs = getComputedStyle(document.documentElement);
+  const v = (k, fb) => (cs.getPropertyValue(k) || '').trim() || fb;
+  const bg = v('--paper', '#ECE7DD');
+  const cardBg = v('--paper-raised', '#F7F3EA');
+  const silBg = v('--surface-sil', '#E6E0D4');
+  const ink = v('--ink', '#241F1C');
+  const inkSoft = v('--ink-soft', '#6B655D');
+  const accent = v('--oxblood', '#7A2E2E');
+  const olive = v('--olive', '#4F6344');
+  const line = v('--line', 'rgba(36,31,28,0.14)');
+  const fontDisp = v('--font-display', 'Georgia, serif');
+  const fontBody = v('--font-body', 'sans-serif');
+  const fontMono = v('--font-mono', 'monospace');
+  const resolvedTheme = document.documentElement.dataset.theme || 'paper';
+  const isDark = Boolean(THEMES[resolvedTheme] && THEMES[resolvedTheme].dark);
+
+  const isStory = ratio !== 'square';
+  const W = 1080, H = isStory ? 1920 : 1080;
+  const canvas = document.createElement('canvas');
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+
+  // Fondo del tema activo
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  const padX = 68;
+  const topY = isStory ? 96 : 56;
+  const title = (getPrefs().closetTitle || '').trim() || 'Mi Armario Virtual';
+  const dateStr = new Date().toLocaleDateString('es-CL', { weekday:'short', day:'numeric', month:'short' }).toUpperCase();
+
+  // Encabezado
+  ctx.fillStyle = inkSoft;
+  ctx.font = `500 22px ${fontMono}`;
+  ctx.fillText(dateStr, padX, topY);
+  if(ui.weather){
+    const [wDesc] = wmo(ui.weather.code);
+    const wTxt = `${Math.round(ui.weather.temp)}° · ${wDesc.toUpperCase()}`;
+    const tw = ctx.measureText(wTxt).width;
+    ctx.fillText(wTxt, W - padX - tw, topY);
+  }
+
+  ctx.fillStyle = ink;
+  ctx.font = `600 ${isStory ? 54 : 44}px ${fontDisp}`;
+  ctx.fillText('Outfit del día', padX, topY + (isStory ? 66 : 52));
+
+  const pct = evalObj ? Math.round(clamp01(evalObj.base) * 100) : 90;
+  const st = (evalObj && evalObj.style) || analyzeStyle(items, ui.ctx || {});
+  const badgeColor = pct >= 80 ? olive : accent;
+
+  // Insignia de % match a la derecha
+  ctx.save();
+  ctx.fillStyle = badgeColor;
+  ctx.font = `600 ${isStory ? 52 : 44}px ${fontDisp}`;
+  const pctTxt = `${pct}%`;
+  const pw = ctx.measureText(pctTxt).width;
+  ctx.fillText(pctTxt, W - padX - pw, topY + (isStory ? 64 : 50));
+  ctx.fillStyle = inkSoft;
+  ctx.font = `500 18px ${fontMono}`;
+  const mTxt = 'MATCH';
+  const mw = ctx.measureText(mTxt).width;
+  ctx.fillText(mTxt, W - padX - mw, topY + (isStory ? 90 : 74));
+  ctx.restore();
+
+  // Subtítulo estilo
+  ctx.fillStyle = accent;
+  ctx.font = `500 22px ${fontMono}`;
+  ctx.fillText((st.label || 'Casual').toUpperCase(), padX, topY + (isStory ? 104 : 84));
+
+  // Grilla de prendas (collage limpio)
+  const list = sortByCat(items).slice(0, 8);
+  const n = list.length;
+  const gridTop = topY + (isStory ? 148 : 114);
+  const footerH = isStory ? 210 : 144;
+  const gridW = W - padX * 2;
+  const gridH = H - gridTop - footerH;
+  const cols = n <= 1 ? 1 : (isStory ? (n <= 2 ? 1 : n <= 6 ? 2 : 3) : (n <= 2 ? 2 : n <= 4 ? 2 : 3));
+  const rows = Math.ceil(n / cols);
+  const gap = isStory ? 26 : 20;
+  const cellW = (gridW - gap * (cols - 1)) / cols;
+  const cellH = (gridH - gap * (rows - 1)) / rows;
+
+  const visuals = await Promise.all(list.map(it => loadItemCanvasVisual(it, isDark)));
+
+  list.forEach((it, idx) => {
+    const r = Math.floor(idx / cols);
+    const itemsInRow = (r === rows - 1) ? (n - r * cols) : cols;
+    const rowW = itemsInRow * cellW + (itemsInRow - 1) * gap;
+    const rowStartX = padX + (gridW - rowW) / 2;
+    const colInRow = idx - r * cols;
+    const x = rowStartX + colInRow * (cellW + gap);
+    const y = gridTop + r * (cellH + gap);
+
+    // Tarjeta contenedora
+    roundRectPath(ctx, x, y, cellW, cellH, 28);
+    ctx.fillStyle = cardBg;
+    ctx.fill();
+    ctx.strokeStyle = line;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    const innerPad = 18;
+    const labelH = isStory ? 56 : 44;
+    const imgX = x + innerPad;
+    const imgY = y + innerPad;
+    const imgW = cellW - innerPad * 2;
+    const imgH = cellH - innerPad * 2 - labelH;
+
+    roundRectPath(ctx, imgX, imgY, imgW, imgH, 20);
+    ctx.save();
+    ctx.clip();
+    ctx.fillStyle = silBg;
+    ctx.fillRect(imgX, imgY, imgW, imgH);
+    const vis = visuals[idx];
+    if(vis && vis.img){
+      if(vis.isPhoto){
+        const sc = Math.max(imgW / vis.img.width, imgH / vis.img.height);
+        const dw = vis.img.width * sc, dh = vis.img.height * sc;
+        ctx.drawImage(vis.img, imgX + (imgW - dw) / 2, imgY + (imgH - dh) / 2, dw, dh);
+      } else {
+        const s = Math.min(imgW, imgH) * 0.68;
+        ctx.drawImage(vis.img, imgX + (imgW - s) / 2, imgY + (imgH - s) / 2, s, s);
+      }
+    }
+    ctx.restore();
+
+    // Nombre y punto de color
+    const dotY = y + cellH - labelH / 2 - 2;
+    ctx.beginPath();
+    ctx.arc(x + innerPad + 10, dotY, 8, 0, Math.PI * 2);
+    ctx.fillStyle = it.hex || '#888';
+    ctx.fill();
+    ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.28)' : 'rgba(0,0,0,0.16)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.fillStyle = ink;
+    ctx.font = `600 ${isStory ? 24 : 20}px ${fontBody}`;
+    let nm = it.name || typeInfo(it).label;
+    const maxTxtW = cellW - innerPad * 2 - 30;
+    while(nm.length > 4 && ctx.measureText(nm).width > maxTxtW) nm = nm.slice(0, -2) + '…';
+    ctx.fillText(nm, x + innerPad + 26, dotY + 7);
+  });
+
+  // Pie de tarjeta: paleta de colores + firma
+  const footY = H - footerH + (isStory ? 64 : 44);
+  ctx.strokeStyle = line;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(padX, footY - 26);
+  ctx.lineTo(W - padX, footY - 26);
+  ctx.stroke();
+
+  const swR = isStory ? 20 : 16;
+  list.slice(0, 7).forEach((it, idx) => {
+    const cx = padX + swR + idx * (swR * 2 + 12);
+    ctx.beginPath();
+    ctx.arc(cx, footY + 12, swR, 0, Math.PI * 2);
+    ctx.fillStyle = it.hex || '#888';
+    ctx.fill();
+    ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.18)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  });
+
+  ctx.fillStyle = inkSoft;
+  ctx.font = `500 ${isStory ? 22 : 18}px ${fontMono}`;
+  const brand = title.toUpperCase();
+  const bw = ctx.measureText(brand).width;
+  ctx.fillText(brand, W - padX - bw, footY + 18);
+
+  return canvas.toDataURL('image/png');
+}
+
+async function openShareOutfitCard(items, evalObj, ratio){
+  if(!items || !items.length) return;
+  ui.share.items = items;
+  ui.share.evalObj = evalObj || scoreOutfit(items, ui.ctx || buildContext());
+  if(ratio) ui.share.ratio = ratio;
+  const curRatio = ui.share.ratio || 'story';
+  const canShareFiles = Boolean(navigator.share && navigator.canShare);
+
+  openSheet('share-card', `
+    <h2 class="sheet-title">Outfit del día</h2>
+    <p class="sheet-sub">Tarjeta generada con los colores de tu tema activo, lista para guardar o compartir.</p>
+    <div class="seg-grid two" style="margin-bottom:10px">
+      <button type="button" class="seg-btn ${curRatio === 'story' ? 'active' : ''}" data-action="share-ratio" data-ratio="story">Historia<small>9:16 vertical</small></button>
+      <button type="button" class="seg-btn ${curRatio === 'square' ? 'active' : ''}" data-action="share-ratio" data-ratio="square">Cuadrado<small>1:1 feed</small></button>
+    </div>
+    <div class="share-canvas-wrap" id="sharePreviewWrap">
+      <div class="hint" style="padding:40px 0">Generando tarjeta…</div>
+    </div>
+    <div class="btn-row">
+      ${canShareFiles ? '<button type="button" class="accent" data-action="share-native">Compartir…</button>' : ''}
+      <button type="button" class="${canShareFiles ? 'ghost' : 'accent'}" data-action="share-download">Descargar PNG</button>
+    </div>
+  `);
+
+  try{
+    const url = await renderOutfitCardDataUrl(ui.share.items, ui.share.evalObj, curRatio);
+    ui.share.dataUrl = url;
+    const wrap = $('#sharePreviewWrap');
+    if(wrap) wrap.innerHTML = `<img src="${url}" alt="Tarjeta de outfit del día">`;
+  }catch(e){
+    toast('No pude generar la tarjeta. Prueba de nuevo.');
+  }
+}
+async function shareOutfitNative(){
+  if(!ui.share.dataUrl) return;
+  try{
+    const blob = dataUrlToBlob(ui.share.dataUrl);
+    const file = new File([blob], `outfit-${today()}.png`, { type:'image/png' });
+    if(navigator.share && navigator.canShare && navigator.canShare({ files:[file] })){
+      await navigator.share({ files:[file], title:'Mi Outfit del día' });
+      return;
+    }
+  }catch(e){
+    if(e && e.name === 'AbortError') return;
+  }
+  downloadOutfitCard();
+}
+function downloadOutfitCard(){
+  if(!ui.share.dataUrl) return;
+  const a = document.createElement('a');
+  a.href = ui.share.dataUrl;
+  a.download = `outfit-${today()}-${ui.share.ratio || 'story'}.png`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  toast('Tarjeta descargada ✓');
 }
 function renderLooks(){
   const box = $('#looksList');
@@ -3499,6 +4202,7 @@ function renderLooks(){
     <div class="look-row" data-action="look-load" data-id="${l.id}">
       <div class="look-thumbs">${sortByCat(l.its).map(i => `<div class="lt">${visual(i)}</div>`).join('')}</div>
       <div class="look-info"><div class="look-name">${esc(l.name || 'Look')}</div><div class="look-date">${fmtDate(l.date)}${l.its.length < l.itemIds.length ? ' · faltan prendas' : ''}</div></div>
+      <button class="icon-btn" data-action="look-share" data-id="${l.id}" aria-label="Compartir look" title="Compartir tarjeta">↗</button>
       <button class="icon-btn" data-action="look-rename" data-id="${l.id}" aria-label="Renombrar look" title="Renombrar">✎</button>
       <button class="icon-btn" data-action="look-delete" data-id="${l.id}" aria-label="Borrar look" title="Borrar">×</button>
     </div>`).join('');
@@ -3522,11 +4226,13 @@ function renderWeather(){
   }
   const w = ui.weather, info = weatherInfo(w), [desc, kind] = wmo(w.code);
   card.innerHTML = `
-    <button class="w-loc" data-action="city">${esc(loc.name)} ✎</button>
+    <div class="w-head">
+      <button class="w-loc" data-action="city"><span>${esc(loc.name)}</span><span>✎</span></button>
+    </div>
     <div class="w-row">
       <div class="w-icon">${WICONS[kind]}</div>
       <div class="w-temp">${Math.round(w.temp)}°</div>
-      <div>
+      <div class="w-info">
         <div class="w-desc">${desc}</div>
         <div class="w-meta">Sensación ${Math.round(w.feels)}° · ${Math.round(w.max)}°/${Math.round(w.min)}°<br>Lluvia ${w.rainProb ?? 0}% · Viento ${Math.round(w.wind)} km/h</div>
       </div>
@@ -3813,7 +4519,19 @@ function renderPinSuggestions(){
 }
 function pinSearch(q){
   if(!q || !q.trim()) return;
-  window.open('https://www.pinterest.com/search/pins/?q=' + encodeURIComponent(q.trim()), '_blank', 'noopener');
+  const url = 'https://www.pinterest.com/search/pins/?q=' + encodeURIComponent(q.trim());
+  const isStandalone = window.navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  const isIOS = /iP(hone|ad|od)/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if(isIOS && isStandalone){
+    const a = document.createElement('a');
+    a.href = url;
+    a.rel = 'noopener noreferrer';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    return;
+  }
+  window.open(url, '_blank', 'noopener,noreferrer');
 }
 function suggestInspoName(pal){
   const names = dedupeHexes(pal, 1).map(colorName).filter((v, i, a) => a.indexOf(v) === i).slice(0, 2);
@@ -4504,10 +5222,32 @@ function renderStats(){
         }).join('')}</div>`
       : `<div class="empty small">Tu armario está súper cubierto con tus básicos actuales.${dismissedCount ? ' Puedes restaurar las sugerencias descartadas arriba.' : ''}</div>`;
 
-  const wishHtml = wishlist.length ? `
+  const budget = getBudget();
+  const totalClosetVal = items.reduce((s, i) => s + (Number(i.price) > 0 ? Number(i.price) : 0), 0);
+  const pricedCount = items.filter(i => Number(i.price) > 0).length;
+  const totalUsesVal = items.reduce((s, i) => s + (Number(i.usedCount) || 0), 0);
+  const avgCpw = (totalClosetVal > 0 && totalUsesVal > 0) ? totalClosetVal / totalUsesVal : null;
+  const wishTotal = wishlist.reduce((s, w) => s + (Number(w.price) > 0 ? Number(w.price) : 0), 0);
+  const monthlyLimit = Number(budget.monthly) > 0 ? Number(budget.monthly) : null;
+  const budgetPct = monthlyLimit ? Math.min(100, Math.round(wishTotal / monthlyLimit * 100)) : 0;
+  const overBudget = monthlyLimit ? wishTotal > monthlyLimit : false;
+
+  const wishHtml = (wishlist.length || monthlyLimit) ? `
     <div class="stats-block">
-      <p class="section-label">Lista de deseos (${wishlist.length})</p>
-      <div class="wish-list">${wishlist.map(w => {
+      <div class="gap-head">
+        <p class="section-label">Lista de deseos (${wishlist.length})</p>
+        <button type="button" class="link-btn" data-action="edit-budget">${monthlyLimit ? `Presupuesto: ${money(monthlyLimit)} ✎` : '+ Presupuesto mensual'}</button>
+      </div>
+      ${(monthlyLimit || wishTotal > 0) ? `
+        <div class="budget-box">
+          <div class="budget-top">
+            <span class="budget-nums">${money(wishTotal)}${monthlyLimit ? ` / ${money(monthlyLimit)}` : ' estimado'}</span>
+            <span class="pill ${overBudget ? 'warn' : monthlyLimit ? 'good' : ''}">${overBudget ? `Te pasas por ${money(wishTotal - monthlyLimit)}` : monthlyLimit ? `Quedan ${money(monthlyLimit - wishTotal)}` : 'Sin tope'}</span>
+          </div>
+          ${monthlyLimit ? `<div class="budget-bar ${overBudget ? 'over' : ''}"><i style="width:${budgetPct}%"></i></div>` : ''}
+          <div class="budget-sub">Toca el precio de cada prenda en deseos para estimar tu compra mensual.</div>
+        </div>` : ''}
+      ${wishlist.length ? `<div class="wish-list">${wishlist.map(w => {
         const ev = evaluateCandidateGarment(w, items);
         const sh = typeInfo(w).shape;
         const metaTxt = ev.isDuplicate
@@ -4518,7 +5258,7 @@ function renderStats(){
             <div class="wish-sil">${shapeSvg(sh, w.hex)}</div>
             <div class="wish-info">
               <div class="wish-name">${esc(w.name)}</div>
-              <div class="wish-meta">${esc(metaTxt)}</div>
+              <div class="wish-meta">${esc(metaTxt)}<button type="button" class="wish-price-btn ${w.price ? '' : 'empty-p'}" data-action="wish-price" data-id="${w.id}">${w.price ? money(w.price) : '+ $'}</button></div>
             </div>
             <div class="wish-acts">
               <button type="button" class="ghost" data-action="wish-buy" data-id="${w.id}" title="Ya la tengo: pasar al armario">+ Ya la tengo</button>
@@ -4526,7 +5266,19 @@ function renderStats(){
               <button type="button" class="ghost" data-action="wish-remove" data-id="${w.id}" title="Quitar de deseos" aria-label="Quitar">×</button>
             </div>
           </div>`;
-      }).join('')}</div>
+      }).join('')}</div>` : '<div class="empty small">Tu presupuesto mensual está listo. Guarda prendas desde el Radar o el Simulador para calcular tu compra.</div>'}
+    </div>` : '';
+
+  const valueHtml = totalClosetVal > 0 ? `
+    <div class="stats-block">
+      <p class="section-label">Valor de tu armario</p>
+      <div class="budget-box">
+        <div class="budget-top">
+          <span class="budget-nums">${money(totalClosetVal)}</span>
+          <span class="pill">${pricedCount} de ${items.length} con precio</span>
+        </div>
+        <div class="budget-sub">${avgCpw ? `Promedio global: ${money(avgCpw)} por uso acumulado (${totalUsesVal} usos)` : 'Marca tus outfits como "Usado hoy" para ver el costo por uso real.'}</div>
+      </div>
     </div>` : '';
 
   box.innerHTML = `
@@ -4554,6 +5306,7 @@ function renderStats(){
     </div>
 
     ${wishHtml}
+    ${valueHtml}
 
     <div class="stats-block">
       <p class="section-label">La paleta de tu armario</p>
@@ -4961,6 +5714,109 @@ const actions = {
     persist('items'); renderAll(); openItem(d.id);
     toast(it.inLaundry ? `"${it.name}" en la lavadora` : `"${it.name}" marcada limpia ✓`);
   },
+  'item-fav': d => {
+    const it = state.items.find(i => i.id === d.id); if(!it) return;
+    it.favorite = !it.favorite;
+    persist('items'); renderGrid(); openItem(d.id);
+    toast(it.favorite ? `"${it.name}" marcada favorita ★` : `"${it.name}" quitada de favoritas`);
+  },
+  'item-never-pair': d => openNeverPairPicker(d.id),
+  'toggle-never-pair': d => {
+    const added = toggleNeverPair(d.a, d.b);
+    if(added && ui.current && hasNeverPairConflict(ui.current.items)){
+      ui.current = scoreOutfit(ui.current.items, ui.ctx || buildContext());
+      renderOutfit();
+    }
+    if(d.from === 'picker'){
+      const sc = $('#sheet').scrollTop;
+      openNeverPairPicker(d.a);
+      $('#sheet').scrollTop = sc;
+    } else {
+      openItem(d.a);
+    }
+    toast(added ? 'Regla guardada: no volveré a juntar esas prendas ⊘' : 'Regla eliminada ✓');
+  },
+  'outfit-never-pair': () => openOutfitNeverPairPicker(),
+  'block-outfit-pair': d => {
+    toggleNeverPair(d.a, d.b);
+    closeSheet();
+    toast('Par bloqueado ⊘ Armo otra opción…');
+    runGenerator(false);
+  },
+  'crop-current': () => {
+    if(!ui.pendingPhoto) return;
+    openPhotoCropper(ui.pendingPhoto, cropped => {
+      applyCroppedToSingle(cropped);
+      toast('Foto encuadrada 1:1 ✓');
+    });
+  },
+  'open-batch': () => {
+    const inp = $('#batchInput');
+    if(inp) inp.click();
+  },
+  'batch-crop': d => {
+    const idx = +d.idx;
+    const item = ui.batch[idx];
+    if(!item) return;
+    openPhotoCropper(item.photo, async cropped => {
+      item.photo = cropped;
+      try{
+        const img = await loadImage(cropped);
+        const det = extractGarmentColors(img);
+        if(det.length){ item.detected = det.slice(0, 5); item.hex = det[0].toUpperCase(); }
+      }catch(e){}
+      openBatchQueue();
+    }, () => openBatchQueue());
+  },
+  'batch-color': d => {
+    const idx = +d.idx;
+    if(!ui.batch[idx] || !d.hex) return;
+    ui.batch[idx].hex = d.hex.toUpperCase();
+    const sc = $('#sheet').scrollTop;
+    openBatchQueue();
+    $('#sheet').scrollTop = sc;
+  },
+  'batch-remove': d => {
+    const idx = +d.idx;
+    if(idx >= 0 && idx < ui.batch.length) ui.batch.splice(idx, 1);
+    openBatchQueue();
+  },
+  'batch-save': () => saveBatchQueue(),
+  'share-outfit': () => {
+    if(!ui.current || !ui.current.items || !ui.current.items.length){ toast('Primero genera un outfit'); return; }
+    openShareOutfitCard(ui.current.items, ui.current);
+  },
+  'look-share': d => {
+    const l = state.looks.find(x => x.id === d.id); if(!l) return;
+    const its = l.itemIds.map(id => state.items.find(i => i.id === id)).filter(Boolean);
+    if(!its.length) return;
+    openShareOutfitCard(its, scoreOutfit(its, buildContext()));
+  },
+  'share-ratio': d => {
+    if(!ui.share.items || !ui.share.items.length) return;
+    openShareOutfitCard(ui.share.items, ui.share.evalObj, d.ratio === 'square' ? 'square' : 'story');
+  },
+  'share-native': () => shareOutfitNative(),
+  'share-download': () => downloadOutfitCard(),
+  'edit-budget': () => {
+    const cur = getBudget().monthly;
+    const raw = prompt('Presupuesto mensual para tu Lista de deseos (en CLP, ej: 80000). Déjalo vacío para quitar el tope:', cur ? String(cur) : '');
+    if(raw === null) return;
+    const cleaned = raw.replace(/[^\d]/g, '');
+    setMonthlyBudget(cleaned ? parseInt(cleaned, 10) : null);
+    renderStats();
+    toast(cleaned ? `Presupuesto mensual fijado en ${money(parseInt(cleaned, 10))} ✓` : 'Tope mensual eliminado');
+  },
+  'wish-price': d => {
+    const w = getWishlist().find(x => x.id === d.id); if(!w) return;
+    const raw = prompt(`Precio estimado para "${w.name}" (en CLP, ej: 29990):`, w.price ? String(w.price) : '');
+    if(raw === null) return;
+    const cleaned = raw.replace(/[^\d]/g, '');
+    w.price = cleaned ? parseInt(cleaned, 10) : null;
+    persist('profile');
+    renderStats();
+    toast(w.price ? `Precio estimado: ${money(w.price)} ✓` : 'Precio quitado');
+  },
   'toggle-laundry-filter': () => { ui.showLaundryOnly = !ui.showLaundryOnly; renderGrid(); },
   'wash-all': () => {
     let n = 0;
@@ -5358,6 +6214,8 @@ function bindEvents(){
   photoDrop.addEventListener('dragover', e => e.preventDefault());
   photoDrop.addEventListener('drop', e => { e.preventDefault(); handleGarmentPhoto(e.dataTransfer.files[0]); });
   photoInput.addEventListener('change', e => { handleGarmentPhoto(e.target.files[0]); photoInput.value = ''; });
+  const batchInput = $('#batchInput');
+  if(batchInput) batchInput.addEventListener('change', e => { handleBatchPhotos(e.target.files); batchInput.value = ''; });
   $('#customColor').addEventListener('input', e => { ui.pendingHex = e.target.value.toUpperCase(); renderColorField(); });
   $('#addForm').addEventListener('submit', submitForm);
   $('#cancelEditBtn').addEventListener('click', () => { resetForm(); go('closet'); });
@@ -5960,7 +6818,7 @@ async function loadFromLocalStore(runLegacyMigration = false){
   state.inspos = Array.isArray(inspos) ? inspos : [];
   state.looks = Array.isArray(looks) ? looks : [];
   state.history = Array.isArray(history) ? history : [];
-  state.profile = Object.assign({ palette:null, location:null, prefs:{ ...DEFAULT_PREFS }, wishlist:[], dismissedGaps:[] }, profile || {});
+  state.profile = Object.assign({ palette:null, location:null, prefs:{ ...DEFAULT_PREFS }, wishlist:[], dismissedGaps:[], neverPair:[], budget:{ monthly:null } }, profile || {});
   if(runLegacyMigration && !Array.isArray(items)) await migrateV1();
 }
 
