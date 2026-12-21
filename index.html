@@ -1408,7 +1408,13 @@ function isSupabaseConfigured(){
     && !String(SUPABASE_ANON_KEY).includes('TU_PROJECT_URL_AQUI');
 }
 const sb = isSupabaseConfigured()
-  ? window.supabase.createClient(SUPABASE_URL.trim().replace(/\/+$/, ''), SUPABASE_ANON_KEY.trim())
+  ? window.supabase.createClient(SUPABASE_URL.trim().replace(/\/+$/, ''), SUPABASE_ANON_KEY.trim(), {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true,
+      },
+    })
   : null;
 
 /* =========================================================
@@ -1759,7 +1765,11 @@ const auth = {
   syncState:'idle',    // 'idle' | 'syncing' | 'synced' | 'error' | 'local'
   syncError:null,
   loadedUserId:null,
-  busy:false,
+  busy:false,          // false | 'form' | 'google'
+  explicitLogout:false,
+  booting:true,
+  oauthTimer:null,
+  lockTimer:null,
   msg:'',
   msgKind:'',
 };
@@ -5268,12 +5278,23 @@ const actions = {
   'auth-back-login': () => { auth.mode = 'login'; auth.msg = ''; auth.msgKind = ''; renderAuthView(); },
   'auth-google': async () => {
     if(!sb || auth.busy) return;
-    auth.busy = true; auth.msg = ''; auth.msgKind = ''; renderAuthView();
+    auth.busy = 'google'; auth.msg = ''; auth.msgKind = ''; renderAuthView();
+    if(auth.oauthTimer) clearTimeout(auth.oauthTimer);
+    auth.oauthTimer = setTimeout(() => resetOAuthBusy(), 6000);
     const redirectTo = window.location.origin + window.location.pathname;
-    const { error } = await sb.auth.signInWithOAuth({ provider:'google', options:{ redirectTo } });
-    if(error){
+    try{
+      const { error } = await sb.auth.signInWithOAuth({ provider:'google', options:{ redirectTo } });
+      if(error){
+        resetOAuthBusy(false);
+        auth.busy = false;
+        auth.msg = humanizeAuthError(error);
+        auth.msgKind = 'error';
+        renderAuthView();
+      }
+    }catch(e){
+      resetOAuthBusy(false);
       auth.busy = false;
-      auth.msg = humanizeAuthError(error);
+      auth.msg = humanizeAuthError(e);
       auth.msgKind = 'error';
       renderAuthView();
     }
@@ -5281,13 +5302,14 @@ const actions = {
   'use-local': () => enterLocalMode(),
   'open-login': () => {
     closeSheet();
-    auth.localOnly = false; auth.mode = 'login'; auth.msg = ''; auth.msgKind = '';
+    auth.localOnly = false; auth.mode = 'login'; auth.busy = false; auth.msg = ''; auth.msgKind = '';
     $('#appRoot').classList.add('locked-auth');
     renderAuthView();
   },
   'sync-now': async () => {
     if(!sb || !auth.user) return;
     toast('Sincronizando…');
+    await ensureFreshSession();
     if(auth.syncState === 'error' && (state.items.length || state.inspos.length || state.looks.length)){
       Cloud.pushAll();
     }
@@ -5365,10 +5387,11 @@ function bindEvents(){
   // Backup
   $('#importInput').addEventListener('change', e => { if(e.target.files[0]) importBackup(e.target.files[0]); e.target.value = ''; });
 
-  // Resincronización silenciosa al volver a la app o recuperar conexión
+  // Resincronización silenciosa + renovación de sesión al volver a la app o recuperar conexión
   let lastAutoPull = Date.now();
   const silentSync = async () => {
     if(!sb || !auth.user || auth.localOnly) return;
+    await ensureFreshSession();
     if(auth.syncState === 'error'){
       await Cloud.flushNow();
       return;
@@ -5381,15 +5404,296 @@ function bindEvents(){
       if(ok){ applyPrefs(); renderAll(); }
     }
   };
-  window.addEventListener('online', () => { silentSync(); });
+  const onAppResume = () => {
+    resetOAuthBusy();
+    if(sb && sb.auth && sb.auth.startAutoRefresh){
+      try{ sb.auth.startAutoRefresh(); }catch(e){}
+    }
+    silentSync();
+  };
+  window.addEventListener('online', onAppResume);
+  window.addEventListener('pageshow', () => {
+    resetOAuthBusy(true);
+    onAppResume();
+  });
+  window.addEventListener('focus', () => { resetOAuthBusy(); });
   document.addEventListener('visibilitychange', () => {
-    if(document.visibilityState === 'visible') silentSync();
+    if(document.visibilityState === 'visible') onAppResume();
   });
 }
 
 /* =========================================================
-   Autenticación (Supabase Auth) + ciclo de vida
+   Autenticación (Supabase Auth) + persistencia + bloqueo de intentos
    ========================================================= */
+const SessionVault = (() => {
+  const IDB_KEY = 'auth_session_vault';
+  const LS_KEY = 'armario_session_vault_v1';
+  const DEAD_TOKEN_RE = /Invalid Refresh Token|Refresh Token Not Found|invalid_grant|already used|revoked/i;
+  let restoring = null;
+
+  async function save(session){
+    if(!session || !session.refresh_token || !session.user) return;
+    const payload = {
+      access_token: session.access_token || '',
+      refresh_token: session.refresh_token,
+      user: session.user,
+      savedAt: Date.now(),
+    };
+    try{ localStorage.setItem(LS_KEY, JSON.stringify(payload)); }catch(e){}
+    try{ await Store.setRaw(IDB_KEY, payload); }catch(e){}
+  }
+
+  async function load(){
+    let v = null;
+    try{ v = await Store.getRaw(IDB_KEY); }catch(e){}
+    if(v && v.refresh_token) return v;
+    try{
+      const raw = localStorage.getItem(LS_KEY);
+      if(raw){
+        const parsed = JSON.parse(raw);
+        if(parsed && parsed.refresh_token) return parsed;
+      }
+    }catch(e){}
+    return null;
+  }
+
+  async function clear(){
+    try{ localStorage.removeItem(LS_KEY); }catch(e){}
+    try{ await Store.delRaw(IDB_KEY); }catch(e){}
+  }
+
+  async function tryRestore(){
+    if(!sb) return { ok:false, offlineUser:null };
+    if(restoring) return restoring;
+    restoring = (async () => {
+      const v = await load();
+      if(!v || !v.refresh_token) return { ok:false, offlineUser:null };
+      try{
+        const { data, error } = await sb.auth.setSession({
+          access_token: v.access_token || '',
+          refresh_token: v.refresh_token,
+        });
+        if(data && data.session && data.session.user){
+          await save(data.session);
+          return { ok:true, session:data.session, user:data.session.user };
+        }
+        const msg = String((error && error.message) || '');
+        if(DEAD_TOKEN_RE.test(msg)){
+          await clear();
+          return { ok:false, offlineUser:null, expired:true };
+        }
+        return { ok:false, offlineUser:v.user || null };
+      }catch(e){
+        const msg = String((e && e.message) || e || '');
+        if(DEAD_TOKEN_RE.test(msg)){
+          await clear();
+          return { ok:false, offlineUser:null, expired:true };
+        }
+        return { ok:false, offlineUser:v.user || null };
+      }
+    })();
+    try{ return await restoring; }
+    finally{ restoring = null; }
+  }
+
+  return { save, load, clear, tryRestore };
+})();
+
+let refreshInFlight = null;
+async function ensureFreshSession(){
+  if(!sb || auth.localOnly || auth.explicitLogout) return false;
+  if(refreshInFlight) return refreshInFlight;
+  refreshInFlight = (async () => {
+    try{
+      const { data } = await sb.auth.getSession();
+      const s = data && data.session;
+      if(s && s.user){
+        const exp = Number(s.expires_at || 0);
+        const nowSec = Math.floor(Date.now() / 1000);
+        if(exp && (exp - nowSec) < 300){
+          const r = await sb.auth.refreshSession();
+          if(r.data && r.data.session){
+            await SessionVault.save(r.data.session);
+            return true;
+          }
+        }
+        await SessionVault.save(s);
+        return true;
+      }
+      const restored = await SessionVault.tryRestore();
+      return Boolean(restored.ok);
+    }catch(e){
+      return false;
+    }
+  })();
+  try{ return await refreshInFlight; }
+  finally{ refreshInFlight = null; }
+}
+
+function resetOAuthBusy(forceAll = false){
+  if(auth.oauthTimer){ clearTimeout(auth.oauthTimer); auth.oauthTimer = null; }
+  const isLockedScreen = Boolean($('#appRoot') && $('#appRoot').classList.contains('locked-auth'));
+  if(auth.busy === 'google' || (forceAll && auth.busy && isLockedScreen)){
+    auth.busy = false;
+    if(isLockedScreen) renderAuthView();
+  }
+}
+
+const LoginGuard = (() => {
+  const KEY = 'armario_login_guard_v1';
+  const WINDOW_MS = 30 * 60 * 1000; // 30 min sin fallos limpia el contador
+  const EMAIL_STEPS = [[5, 120], [8, 300], [11, 900]]; // 2 min, 5 min, 15 min
+  const DEVICE_STEPS = [[8, 120], [12, 300], [16, 900]];
+
+  function read(){
+    try{
+      const d = JSON.parse(localStorage.getItem(KEY) || '{}');
+      return (d && typeof d === 'object' && d.buckets && typeof d.buckets === 'object') ? d : { buckets:{} };
+    }catch(e){ return { buckets:{} }; }
+  }
+  function write(data){
+    try{ localStorage.setItem(KEY, JSON.stringify(data)); }catch(e){}
+  }
+  function emailKey(email){
+    const e = String(email || '').trim().toLowerCase();
+    return e ? 'e:' + e : '';
+  }
+  function cleanBucket(b, now){
+    if(!b || typeof b !== 'object') return { fails:0, lockUntil:0, lastFail:0 };
+    if((b.lockUntil || 0) <= now && b.lastFail && (now - b.lastFail) > WINDOW_MS){
+      return { fails:0, lockUntil:0, lastFail:0 };
+    }
+    return { fails:Number(b.fails) || 0, lockUntil:Number(b.lockUntil) || 0, lastFail:Number(b.lastFail) || 0 };
+  }
+  function cooldownFor(fails, steps){
+    let sec = 0;
+    for(const [th, dur] of steps){
+      if(fails === th || (fails > steps[steps.length - 1][0] && th === steps[steps.length - 1][0])) sec = dur;
+    }
+    return sec;
+  }
+  function nextThreshold(fails, steps){
+    for(const [th] of steps){
+      if(fails < th) return th - fails;
+    }
+    return 1;
+  }
+  function getStatus(email){
+    const now = Date.now();
+    const data = read();
+    const ek = emailKey(email);
+    const eb = ek ? cleanBucket(data.buckets[ek], now) : { fails:0, lockUntil:0, lastFail:0 };
+    const db = cleanBucket(data.buckets.__device__, now);
+    const lockUntil = Math.max(eb.lockUntil, db.lockUntil);
+    const remainingMs = Math.max(0, lockUntil - now);
+    const remainingSec = Math.ceil(remainingMs / 1000);
+    const leftEmail = nextThreshold(eb.fails, EMAIL_STEPS);
+    const leftDev = nextThreshold(db.fails, DEVICE_STEPS);
+    return {
+      locked: remainingMs > 0,
+      remainingMs,
+      remainingSec,
+      fails: Math.max(eb.fails, db.fails),
+      leftBeforeLock: Math.min(leftEmail, leftDev),
+    };
+  }
+  function recordFailure(email){
+    const now = Date.now();
+    const data = read();
+    const ek = emailKey(email);
+    if(ek){
+      const b = cleanBucket(data.buckets[ek], now);
+      b.fails += 1;
+      b.lastFail = now;
+      const cd = cooldownFor(b.fails, EMAIL_STEPS);
+      if(cd > 0) b.lockUntil = Math.max(b.lockUntil, now + cd * 1000);
+      data.buckets[ek] = b;
+    }
+    const db = cleanBucket(data.buckets.__device__, now);
+    db.fails += 1;
+    db.lastFail = now;
+    const dcd = cooldownFor(db.fails, DEVICE_STEPS);
+    if(dcd > 0) db.lockUntil = Math.max(db.lockUntil, now + dcd * 1000);
+    data.buckets.__device__ = db;
+    write(data);
+    return getStatus(email);
+  }
+  function applyServerCooldown(email, sec = 60){
+    const now = Date.now();
+    const data = read();
+    const ek = emailKey(email);
+    const until = now + Math.max(15, sec) * 1000;
+    if(ek){
+      const b = cleanBucket(data.buckets[ek], now);
+      b.lastFail = now;
+      b.lockUntil = Math.max(b.lockUntil, until);
+      data.buckets[ek] = b;
+    } else {
+      const db = cleanBucket(data.buckets.__device__, now);
+      db.lastFail = now;
+      db.lockUntil = Math.max(db.lockUntil, until);
+      data.buckets.__device__ = db;
+    }
+    write(data);
+    return getStatus(email);
+  }
+  function reset(email){
+    const data = read();
+    const ek = emailKey(email);
+    if(ek && data.buckets[ek]) delete data.buckets[ek];
+    if(data.buckets.__device__){
+      data.buckets.__device__.fails = 0;
+      data.buckets.__device__.lockUntil = 0;
+    }
+    write(data);
+  }
+  function getActiveLockedEmail(){
+    const now = Date.now();
+    const data = read();
+    let bestEmail = '', bestUntil = 0;
+    for(const [k, b] of Object.entries(data.buckets || {})){
+      if(k.startsWith('e:') && b && Number(b.lockUntil) > now && Number(b.lockUntil) > bestUntil){
+        bestUntil = Number(b.lockUntil);
+        bestEmail = k.slice(2);
+      }
+    }
+    return bestEmail;
+  }
+  function formatRemaining(sec){
+    const s = Math.max(0, Math.ceil(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${pad(m)}:${pad(r)}`;
+  }
+
+  return { getStatus, recordFailure, applyServerCooldown, reset, getActiveLockedEmail, formatRemaining };
+})();
+
+function stopAuthLockTicker(){
+  if(auth.lockTimer){ clearInterval(auth.lockTimer); auth.lockTimer = null; }
+}
+function syncAuthLockTicker(){
+  stopAuthLockTicker();
+  if(auth.mode !== 'login' || !$('#appRoot') || !$('#appRoot').classList.contains('locked-auth')) return;
+  const st = LoginGuard.getStatus(auth.email);
+  if(!st.locked) return;
+  auth.lockTimer = setInterval(() => {
+    if(auth.mode !== 'login' || !$('#appRoot') || !$('#appRoot').classList.contains('locked-auth')){
+      stopAuthLockTicker();
+      return;
+    }
+    const cur = LoginGuard.getStatus(auth.email);
+    if(!cur.locked){
+      stopAuthLockTicker();
+      renderAuthView();
+      return;
+    }
+    const fmt = LoginGuard.formatRemaining(cur.remainingSec);
+    const tEl = $('#authLockTimer'); if(tEl) tEl.textContent = fmt;
+    const btnEl = $('#authSubmitBtn'); if(btnEl) btnEl.textContent = `Bloqueado (${fmt})`;
+  }, 1000);
+}
+
 function humanizeAuthError(err){
   const m = String((err && err.message) || err || '');
   if(/Unsupported provider|provider is not enabled/i.test(m)) return 'El acceso con Google aún no está activado en Supabase (Authentication → Sign In / Providers → Google).';
@@ -5398,7 +5702,7 @@ function humanizeAuthError(err){
   if(/User already registered/i.test(m)) return 'Ese correo ya está registrado. Prueba iniciar sesión.';
   if(/Password should be at least/i.test(m)) return 'La contraseña debe tener al menos 6 caracteres.';
   if(/Unable to validate email|Invalid email/i.test(m)) return 'Ingresa un correo electrónico válido.';
-  if(/rate limit|For security purposes/i.test(m)) return 'Demasiados intentos seguidos. Espera unos segundos y vuelve a probar.';
+  if(/rate limit|For security purposes/i.test(m)) return 'Demasiados intentos seguidos. Espera un momento y vuelve a probar.';
   if(/Failed to fetch|NetworkError|Load failed/i.test(m)) return 'No se pudo conectar con Supabase. Revisa tu conexión a internet.';
   return m || 'Ocurrió un error al autenticar. Prueba de nuevo.';
 }
@@ -5423,6 +5727,7 @@ const GOOGLE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#428
 function renderAuthView(){
   const card = $('#authCard');
   if(!card) return;
+  stopAuthLockTicker();
   const msgHtml = auth.msg ? `<div class="auth-msg ${auth.msgKind || ''}">${esc(auth.msg)}</div>` : '';
 
   if(!sb){
@@ -5451,7 +5756,7 @@ function renderAuthView(){
           <label for="authPass2">Repetir contraseña</label>
           <input type="password" id="authPass2" minlength="6" autocomplete="new-password" placeholder="Repite tu contraseña" required>
         </div>
-        <button type="submit" class="accent" ${auth.busy ? 'disabled' : ''}>${auth.busy ? 'Guardando…' : 'Guardar contraseña'}</button>
+        <button type="submit" class="accent" ${auth.busy ? 'disabled' : ''}>${auth.busy === 'form' ? 'Guardando…' : 'Guardar contraseña'}</button>
       </form>`;
     $('#authForm').addEventListener('submit', submitAuthForm);
     return;
@@ -5467,7 +5772,7 @@ function renderAuthView(){
           <label for="authEmail">Correo electrónico</label>
           <input type="email" id="authEmail" value="${esc(auth.email || '')}" autocomplete="email" placeholder="tu@correo.com" required>
         </div>
-        <button type="submit" class="accent" ${auth.busy ? 'disabled' : ''}>${auth.busy ? 'Enviando…' : 'Enviar enlace'}</button>
+        <button type="submit" class="accent" ${auth.busy ? 'disabled' : ''}>${auth.busy === 'form' ? 'Enviando…' : 'Enviar enlace'}</button>
       </form>
       <div class="auth-foot">
         <button type="button" class="link-btn" data-action="auth-back-login">Volver a iniciar sesión</button>
@@ -5477,12 +5782,27 @@ function renderAuthView(){
   }
 
   const isSignup = auth.mode === 'signup';
+  if(!isSignup && auth.email === undefined){
+    const lockedEmail = LoginGuard.getActiveLockedEmail();
+    if(lockedEmail) auth.email = lockedEmail;
+  }
+  const lock = !isSignup ? LoginGuard.getStatus(auth.email) : { locked:false, remainingSec:0 };
+  const fmtLock = lock.locked ? LoginGuard.formatRemaining(lock.remainingSec) : '';
+  const lockHtml = lock.locked
+    ? `<div class="auth-msg error" id="authLockBanner">Por seguridad, bloqueamos el acceso temporalmente por varios intentos fallidos. Vuelve a intentar en <b id="authLockTimer">${fmtLock}</b>.</div>`
+    : msgHtml;
+  const submitLabel = lock.locked
+    ? `Bloqueado (${fmtLock})`
+    : auth.busy === 'form'
+      ? (isSignup ? 'Creando cuenta…' : 'Ingresando…')
+      : (isSignup ? 'Crear cuenta' : 'Iniciar sesión');
+
   card.innerHTML = `
     <div class="auth-tabs" role="tablist">
       <button type="button" class="auth-tab ${!isSignup ? 'active' : ''}" data-action="auth-tab" data-mode="login">Iniciar sesión</button>
       <button type="button" class="auth-tab ${isSignup ? 'active' : ''}" data-action="auth-tab" data-mode="signup">Crear cuenta</button>
     </div>
-    ${msgHtml}
+    ${lockHtml}
     <form id="authForm">
       <div class="field">
         <label for="authEmail">Correo electrónico</label>
@@ -5490,26 +5810,40 @@ function renderAuthView(){
       </div>
       <div class="field">
         <label for="authPass">Contraseña</label>
-        <input type="password" id="authPass" minlength="6" autocomplete="${isSignup ? 'new-password' : 'current-password'}" placeholder="${isSignup ? 'Mínimo 6 caracteres' : 'Tu contraseña'}" required>
+        <input type="password" id="authPass" minlength="6" autocomplete="${isSignup ? 'new-password' : 'current-password'}" placeholder="${isSignup ? 'Mínimo 6 caracteres' : 'Tu contraseña'}" ${lock.locked ? 'disabled' : ''} required>
       </div>
       ${isSignup ? `
         <div class="field">
           <label for="authPass2">Confirmar contraseña</label>
           <input type="password" id="authPass2" minlength="6" autocomplete="new-password" placeholder="Repite tu contraseña" required>
         </div>` : ''}
-      <button type="submit" class="accent" ${auth.busy ? 'disabled' : ''}>
-        ${auth.busy ? (isSignup ? 'Creando cuenta…' : 'Ingresando…') : (isSignup ? 'Crear cuenta' : 'Iniciar sesión')}
+      <button type="submit" id="authSubmitBtn" class="accent" ${(auth.busy || lock.locked) ? 'disabled' : ''}>
+        ${submitLabel}
       </button>
     </form>
     <div class="auth-divider">o</div>
     <button type="button" class="google-btn" data-action="auth-google" ${auth.busy ? 'disabled' : ''}>
-      ${GOOGLE_SVG}<span>Continuar con Google</span>
+      ${GOOGLE_SVG}<span>${auth.busy === 'google' ? 'Conectando con Google…' : 'Continuar con Google'}</span>
     </button>
     <div class="auth-foot">
       ${!isSignup ? '<button type="button" class="link-btn" data-action="auth-forgot">¿Olvidaste tu contraseña?</button>' : ''}
-      <p class="hint" style="margin:10px 0 0">Cada usuario tiene su propio armario privado sincronizado en la nube.</p>
+      <p class="hint" style="margin:10px 0 0">Tu sesión se mantiene guardada automáticamente en este dispositivo.</p>
     </div>`;
   $('#authForm').addEventListener('submit', submitAuthForm);
+  const emailInput = $('#authEmail');
+  if(emailInput && !isSignup){
+    emailInput.addEventListener('input', () => {
+      const prevLocked = lock.locked;
+      auth.email = emailInput.value.trim();
+      const nowLocked = LoginGuard.getStatus(auth.email).locked;
+      if(nowLocked !== prevLocked){
+        renderAuthView();
+        const el = $('#authEmail');
+        if(el){ el.focus(); try{ el.setSelectionRange(el.value.length, el.value.length); }catch(e){} }
+      }
+    });
+  }
+  syncAuthLockTicker();
 }
 
 async function submitAuthForm(e){
@@ -5525,10 +5859,11 @@ async function submitAuthForm(e){
   if(auth.mode === 'recovery'){
     if(pass.length < 6){ auth.msg = 'La contraseña debe tener al menos 6 caracteres.'; auth.msgKind = 'error'; renderAuthView(); return; }
     if(pass !== pass2){ auth.msg = 'Las contraseñas no coinciden.'; auth.msgKind = 'error'; renderAuthView(); return; }
-    auth.busy = true; renderAuthView();
+    auth.busy = 'form'; renderAuthView();
     const { data, error } = await sb.auth.updateUser({ password:pass });
     auth.busy = false;
     if(error){ auth.msg = humanizeAuthError(error); auth.msgKind = 'error'; renderAuthView(); return; }
+    LoginGuard.reset(auth.email || (data && data.user && data.user.email));
     auth.mode = 'login';
     if(data && data.user){
       toast('Contraseña actualizada ✓');
@@ -5542,7 +5877,7 @@ async function submitAuthForm(e){
 
   if(auth.mode === 'forgot'){
     if(!email){ auth.msg = 'Ingresa tu correo electrónico.'; auth.msgKind = 'error'; renderAuthView(); return; }
-    auth.busy = true; renderAuthView();
+    auth.busy = 'form'; renderAuthView();
     const redirectTo = window.location.origin + window.location.pathname;
     const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo });
     auth.busy = false;
@@ -5555,12 +5890,13 @@ async function submitAuthForm(e){
   if(auth.mode === 'signup'){
     if(pass.length < 6){ auth.msg = 'La contraseña debe tener al menos 6 caracteres.'; auth.msgKind = 'error'; renderAuthView(); return; }
     if(pass !== pass2){ auth.msg = 'Las contraseñas no coinciden.'; auth.msgKind = 'error'; renderAuthView(); return; }
-    auth.busy = true; renderAuthView();
+    auth.busy = 'form'; renderAuthView();
     const redirectTo = window.location.origin + window.location.pathname;
     const { data, error } = await sb.auth.signUp({ email, password:pass, options:{ emailRedirectTo:redirectTo } });
     auth.busy = false;
     if(error){ auth.msg = humanizeAuthError(error); auth.msgKind = 'error'; renderAuthView(); return; }
     if(data && data.session && data.session.user){
+      await SessionVault.save(data.session);
       toast('¡Cuenta creada! Bienvenido/a ✓');
       await enterAppForUser(data.session.user);
     } else {
@@ -5572,11 +5908,48 @@ async function submitAuthForm(e){
     return;
   }
 
-  // login
-  auth.busy = true; renderAuthView();
-  const { data, error } = await sb.auth.signInWithPassword({ email, password:pass });
+  // login (con bloqueo temporal por intentos fallidos)
+  const lock = LoginGuard.getStatus(email);
+  if(lock.locked){
+    renderAuthView();
+    return;
+  }
+  auth.busy = 'form'; renderAuthView();
+  let data = null, error = null;
+  try{
+    const res = await sb.auth.signInWithPassword({ email, password:pass });
+    data = res.data; error = res.error;
+  }catch(err){
+    error = err;
+  }
   auth.busy = false;
-  if(error){ auth.msg = humanizeAuthError(error); auth.msgKind = 'error'; renderAuthView(); return; }
+  if(error){
+    const rawMsg = String((error && error.message) || error || '');
+    if(/Invalid login credentials/i.test(rawMsg)){
+      const st = LoginGuard.recordFailure(email);
+      if(st.locked){
+        auth.msg = '';
+        auth.msgKind = '';
+      } else if(st.leftBeforeLock <= 2){
+        auth.msg = `Correo o contraseña incorrectos. Te ${st.leftBeforeLock === 1 ? 'queda 1 intento' : `quedan ${st.leftBeforeLock} intentos`} antes de un bloqueo temporal por seguridad.`;
+        auth.msgKind = 'error';
+      } else {
+        auth.msg = 'Correo o contraseña incorrectos.';
+        auth.msgKind = 'error';
+      }
+    } else if(/rate limit|For security purposes|429/i.test(rawMsg)){
+      LoginGuard.applyServerCooldown(email, 60);
+      auth.msg = '';
+      auth.msgKind = '';
+    } else {
+      auth.msg = humanizeAuthError(error);
+      auth.msgKind = 'error';
+    }
+    renderAuthView();
+    return;
+  }
+  LoginGuard.reset(email);
+  if(data && data.session) await SessionVault.save(data.session);
   if(data && data.user) await enterAppForUser(data.user);
 }
 
@@ -5593,6 +5966,11 @@ async function loadFromLocalStore(runLegacyMigration = false){
 
 async function enterAppForUser(user){
   if(!user) return;
+  stopAuthLockTicker();
+  resetOAuthBusy(false);
+  auth.busy = false;
+  auth.explicitLogout = false;
+  if(user.email) LoginGuard.reset(user.email);
   if(auth.loadedUserId === user.id){
     $('#appRoot').classList.remove('locked-auth');
     renderSyncStatus();
@@ -5618,11 +5996,13 @@ async function enterAppForUser(user){
 }
 
 async function enterLocalMode(){
+  stopAuthLockTicker();
   auth.user = null;
   auth.localOnly = true;
   auth.loadedUserId = null;
   auth.syncState = 'local';
   auth.syncError = null;
+  auth.busy = false;
   resetAppState();
   await loadFromLocalStore(true);
   applyPrefs(true);
@@ -5634,8 +6014,10 @@ async function enterLocalMode(){
 }
 
 async function logout(){
+  auth.explicitLogout = true;
   await Cloud.flushNow();
   closeSheet();
+  await SessionVault.clear();
   if(sb){
     try{ await sb.auth.signOut(); }catch(e){}
   }
@@ -5645,6 +6027,7 @@ async function logout(){
   auth.syncState = 'idle';
   auth.syncError = null;
   auth.mode = 'login';
+  auth.busy = false;
   auth.msg = '';
   auth.msgKind = '';
   resetAppState();
@@ -5655,27 +6038,41 @@ async function logout(){
 
 async function handleAuthChange(event, session){
   if(event === 'PASSWORD_RECOVERY'){
-    auth.mode = 'recovery'; auth.msg = ''; auth.msgKind = '';
+    auth.mode = 'recovery'; auth.busy = false; auth.msg = ''; auth.msgKind = '';
     $('#appRoot').classList.add('locked-auth');
     renderAuthView();
-    return;
-  }
-  if(event === 'SIGNED_OUT'){
-    if(!auth.localOnly){
-      auth.user = null; auth.loadedUserId = null; auth.mode = 'login';
-      resetAppState();
-      $('#appRoot').classList.add('locked-auth');
-      renderAuthView();
-    }
     return;
   }
   if(session && session.user){
+    await SessionVault.save(session);
     if(auth.mode === 'recovery') return;
     await enterAppForUser(session.user);
-  } else if(!auth.localOnly){
+    return;
+  }
+  if(event === 'SIGNED_OUT'){
+    if(auth.localOnly) return;
+    if(!auth.explicitLogout){
+      // Evitar cierres de sesión inesperados por fallos de red o pérdida de localStorage en iOS
+      const recovered = await SessionVault.tryRestore();
+      if(recovered.ok && recovered.user){
+        await enterAppForUser(recovered.user);
+        return;
+      }
+      if(recovered.offlineUser){
+        await enterAppForUser(recovered.offlineUser);
+        return;
+      }
+    }
+    auth.user = null; auth.loadedUserId = null; auth.mode = 'login'; auth.busy = false;
+    resetAppState();
     $('#appRoot').classList.add('locked-auth');
     renderAuthView();
+    return;
   }
+  // En eventos iniciales sin sesión, dejar que init() intente restaurar desde SessionVault
+  if(auth.booting || auth.user || auth.localOnly) return;
+  $('#appRoot').classList.add('locked-auth');
+  renderAuthView();
 }
 
 /* =========================================================
@@ -5727,6 +6124,7 @@ async function init(){
   }
 
   if(!sb){
+    auth.booting = false;
     $('#appRoot').classList.add('locked-auth');
     renderAuthView();
     return;
@@ -5744,16 +6142,34 @@ async function init(){
       $('#appRoot').classList.add('locked-auth');
       renderAuthView();
     } else if(data && data.session && data.session.user){
+      await SessionVault.save(data.session);
       await enterAppForUser(data.session.user);
     } else {
+      // Si iOS limpió localStorage o falló el refresco al abrir, restaurar desde IndexedDB
+      const restored = await SessionVault.tryRestore();
+      if(restored.ok && restored.user){
+        await enterAppForUser(restored.user);
+      } else if(restored.offlineUser){
+        await enterAppForUser(restored.offlineUser);
+      } else {
+        $('#appRoot').classList.add('locked-auth');
+        renderAuthView();
+      }
+    }
+  }catch(e){
+    const restored = await SessionVault.tryRestore();
+    if(restored.ok && restored.user){
+      await enterAppForUser(restored.user);
+    } else if(restored.offlineUser){
+      await enterAppForUser(restored.offlineUser);
+    } else {
+      auth.msg = humanizeAuthError(e);
+      auth.msgKind = 'error';
       $('#appRoot').classList.add('locked-auth');
       renderAuthView();
     }
-  }catch(e){
-    auth.msg = humanizeAuthError(e);
-    auth.msgKind = 'error';
-    $('#appRoot').classList.add('locked-auth');
-    renderAuthView();
+  } finally {
+    auth.booting = false;
   }
 }
 window.appReady = init();
