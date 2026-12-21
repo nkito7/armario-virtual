@@ -1,4 +1,4 @@
-const CACHE_NAME = 'armario-virtual-v10';
+const CACHE_NAME = 'armario-virtual-v11';
 const STATIC_ASSETS = ['./manifest.json', './icon.svg', './icon-192.png', './icon-512.png', './favicon.ico'];
 
 self.addEventListener('install', event => {
