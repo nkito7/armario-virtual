@@ -963,6 +963,103 @@
   .pref-summary .ps-title{font-family:var(--font-display); font-weight:600; font-size:14.5px;}
   .pref-summary .ps-meta{font-family:var(--font-mono); font-size:9.5px; color:var(--ink-soft); margin-top:2px; text-transform:uppercase;}
 
+  /* --- Radar de prendas, Lista de deseos y Simulador de compra --- */
+  .sim-cta{
+    width:100%; display:flex; align-items:center; justify-content:space-between; gap:12px;
+    background:var(--paper-raised); border:1.5px solid var(--oxblood-line); border-radius:var(--r-card);
+    padding:12px 14px; margin-bottom:18px; text-align:left; color:var(--ink);
+    font-family:var(--font-body); text-transform:none; letter-spacing:0;
+  }
+  .sim-cta .sc-title{font-family:var(--font-display); font-weight:600; font-size:15px; line-height:1.2;}
+  .sim-cta .sc-sub{font-size:12px; color:var(--ink-soft); margin-top:2px;}
+  .sim-cta .sc-pill{
+    flex-shrink:0; font-family:var(--font-mono); font-size:10px; text-transform:uppercase; letter-spacing:0.06em;
+    background:var(--oxblood); color:var(--accent-ink); padding:6px 10px; border-radius:var(--r-pill);
+  }
+  .gap-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:10px;}
+  .gap-head .section-label{margin:0;}
+  .gap-list{display:flex; flex-direction:column; gap:10px;}
+  .gap-card{
+    background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--r-card);
+    padding:12px; display:flex; flex-direction:column; gap:10px;
+  }
+  .gap-top{display:flex; gap:11px; align-items:flex-start;}
+  .gap-sil{
+    width:54px; height:64px; flex-shrink:0; border-radius:calc(var(--r-card) - 4px);
+    background:var(--surface-sil); border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; padding:6px;
+  }
+  .gap-sil svg{width:100%; height:100%;}
+  .gap-body{flex:1; min-width:0;}
+  .gap-title-row{display:flex; align-items:flex-start; justify-content:space-between; gap:6px;}
+  .gap-title{font-family:var(--font-display); font-weight:600; font-size:15px; line-height:1.2;}
+  .gap-impact{
+    flex-shrink:0; font-family:var(--font-mono); font-size:9.5px; text-transform:uppercase; letter-spacing:0.04em;
+    background:var(--olive-soft); color:var(--olive); border:1px solid var(--olive-line);
+    padding:3px 7px; border-radius:var(--r-pill); white-space:nowrap;
+  }
+  .gap-reason{font-size:12.5px; color:var(--ink-soft); line-height:1.38; margin-top:4px;}
+  .gap-matches{
+    font-size:11.5px; color:var(--ink-soft); margin-top:6px;
+    display:flex; align-items:center; gap:5px; flex-wrap:wrap;
+  }
+  .gap-matches b{color:var(--ink); font-weight:600;}
+  .gap-acts{display:flex; gap:7px; align-items:center;}
+  .gap-acts button{padding:7px 10px; font-size:11px; flex:1;}
+  .gap-acts button.gap-x{flex:0 0 auto; width:34px; padding:7px 0; text-align:center;}
+
+  .wish-list{display:flex; flex-direction:column; gap:8px;}
+  .wish-row{
+    display:flex; align-items:center; gap:10px;
+    background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--r-card);
+    padding:9px 10px;
+  }
+  .wish-sil{
+    width:40px; height:46px; flex-shrink:0; border-radius:8px;
+    background:var(--surface-sil); border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; padding:4px;
+  }
+  .wish-sil svg{width:100%; height:100%;}
+  .wish-info{flex:1; min-width:0;}
+  .wish-name{font-size:13.5px; font-weight:600; line-height:1.2; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .wish-meta{font-family:var(--font-mono); font-size:10px; color:var(--ink-soft); margin-top:3px;}
+  .wish-acts{display:flex; gap:5px; flex-shrink:0;}
+  .wish-acts button{padding:6px 9px; font-size:10.5px; width:auto;}
+
+  .sim-swatches{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:8px;}
+  .sim-swatches button.sw{width:34px; height:34px; flex:0 0 auto;}
+  .sim-swatches .custom-color{margin-left:0; width:34px; height:34px; font-size:16px;}
+  .sim-verdict{
+    display:flex; gap:12px; align-items:center;
+    border-radius:var(--r-card); padding:12px 13px; margin:14px 0 12px;
+    border:1.5px solid var(--line); background:var(--paper-raised);
+  }
+  .sim-verdict.good{background:var(--olive-soft); border-color:var(--olive-line);}
+  .sim-verdict.mid{background:var(--oxblood-soft); border-color:var(--oxblood-line);}
+  .sim-verdict.low{background:var(--paper-raised); border-color:var(--line);}
+  .sim-v-title{font-family:var(--font-display); font-weight:600; font-size:16px; line-height:1.2;}
+  .sim-verdict.good .sim-v-title{color:var(--olive);}
+  .sim-verdict.mid .sim-v-title{color:var(--oxblood);}
+  .sim-v-desc{font-size:12.5px; color:var(--ink-soft); margin-top:3px; line-height:1.35;}
+  .sim-stats{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;}
+  .sim-stat{
+    background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--r-btn);
+    padding:9px 10px; text-align:center;
+  }
+  .sim-stat b{display:block; font-family:var(--font-display); font-size:20px; line-height:1.1;}
+  .sim-stat span{font-family:var(--font-mono); font-size:9.5px; color:var(--ink-soft); text-transform:uppercase;}
+  .sim-dup{
+    background:var(--oxblood-soft); border:1px solid var(--oxblood-line); color:var(--ink);
+    border-radius:var(--r-btn); padding:9px 11px; font-size:12px; line-height:1.4; margin-bottom:12px;
+  }
+  .sim-dup b{color:var(--oxblood);}
+  :root[data-theme="graphite"] .gap-sil svg.silhouette path,
+  :root[data-theme="oled"] .gap-sil svg.silhouette path,
+  :root[data-theme="midnight"] .gap-sil svg.silhouette path,
+  :root[data-theme="graphite"] .wish-sil svg.silhouette path,
+  :root[data-theme="oled"] .wish-sil svg.silhouette path,
+  :root[data-theme="midnight"] .wish-sil svg.silhouette path{stroke:rgba(255,255,255,0.28);}
+
   ::-webkit-scrollbar{display:none;}
   .visually-hidden{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);}
 </style>
@@ -1584,8 +1681,19 @@ const FONTS = {
   street:   { name:'Urbana',    sub:'Street',  fam:"'Space Grotesk',sans-serif" },
 };
 
-const emptyState = () => ({ items:[], inspos:[], looks:[], history:[], profile:{ palette:null, location:null, prefs:{ ...DEFAULT_PREFS } } });
+const emptyState = () => ({ items:[], inspos:[], looks:[], history:[], profile:{ palette:null, location:null, prefs:{ ...DEFAULT_PREFS }, wishlist:[], dismissedGaps:[] } });
 const state = emptyState();
+
+function getWishlist(){
+  if(!state.profile) state.profile = emptyState().profile;
+  if(!Array.isArray(state.profile.wishlist)) state.profile.wishlist = [];
+  return state.profile.wishlist;
+}
+function getDismissedGaps(){
+  if(!state.profile) state.profile = emptyState().profile;
+  if(!Array.isArray(state.profile.dismissedGaps)) state.profile.dismissedGaps = [];
+  return state.profile.dismissedGaps;
+}
 
 function getPrefs(){
   return Object.assign({}, DEFAULT_PREFS, (state.profile && state.profile.prefs) || {});
@@ -1635,12 +1743,14 @@ function updatePrefs(patch, opts = {}){
 }
 const ui = {
   filter:'all', search:'', sort:'recent', showLaundryOnly:false,
-  editingId:null, pendingPhoto:null, pendingHex:null, detected:[], occasions:new Set(),
+  editingId:null, buyingWishId:null, pendingPhoto:null, pendingHex:null, detected:[], occasions:new Set(),
   harmony:'auto', style:'auto', inspoId:null, locked:new Set(),
   outfits:[], outfitIdx:0, current:null, ctx:null, outfitError:null, autoGenerated:false, seed:0, tried:{},
   weather:null, weatherStatus:'idle', sheet:null, quiz:[],
   builder:{ selected:new Set(), cat:'all', q:'', name:'' },
   trip:{ dest:null, days:4, occasions:new Set(['casual']), forecast:null, loading:false, itemIds:[], packed:new Set(), seed:0 },
+  sim:{ catVal:'bottom:pantalon', hex:'#D8C3A5', style:'', season:'todo' },
+  gapCache:[],
 };
 const auth = {
   user:null,
@@ -1969,7 +2079,7 @@ const Cloud = (() => {
       return false;
     }
     const items = [], inspos = [];
-    let looks = [], history = [], profile = { palette:null, location:null };
+    let looks = [], history = [], profile = { palette:null, location:null, prefs:{ ...DEFAULT_PREFS }, wishlist:[], dismissedGaps:[] };
     for(const row of (data || [])){
       if(row.kind === 'item' && row.data){
         items.push(row.data);
@@ -1980,7 +2090,7 @@ const Cloud = (() => {
       } else if(row.kind === 'state'){
         if(row.record_id === 'looks'){ looks = Array.isArray(row.data) ? row.data : []; synced.looks = JSON.stringify(looks); }
         if(row.record_id === 'history'){ history = Array.isArray(row.data) ? row.data : []; synced.history = JSON.stringify(history); }
-        if(row.record_id === 'profile'){ profile = Object.assign({ palette:null, location:null }, row.data || {}); synced.profile = JSON.stringify(profile); }
+        if(row.record_id === 'profile'){ profile = Object.assign({ palette:null, location:null, prefs:{ ...DEFAULT_PREFS }, wishlist:[], dismissedGaps:[] }, row.data || {}); synced.profile = JSON.stringify(profile); }
       }
     }
     items.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
@@ -1996,7 +2106,7 @@ const Cloud = (() => {
         state.inspos = Array.isArray(uInspos) ? uInspos : [];
         state.looks = Array.isArray(uLooks) ? uLooks : [];
         state.history = Array.isArray(uHist) ? uHist : [];
-        state.profile = Object.assign({ palette:null, location:null }, uProf || {});
+        state.profile = Object.assign({ palette:null, location:null, prefs:{ ...DEFAULT_PREFS }, wishlist:[], dismissedGaps:[] }, uProf || {});
         setSyncState('synced', null);
         scheduleSync(['items', 'inspos', 'looks', 'history', 'profile']);
         return true;
@@ -2025,7 +2135,7 @@ const Cloud = (() => {
           state.inspos = Array.isArray(lInspos) ? lInspos : [];
           state.looks = Array.isArray(lLooks) ? lLooks : [];
           state.history = Array.isArray(lHist) ? lHist : [];
-          state.profile = Object.assign({ palette:null, location:null }, lProf || {});
+          state.profile = Object.assign({ palette:null, location:null, prefs:{ ...DEFAULT_PREFS }, wishlist:[], dismissedGaps:[] }, lProf || {});
           persist('items', 'inspos', 'looks', 'history', 'profile');
           await Promise.all(['items', 'inspos', 'looks', 'history', 'profile'].map(k => Store.delRaw(k)));
           toast('Tus prendas locales se están subiendo a la nube ✓');
@@ -3169,7 +3279,7 @@ async function handleGarmentPhoto(file){
 }
 function resetForm(){
   $('#addForm').reset();
-  ui.editingId = null; ui.pendingPhoto = null; ui.pendingHex = null; ui.detected = []; ui.occasions = new Set();
+  ui.editingId = null; ui.buyingWishId = null; ui.pendingPhoto = null; ui.pendingHex = null; ui.detected = []; ui.occasions = new Set();
   renderPhotoDrop(); renderColorField(); renderOccasionChips();
   $('#submitBtn').textContent = 'Agregar al armario';
   $('#cancelEditBtn').style.display = 'none';
@@ -3193,6 +3303,20 @@ function startEdit(id){
   closeSheet();
   go('add');
 }
+function prefillAddFromSpec(spec, wishId = null){
+  if(!spec) return;
+  resetForm();
+  ui.buyingWishId = wishId || null;
+  $('#nameInput').value = spec.name || '';
+  $('#categoryInput').value = catSelectVal(spec);
+  $('#seasonInput').value = spec.season || 'todo';
+  $('#styleInput').value = spec.style || '';
+  ui.pendingHex = (spec.hex || '#1C1C1C').toUpperCase();
+  renderPhotoDrop(); renderColorField(); renderOccasionChips();
+  closeSheet();
+  go('add');
+  toast('Datos precargados: súbele foto si quieres y guárdala ✓');
+}
 function submitForm(e){
   e.preventDefault();
   if(!ui.pendingHex){
@@ -3211,6 +3335,7 @@ function submitForm(e){
     style:$('#styleInput').value || '',
     notes:$('#notesInput').value.trim() || '', photo:ui.pendingPhoto,
   };
+  let removedWish = false;
   if(ui.editingId){
     const it = state.items.find(i => i.id === ui.editingId);
     if(it) Object.assign(it, data);
@@ -3218,9 +3343,15 @@ function submitForm(e){
     toast('Cambios guardados');
   } else {
     state.items.push({ id:uid(), ...data, inLaundry:false, usedCount:0, lastUsed:null, createdAt:Date.now() });
-    toast(`"${name}" agregada al armario`);
+    if(ui.buyingWishId){
+      const wl = getWishlist();
+      const idx = wl.findIndex(w => w.id === ui.buyingWishId);
+      if(idx >= 0){ wl.splice(idx, 1); removedWish = true; }
+    }
+    toast(removedWish ? `"${name}" agregada y quitada de deseos ✓` : `"${name}" agregada al armario`);
   }
-  persist('items');
+  if(removedWish) persist('items', 'profile');
+  else persist('items');
   resetForm();
   renderAll();
   go('closet');
@@ -3761,6 +3892,531 @@ function openInspo(id){
 }
 
 /* =========================================================
+   Radar de prendas que faltan + Lista de deseos + Simulador de compra
+   ========================================================= */
+const GAP_CATALOG = [
+  // Parte de arriba
+  { id:'gap_polera_blanca',   name:'Polera blanca básica',   category:'top',       subtype:'polera',             hex:'#F5F5F2', season:'todo',        pin:'white t-shirt outfit minimal' },
+  { id:'gap_polera_negra',    name:'Polera negra básica',    category:'top',       subtype:'polera',             hex:'#1C1C1C', season:'todo',        pin:'black t-shirt outfit' },
+  { id:'gap_polera_gris',     name:'Polera gris melange',    category:'top',       subtype:'polera',             hex:'#C9C9C6', season:'todo',        pin:'grey t-shirt casual outfit' },
+  { id:'gap_camisa_blanca',   name:'Camisa blanca clásica',  category:'top',       subtype:'camisa',             hex:'#F5F5F2', season:'todo',        pin:'white button down shirt outfit' },
+  { id:'gap_camisa_celeste',  name:'Camisa celeste',         category:'top',       subtype:'camisa',             hex:'#9EC5E8', season:'todo',        pin:'light blue shirt outfit' },
+  { id:'gap_ml_negra',        name:'Polera manga larga negra', category:'top',     subtype:'camiseta_ml',        hex:'#1C1C1C', season:'entretiempo', pin:'black long sleeve tee outfit' },
+  // Capas / polerones
+  { id:'gap_poleron_negro',   name:'Polerón negro',          category:'midlayer',  subtype:'poleron',            hex:'#1C1C1C', season:'invierno',    pin:'black hoodie streetwear outfit' },
+  { id:'gap_poleron_gris',    name:'Polerón gris',           category:'midlayer',  subtype:'poleron',            hex:'#8A8A88', season:'invierno',    pin:'grey hoodie streetwear outfit' },
+  { id:'gap_poleron_crema',   name:'Polerón crema / hueso',  category:'midlayer',  subtype:'poleron',            hex:'#EFE6D2', season:'invierno',    pin:'cream hoodie outfit' },
+  { id:'gap_sueter_beige',    name:'Suéter beige',           category:'midlayer',  subtype:'sueter',             hex:'#D8C3A5', season:'invierno',    pin:'beige knit sweater outfit' },
+  { id:'gap_sueter_marino',   name:'Suéter azul marino',     category:'midlayer',  subtype:'sueter',             hex:'#1F2A44', season:'invierno',    pin:'navy sweater old money outfit' },
+  { id:'gap_cardigan_crema',  name:'Cárdigan crema',         category:'midlayer',  subtype:'cardigan',           hex:'#EFE6D2', season:'entretiempo', pin:'cream cardigan outfit' },
+  // Parte de abajo
+  { id:'gap_jeans_azul',      name:'Jeans azul clásico',     category:'bottom',    subtype:'jeans',              hex:'#4F6D8F', season:'todo',        pin:'blue jeans outfit' },
+  { id:'gap_jeans_negro',     name:'Jeans negro',            category:'bottom',    subtype:'jeans',              hex:'#1C1C1C', season:'todo',        pin:'black jeans outfit' },
+  { id:'gap_pantalon_beige',  name:'Pantalón beige / arena', category:'bottom',    subtype:'pantalon',           hex:'#D8C3A5', season:'todo',        pin:'beige trousers outfit' },
+  { id:'gap_pantalon_negro',  name:'Pantalón negro recto',   category:'bottom',    subtype:'pantalon',           hex:'#1C1C1C', season:'todo',        pin:'black straight pants outfit' },
+  { id:'gap_vestir_negro',    name:'Pantalón de vestir negro', category:'bottom',  subtype:'pantalon_vestir',    hex:'#1C1C1C', season:'todo',        pin:'black tailored trousers outfit' },
+  { id:'gap_buzo_gris',       name:'Buzo gris oscuro',       category:'bottom',    subtype:'buzo',               hex:'#4A4A4A', season:'invierno',    pin:'dark grey sweatpants streetwear outfit' },
+  { id:'gap_short_negro',     name:'Short negro versátil',   category:'bottom',    subtype:'short',              hex:'#1C1C1C', season:'verano',      pin:'black shorts summer outfit' },
+  // Abrigos y chaquetas
+  { id:'gap_chaqueta_mezclilla', name:'Chaqueta de mezclilla', category:'outerwear', subtype:'chaqueta_mezclilla', hex:'#4F6D8F', season:'entretiempo', pin:'denim jacket outfit' },
+  { id:'gap_chaqueta_negra',  name:'Chaqueta negra urbana',  category:'outerwear', subtype:'chaqueta',           hex:'#1C1C1C', season:'entretiempo', pin:'black jacket streetwear outfit' },
+  { id:'gap_blazer_negro',    name:'Blazer negro',           category:'outerwear', subtype:'blazer',             hex:'#1C1C1C', season:'entretiempo', pin:'black blazer outfit' },
+  { id:'gap_trench_beige',    name:'Trench beige',           category:'outerwear', subtype:'trench',             hex:'#D8C3A5', season:'entretiempo', pin:'beige trench coat outfit' },
+  { id:'gap_parka_negra',     name:'Parka negra',            category:'outerwear', subtype:'parka',              hex:'#1C1C1C', season:'invierno',    pin:'black puffer jacket outfit' },
+  { id:'gap_cortaviento_negro', name:'Cortaviento negro',    category:'outerwear', subtype:'cortaviento',        hex:'#1C1C1C', season:'entretiempo', pin:'black windbreaker streetwear outfit' },
+  // Calzado
+  { id:'gap_zapatillas_blancas', name:'Zapatillas blancas',  category:'shoes',     subtype:'zapatillas',         hex:'#F5F5F2', season:'todo',        pin:'white sneakers outfit' },
+  { id:'gap_zapatillas_negras',  name:'Zapatillas negras',   category:'shoes',     subtype:'zapatillas',         hex:'#1C1C1C', season:'todo',        pin:'black sneakers outfit' },
+  { id:'gap_bototos_camel',   name:'Bototos camel',          category:'shoes',     subtype:'bototos',            hex:'#B8865B', season:'invierno',    pin:'timberland boots streetwear outfit' },
+  { id:'gap_botas_negras',    name:'Botas negras',           category:'shoes',     subtype:'botas',              hex:'#1C1C1C', season:'invierno',    pin:'black boots outfit' },
+  { id:'gap_mocasines_negros', name:'Mocasines negros',      category:'shoes',     subtype:'mocasines',          hex:'#1C1C1C', season:'todo',        pin:'black loafers outfit' },
+  // Bolsos y accesorios
+  { id:'gap_mochila_negra',   name:'Mochila negra',          category:'bag',       subtype:'mochila',            hex:'#1C1C1C', season:'todo',        pin:'black backpack streetwear outfit' },
+  { id:'gap_tote_crema',      name:'Tote bag crema',         category:'bag',       subtype:'tote',               hex:'#EFE6D2', season:'todo',        pin:'canvas tote bag minimal outfit' },
+  { id:'gap_cartera_negra',   name:'Cartera negra clásica',  category:'bag',       subtype:'cartera',            hex:'#1C1C1C', season:'todo',        pin:'black leather bag outfit' },
+  { id:'gap_gorro_negro',     name:'Gorro / jockey negro',   category:'accessory', subtype:'gorro',              hex:'#1C1C1C', season:'todo',        pin:'black cap streetwear outfit' },
+  { id:'gap_cinturon_negro',  name:'Cinturón negro',         category:'accessory', subtype:'cinturon',           hex:'#1C1C1C', season:'todo',        pin:'black leather belt outfit' },
+  { id:'gap_lentes_negros',   name:'Lentes de sol negros',   category:'accessory', subtype:'lentes',             hex:'#1C1C1C', season:'todo',        pin:'black sunglasses outfit' },
+];
+
+const SIM_SWATCHES = [
+  '#1C1C1C', '#4A4A4A', '#8A8A88', '#F5F5F2', '#EFE6D2', '#D8C3A5',
+  '#B8865B', '#6B4430', '#1F2A44', '#4F6D8F', '#9EC5E8', '#2F4F3A',
+  '#6B6B3A', '#6D1F2A', '#C0302B', '#B5583A', '#C9A227', '#C48E8E',
+];
+
+const SIMILAR_SUBTYPE_GROUPS = [
+  ['polera', 'camiseta_ml'],
+  ['poleron', 'poleron_cierre', 'polar'],
+  ['sueter', 'cardigan'],
+  ['pantalon', 'pantalon_vestir'],
+  ['botas', 'bototos'],
+  ['cartera', 'tote'],
+];
+
+function subtypesClose(a, b){
+  if(a === b) return true;
+  return SIMILAR_SUBTYPE_GROUPS.some(g => g.includes(a) && g.includes(b));
+}
+
+function analyzeClosetDNA(items = state.items){
+  const counts = {};
+  Object.keys(CATS).forEach(c => { counts[c] = 0; });
+  const seasons = { todo:0, verano:0, entretiempo:0, invierno:0 };
+  const styleWeights = {};
+  let neutrals = 0, darks = 0, lights = 0;
+
+  items.forEach(it => {
+    if(counts[it.category] !== undefined) counts[it.category]++;
+    if(seasons[it.season] !== undefined) seasons[it.season]++;
+    if(isNeutral(it.hex)) neutrals++;
+    const lum = hsl(it.hex)[2];
+    if(lum < 0.30 || isBlackColor(it.hex, it)) darks++;
+    else if(lum > 0.72) lights++;
+    const prof = itemStyleProfile(it);
+    Object.entries(prof.weights || {}).forEach(([st, w]) => {
+      if(w > 0) styleWeights[st] = (styleWeights[st] || 0) + w;
+    });
+  });
+
+  const topStyles = Object.entries(styleWeights)
+    .sort((a, b) => b[1] - a[1])
+    .map(([k]) => k);
+  const n = Math.max(1, items.length);
+  return {
+    counts,
+    seasons,
+    styleWeights,
+    topStyles,
+    primaryStyle: topStyles[0] || 'casual',
+    secondaryStyle: topStyles[1] || null,
+    neutralRatio: neutrals / n,
+    darkRatio: darks / n,
+    lightRatio: lights / n,
+  };
+}
+
+function evaluateCandidateGarment(cand, items = state.items){
+  const parsed = cand.category && cand.subtype ? { category:cand.category, subtype:cand.subtype } : parseCatVal(cand.catVal || 'top:polera');
+  const hex = (cand.hex || '#1C1C1C').toUpperCase();
+  const cName = cand.colorName || colorName(hex);
+  const tInfo = typeInfo(parsed);
+  const virt = {
+    id:'__sim__',
+    name: cand.name || `${tInfo.label} ${cName.toLowerCase()}`,
+    category: parsed.category,
+    subtype: parsed.subtype,
+    hex,
+    colorName: cName,
+    season: cand.season || 'todo',
+    style: cand.style || '',
+    occasions: cand.occasions || [],
+    inLaundry: false,
+    usedCount: 0,
+  };
+
+  // 1. Detección de duplicados o prendas muy parecidas ya en el armario
+  const virtBlack = isBlackColor(virt.hex, virt);
+  const similar = items.filter(o => {
+    if(o.category !== virt.category) return false;
+    const bothBlack = virtBlack && isBlackColor(o.hex, o);
+    const diff = bothBlack ? 0 : dE(o.hex, virt.hex);
+    if(o.subtype === virt.subtype) return diff < 22;
+    if(subtypesClose(o.subtype, virt.subtype)) return diff < 13;
+    return false;
+  });
+
+  // 2. Prendas compatibles del armario real
+  const targets = {
+    top:['bottom','midlayer','shoes','outerwear','bag'],
+    midlayer:['top','bottom','shoes','outerwear','bag'],
+    bottom:['top','midlayer','shoes','outerwear','bag'],
+    onepiece:['shoes','outerwear','midlayer','bag','accessory'],
+    outerwear:['top','midlayer','bottom','onepiece','shoes'],
+    shoes:['top','midlayer','bottom','onepiece','outerwear'],
+    bag:['top','midlayer','bottom','onepiece','outerwear'],
+    accessory:['top','midlayer','bottom','onepiece','outerwear'],
+  }[virt.category] || [];
+
+  const seasonClash = (a, b) => (a.season === 'verano' && b.season === 'invierno') || (a.season === 'invierno' && b.season === 'verano');
+  const matches = items
+    .filter(o => targets.includes(o.category))
+    .map(o => {
+      const h = analyzeHarmony([virt.hex, o.hex], [virt, o]);
+      const st = analyzeStyle([virt, o]);
+      let sc = 0.55 * st.score + 0.45 * h.score - (seasonClash(virt, o) ? 0.30 : 0);
+      if(st.isClash) sc -= 0.35;
+      if(h.clash) sc -= 0.20;
+      return { item:o, score:sc, isClash:st.isClash || h.clash };
+    })
+    .filter(x => !x.isClash && x.score >= 0.56)
+    .sort((a, b) => b.score - a.score);
+
+  // 3. Simulación de outfits nuevos reales (usando el motor estricto scoreOutfit)
+  const poolOf = cat => {
+    const ranked = matches.filter(m => m.item.category === cat).map(m => m.item);
+    return ranked.length ? ranked.slice(0, 8) : items.filter(i => i.category === cat).slice(0, 6);
+  };
+  const tops = poolOf('top');
+  const mids = poolOf('midlayer');
+  const uppers = [...tops, ...mids].slice(0, 10);
+  const bottoms = poolOf('bottom');
+  const onepieces = poolOf('onepiece');
+  const shoes = poolOf('shoes');
+  const hasAnyShoes = items.some(i => i.category === 'shoes');
+  const minScore = hasAnyShoes ? 0.72 : 0.66;
+  const ctx = { season:'cualquiera', occasion:'any', harmony:'auto', style:'auto' };
+
+  const combos = [];
+  const pushCombo = arr => { if(combos.length < 90) combos.push(arr); };
+  const shoeOpts = shoes.length ? shoes.slice(0, 3) : [null];
+
+  if(virt.category === 'top'){
+    bottoms.slice(0, 7).forEach(b => shoeOpts.forEach(s => pushCombo(s ? [virt, b, s] : [virt, b])));
+  } else if(virt.category === 'midlayer'){
+    bottoms.slice(0, 6).forEach(b => {
+      shoeOpts.slice(0, 2).forEach(s => {
+        pushCombo(s ? [virt, b, s] : [virt, b]);
+        if(tops[0]) pushCombo(s ? [tops[0], virt, b, s] : [tops[0], virt, b]);
+      });
+    });
+  } else if(virt.category === 'bottom'){
+    uppers.slice(0, 8).forEach(u => shoeOpts.forEach(s => pushCombo(s ? [u, virt, s] : [u, virt])));
+  } else if(virt.category === 'onepiece'){
+    const outers = poolOf('outerwear').slice(0, 3);
+    shoeOpts.forEach(s => {
+      pushCombo(s ? [virt, s] : [virt]);
+      outers.forEach(ow => pushCombo(s ? [virt, ow, s] : [virt, ow]));
+    });
+  } else if(virt.category === 'outerwear'){
+    uppers.slice(0, 5).forEach(u => bottoms.slice(0, 4).forEach(b => pushCombo(shoes[0] ? [u, b, virt, shoes[0]] : [u, b, virt])));
+    onepieces.slice(0, 3).forEach(op => pushCombo(shoes[0] ? [op, virt, shoes[0]] : [op, virt]));
+  } else if(virt.category === 'shoes'){
+    uppers.slice(0, 6).forEach(u => bottoms.slice(0, 5).forEach(b => pushCombo([u, b, virt])));
+    onepieces.slice(0, 4).forEach(op => pushCombo([op, virt]));
+  } else {
+    // bag / accessory
+    uppers.slice(0, 5).forEach(u => bottoms.slice(0, 4).forEach(b => pushCombo(shoes[0] ? [u, b, shoes[0], virt] : [u, b, virt])));
+    onepieces.slice(0, 3).forEach(op => pushCombo(shoes[0] ? [op, shoes[0], virt] : [op, virt]));
+  }
+
+  let newOutfits = 0;
+  let scoreSum = 0;
+  combos.forEach(arr => {
+    const r = scoreOutfit(arr, ctx);
+    if(!r.style.isClash && !r.harmony.clash && r.base >= minScore){
+      newOutfits++;
+      scoreSum += r.base;
+    }
+  });
+
+  const pal = personalPalette();
+  const persScore = (pal && FACE_CATS.includes(virt.category)) ? itemPersonalScore(virt) : null;
+  const isDuplicate = similar.length > 0;
+  const matchCount = matches.length;
+
+  let verdict;
+  if(isDuplicate){
+    verdict = { level:'low', title:'Ya tienes algo muy parecido', desc:'Revisa tu armario antes de repetir esta compra.' };
+  } else if((newOutfits >= 6 && matchCount >= 4) || (newOutfits >= 4 && items.length < 10)){
+    verdict = { level:'good', title:'¡Compra segura!', desc:'Se integra de inmediato y multiplica tus combinaciones reales.' };
+  } else if(newOutfits >= 3 || matchCount >= 3){
+    verdict = { level:'mid', title:'Buena adición', desc:'Combina bien con varias prendas que ya tienes.' };
+  } else if(newOutfits >= 1 || matchCount >= 2){
+    verdict = { level:'mid', title:'Compra opcional', desc:'Sirve para algunos looks puntuales, pero no es prioridad.' };
+  } else {
+    verdict = { level:'low', title:'Piénsalo bien', desc:'Hoy combina con muy pocas prendas de tu armario.' };
+  }
+
+  return {
+    virt,
+    similar,
+    isDuplicate,
+    matches,
+    matchCount,
+    newOutfits,
+    avgOutfitScore: newOutfits ? scoreSum / newOutfits : 0,
+    persScore,
+    verdict,
+  };
+}
+
+function buildGapReason(cand, ev, dna){
+  const c = dna.counts;
+  const stName = STYLES[dna.primaryStyle] ? STYLES[dna.primaryStyle].short.toLowerCase() : 'tu estilo';
+  if(cand.isAccent){
+    const pal = personalPalette();
+    return pal
+      ? `Tu armario es casi todo neutro (${Math.round(dna.neutralRatio * 100)}%): este acento favorece tu paleta ${pal.name}.`
+      : `Tu armario es ${Math.round(dna.neutralRatio * 100)}% neutro: un acento así levanta tus looks sin perder versatilidad.`;
+  }
+  if(cand.category === 'shoes' && c.shoes === 0) return 'No tienes calzado cargado: este básico cierra casi todos tus looks.';
+  if(cand.category === 'bottom' && c.bottom === 0) return 'Te faltan partes de abajo: esta base desbloquea tus prendas de arriba.';
+  if(cand.category === 'outerwear' && c.outerwear === 0) return 'No tienes abrigos ni chaquetas: te resuelve días frescos con estilo.';
+  if(cand.category === 'midlayer' && c.midlayer === 0) return `No tienes segundas capas: te deja jugar con capas en estilo ${stName}.`;
+  if(cand.category === 'bottom' && (c.top + c.midlayer) >= 2.2 * Math.max(1, c.bottom)){
+    return `Tienes ${c.top + c.midlayer} prendas arriba y solo ${c.bottom} abajo: este básico equilibra tu armario.`;
+  }
+  if((cand.category === 'top' || cand.category === 'midlayer') && c.bottom >= 1.8 * Math.max(1, c.top + c.midlayer)){
+    return `Tienes más prendas abajo (${c.bottom}) que arriba: este básico te abre looks nuevos al tiro.`;
+  }
+  if(dna.darkRatio > 0.62 && hsl(cand.hex)[2] > 0.68){
+    return 'Tu armario es bastante oscuro: sumar un tono claro equilibra y refresca tus combinaciones.';
+  }
+  if(dna.neutralRatio < 0.35 && isNeutral(cand.hex)){
+    return 'Tienes varios colores protagonistas: este neutro hace de puente para combinarlos fácil.';
+  }
+  if(cand.category === 'bag' && c.bag === 0) return `No tienes bolsos ni mochilas: remata tus looks ${stName} de todos los días.`;
+  if(cand.category === 'accessory' && c.accessory === 0) return `Un accesorio neutro eleva tus outfits ${stName} sin esfuerzo.`;
+  if(ev.persScore !== null && ev.persScore >= 0.65 && personalPalette()){
+    return `Encaja con tu estilo ${stName} y además favorece tu paleta ${personalPalette().name}.`;
+  }
+  return `Encaja con tu estilo ${stName} y combina con ${ev.matchCount} ${ev.matchCount === 1 ? 'prenda' : 'prendas'} de tu armario.`;
+}
+
+function computeWardrobeGaps(items = state.items){
+  if(items.length < 4) return [];
+  const dna = analyzeClosetDNA(items);
+  const dismissed = new Set(getDismissedGaps());
+  const wishlist = getWishlist();
+
+  const candidates = [...GAP_CATALOG];
+
+  // Si el armario es muy neutro (>80%), proponer un acento de color inteligente (o de su colorimetría)
+  if(dna.neutralRatio > 0.80 && items.length >= 6){
+    const pal = personalPalette();
+    const isStreet = ['streetwear', 'deportivo'].includes(dna.primaryStyle);
+    const accentSub = isStreet ? 'poleron' : 'sueter';
+    let accentHex = isStreet ? '#6B6B3A' : '#6D1F2A';
+    if(pal){
+      const colorful = pal.colors.find(h => !isNeutral(h));
+      if(colorful) accentHex = colorful;
+    }
+    const accentColor = colorName(accentHex).toLowerCase();
+    const subLabel = GARMENT_TYPES[accentSub].short;
+    candidates.push({
+      id:'gap_accent_auto',
+      name:`${subLabel} ${accentColor}`,
+      category:'midlayer',
+      subtype:accentSub,
+      hex:accentHex,
+      season:'entretiempo',
+      pin:`${accentColor} ${isStreet ? 'hoodie streetwear' : 'sweater'} outfit`,
+      isAccent:true,
+    });
+  }
+
+  const scored = [];
+  for(const cand of candidates){
+    if(dismissed.has(cand.id)) continue;
+    const inWish = wishlist.some(w => w.subtype === cand.subtype && dE(w.hex, cand.hex) < 22);
+    if(inWish) continue;
+
+    const ev = evaluateCandidateGarment(cand, items);
+    if(ev.isDuplicate) continue;
+    const catCount = dna.counts[cand.category] || 0;
+    const isCriticalMissing = (cand.category === 'shoes' && catCount === 0) || (cand.category === 'bottom' && catCount === 0 && dna.counts.onepiece === 0);
+    if(ev.newOutfits === 0 && ev.matchCount < 2 && !isCriticalMissing) continue;
+
+    const ti = GARMENT_TYPES[cand.subtype] || { st:['casual'] };
+    const sts = ti.st || ['casual'];
+    let styleBonus = 0;
+    if(sts.includes(dna.primaryStyle)) styleBonus += 14;
+    else if(dna.secondaryStyle && sts.includes(dna.secondaryStyle)) styleBonus += 7;
+    else if(sts.includes('casual') && dna.topStyles.includes('casual')) styleBonus += 3;
+    else styleBonus -= 16;
+
+    let deficitBonus = 0;
+    const upperCount = dna.counts.top + dna.counts.midlayer;
+    if(cand.category === 'shoes' && catCount === 0) deficitBonus += 28;
+    else if(cand.category === 'bottom' && catCount === 0 && dna.counts.onepiece === 0) deficitBonus += 26;
+    else if(cand.category === 'outerwear' && catCount === 0) deficitBonus += 16;
+    else if(cand.category === 'midlayer' && catCount === 0) deficitBonus += 14;
+    else if(cand.category === 'bag' && catCount === 0 && items.length >= 6) deficitBonus += 10;
+    else if(cand.category === 'accessory' && catCount === 0 && items.length >= 7) deficitBonus += 7;
+
+    if(cand.category === 'bottom' && upperCount >= 2.2 * Math.max(1, dna.counts.bottom)) deficitBonus += 15;
+    if((cand.category === 'top' || cand.category === 'midlayer') && dna.counts.bottom >= 1.8 * Math.max(1, upperCount)) deficitBonus += 14;
+    if(cand.category === 'shoes' && catCount === 1 && items.length >= 8) deficitBonus += 6;
+
+    let balanceBonus = 0;
+    if(dna.darkRatio > 0.62 && hsl(cand.hex)[2] > 0.68) balanceBonus += 9;
+    if(dna.neutralRatio < 0.35 && isNeutral(cand.hex)) balanceBonus += 10;
+    if(cand.isAccent) balanceBonus += 12;
+    if(ev.persScore !== null && ev.persScore >= 0.65) balanceBonus += 6;
+
+    // Cobertura climática básica (si casi no tiene prendas de invierno o verano)
+    if(cand.season === 'invierno' && dna.seasons.invierno === 0 && items.length >= 6) balanceBonus += 6;
+    if(cand.season === 'verano' && dna.seasons.verano === 0 && dna.counts.bottom > 0 && items.length >= 8) balanceBonus += 4;
+
+    const priority = Math.min(ev.newOutfits, 20) * 2.2 + Math.min(ev.matchCount, 10) * 1.0 + styleBonus + deficitBonus + balanceBonus;
+    scored.push({
+      ...cand,
+      ev,
+      priority,
+      reason: buildGapReason(cand, ev, dna),
+      topMatches: ev.matches.slice(0, 3).map(m => m.item),
+    });
+  }
+
+  scored.sort((a, b) => b.priority - a.priority);
+  const picked = [];
+  const seenCats = new Set();
+  for(const rec of scored){
+    if(seenCats.has(rec.category)) continue;
+    picked.push(rec);
+    seenCats.add(rec.category);
+    if(picked.length >= 4) break;
+  }
+  return picked;
+}
+
+function addToWishlist(spec){
+  const wl = getWishlist();
+  const parsed = spec.category && spec.subtype ? { category:spec.category, subtype:spec.subtype } : parseCatVal(spec.catVal || 'top:polera');
+  const hex = (spec.hex || '#1C1C1C').toUpperCase();
+  const dup = wl.find(w => w.subtype === parsed.subtype && dE(w.hex, hex) < 18);
+  if(dup){
+    toast('Ya está en tu lista de deseos');
+    return false;
+  }
+  const cname = spec.colorName || colorName(hex);
+  const name = spec.name || `${typeInfo(parsed).label} ${cname.toLowerCase()}`;
+  wl.unshift({
+    id: uid(),
+    gapId: spec.gapId || null,
+    name,
+    category: parsed.category,
+    subtype: parsed.subtype,
+    hex,
+    colorName: cname,
+    season: spec.season || 'todo',
+    style: spec.style || '',
+    pin: spec.pin || `${name} outfit`,
+    createdAt: Date.now(),
+  });
+  persist('profile');
+  renderStats();
+  toast(`"${name}" guardada en deseos ♡`);
+  return true;
+}
+
+function renderSimResult(){
+  const resEl = $('#simResult');
+  if(!resEl) return;
+  const parsed = parseCatVal(ui.sim.catVal);
+  const cname = colorName(ui.sim.hex);
+  const tInfo = typeInfo(parsed);
+  const spec = {
+    name: `${tInfo.label} ${cname.toLowerCase()}`,
+    category: parsed.category,
+    subtype: parsed.subtype,
+    hex: ui.sim.hex,
+    colorName: cname,
+    season: ui.sim.season || 'todo',
+    style: ui.sim.style || '',
+  };
+  const ev = evaluateCandidateGarment(spec);
+  const pal = personalPalette();
+  const persBadge = (pal && ev.persScore !== null)
+    ? (ev.persScore >= 0.6
+        ? `<span class="pill good">Favorece tu paleta ${pal.name}</span>`
+        : `<span class="pill warn">Fuera de tu paleta ${pal.name}</span>`)
+    : '';
+
+  resEl.innerHTML = `
+    <div class="sim-verdict ${ev.verdict.level}">
+      <div class="gap-sil">${shapeSvg(tInfo.shape, spec.hex)}</div>
+      <div style="min-width:0; flex:1">
+        <div class="sim-v-title">${esc(ev.verdict.title)}</div>
+        <div class="sim-v-desc">${esc(ev.verdict.desc)}</div>
+        ${persBadge ? `<div style="margin-top:6px">${persBadge}</div>` : ''}
+      </div>
+    </div>
+
+    ${ev.isDuplicate ? `<div class="sim-dup"><b>Ojo, posible duplicado:</b> ya tienes ${ev.similar.slice(0, 2).map(i => `«${esc(i.name)}»`).join(' y ')} en tu armario.</div>` : ''}
+
+    <div class="sim-stats">
+      <div class="sim-stat"><b>+${ev.newOutfits}</b><span>outfits nuevos</span></div>
+      <div class="sim-stat"><b>${ev.matchCount}</b><span>prendas compatibles</span></div>
+    </div>
+
+    ${ev.matches.length
+      ? `<p class="section-label">Combinaría con</p><div class="mini-grid">${ev.matches.slice(0, 6).map(m => miniItem(m.item)).join('')}</div>`
+      : `<div class="empty small" style="margin-bottom:14px">Todavía no encontré combinaciones fuertes con tus prendas actuales.</div>`}
+
+    <div class="btn-row" style="margin-top:4px">
+      <button type="button" class="ghost" data-action="sim-wish">♡ Guardar en deseos</button>
+      <button type="button" class="accent" data-action="sim-buy">Ya la compré → Agregar</button>
+    </div>
+  `;
+}
+
+function openBuySimulator(){
+  const catOpts = $('#categoryInput') ? $('#categoryInput').innerHTML : '';
+  const styleOpts = $('#styleInput') ? $('#styleInput').innerHTML.replace('Auto (según prenda)', 'Auto') : '';
+  const curHex = (ui.sim.hex || '#D8C3A5').toUpperCase();
+  openSheet('buy-sim', `
+    <h2 class="sheet-title">¿Vale la pena comprarlo?</h2>
+    <p class="sheet-sub">Prueba una prenda antes de comprarla y ve cuántos outfits reales desbloquea en tu armario.</p>
+
+    <div class="field">
+      <label for="simCat">Tipo de prenda</label>
+      <select id="simCat">${catOpts}</select>
+    </div>
+
+    <div class="field">
+      <label>Color · <span id="simColorName" style="color:var(--ink)">${esc(colorName(curHex))}</span></label>
+      <div class="sim-swatches" id="simSwatches">
+        ${SIM_SWATCHES.map(h => `<button type="button" class="sw ${h === curHex ? 'selected' : ''}" style="background:${h}" data-action="sim-color" data-hex="${h}" title="${colorName(h)}" aria-label="${colorName(h)}"></button>`).join('')}
+        <label class="custom-color" title="Otro color">+<input type="color" id="simCustomColor" value="${curHex}"></label>
+      </div>
+    </div>
+
+    <div class="row2">
+      <div class="field compact">
+        <label for="simStyle">Estilo <span class="hint">(opc.)</span></label>
+        <select id="simStyle">${styleOpts}</select>
+      </div>
+      <div class="field compact">
+        <label for="simSeason">Temporada</label>
+        <select id="simSeason">
+          <option value="todo">Todo el año</option>
+          <option value="verano">Verano</option>
+          <option value="invierno">Invierno</option>
+          <option value="entretiempo">Entretiempo</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="simResult"></div>
+  `, () => {
+    const catEl = $('#simCat'), stEl = $('#simStyle'), seEl = $('#simSeason'), colEl = $('#simCustomColor');
+    if(catEl){
+      catEl.value = ui.sim.catVal || 'bottom:pantalon';
+      catEl.addEventListener('change', () => { ui.sim.catVal = catEl.value; renderSimResult(); });
+    }
+    if(stEl){
+      stEl.value = ui.sim.style || '';
+      stEl.addEventListener('change', () => { ui.sim.style = stEl.value; renderSimResult(); });
+    }
+    if(seEl){
+      seEl.value = ui.sim.season || 'todo';
+      seEl.addEventListener('change', () => { ui.sim.season = seEl.value; renderSimResult(); });
+    }
+    if(colEl){
+      colEl.addEventListener('input', () => {
+        ui.sim.hex = colEl.value.toUpperCase();
+        const lbl = $('#simColorName'); if(lbl) lbl.textContent = colorName(ui.sim.hex);
+        $$('#simSwatches .sw').forEach(b => b.classList.toggle('selected', b.dataset.hex === ui.sim.hex));
+        renderSimResult();
+      });
+    }
+    renderSimResult();
+  });
+}
+
+/* =========================================================
    Pantalla: Stats
    ========================================================= */
 function statsRow(i, right, cls = 'zero'){
@@ -3774,7 +4430,12 @@ function renderStats(){
   const neutrals = items.filter(i => isNeutral(i.hex)).length;
   const nShoes = Math.max(1, items.filter(i => i.category === 'shoes').length);
   const count = c => items.filter(i => i.category === c).length;
-  const combos = (count('top') * count('bottom') + count('onepiece')) * nShoes;
+  const combos = ((count('top') + count('midlayer')) * count('bottom') + count('onepiece')) * nShoes;
+
+  const gaps = computeWardrobeGaps(items);
+  ui.gapCache = gaps;
+  const dismissedCount = getDismissedGaps().length;
+  const wishlist = getWishlist();
 
   const groups = {};
   items.forEach(i => { (groups[i.colorName] = groups[i.colorName] || { n:0, hex:i.hex }).n++; });
@@ -3795,13 +4456,68 @@ function renderStats(){
   if(inLaundry) insights.push(`Tienes ${inLaundry} ${inLaundry === 1 ? 'prenda' : 'prendas'} en la lavadora (el generador las omite hasta que las marques limpias).`);
   if(!count('shoes')) insights.push('Agrega al menos un calzado para que los outfits queden completos.');
   if(!count('outerwear')) insights.push('No tienes abrigos cargados: en días frescos no puedo sugerirte capas.');
-  if(count('top') >= 3 * Math.max(1, count('bottom')) && count('top') >= 4) insights.push('Muchas partes de arriba para pocas de abajo: un pantalón neutro multiplicaría tus combinaciones.');
-  if(count('bottom') >= 3 * Math.max(1, count('top')) && count('bottom') >= 4) insights.push('Muchas partes de abajo para pocas de arriba: agrega un par de básicos arriba.');
+  if((count('top') + count('midlayer')) >= 3 * Math.max(1, count('bottom')) && (count('top') + count('midlayer')) >= 4) insights.push('Muchas partes de arriba para pocas de abajo: un pantalón neutro multiplicaría tus combinaciones.');
+  if(count('bottom') >= 3 * Math.max(1, count('top') + count('midlayer')) && count('bottom') >= 4) insights.push('Muchas partes de abajo para pocas de arriba: agrega un par de básicos arriba.');
   const nRatio = neutrals / items.length;
   if(items.length >= 5 && nRatio < 0.3) insights.push('Pocos neutros: básicos en negro, blanco, beige o mezclilla hacen que todo combine más fácil.');
   if(items.length >= 5 && nRatio > 0.85) insights.push('Tu armario es casi todo neutro: un acento de color le daría vida a tus looks.');
   if(never.length && never.length / items.length > 0.4 && items.length >= 5) insights.push(`El ${Math.round(never.length / items.length * 100)}% de tu ropa no tiene usos registrados: fija esas prendas en el generador para darles salida.`);
   if(pal && inPal !== null && inPal < 40) insights.push(`Solo el ${inPal}% de lo que usas cerca de la cara es de tu paleta ${pal.name}.`);
+
+  const gapHtml = items.length < 4
+    ? `<div class="empty small">Agrega al menos 4 prendas para analizar qué básicos o capas te faltan según tu estilo.</div>`
+    : gaps.length
+      ? `<div class="gap-list">${gaps.map(g => {
+          const sh = typeInfo(g).shape;
+          const impactTxt = g.ev.newOutfits > 0
+            ? `+${g.ev.newOutfits} ${g.ev.newOutfits === 1 ? 'outfit' : 'outfits'}`
+            : `cierra tu armario`;
+          return `
+            <div class="gap-card">
+              <div class="gap-top">
+                <div class="gap-sil">${shapeSvg(sh, g.hex)}</div>
+                <div class="gap-body">
+                  <div class="gap-title-row">
+                    <div class="gap-title">${esc(g.name)}</div>
+                    <span class="gap-impact">${impactTxt}</span>
+                  </div>
+                  <div class="gap-reason">${esc(g.reason)}</div>
+                  ${g.topMatches.length ? `<div class="gap-matches"><b>Combina con:</b> ${g.topMatches.map(m => `<span>${esc(m.name)}</span>`).join(' · ')}</div>` : ''}
+                </div>
+              </div>
+              <div class="gap-acts">
+                <button type="button" class="ghost" data-action="gap-wish" data-id="${g.id}">♡ Deseos</button>
+                <button type="button" class="ghost" data-action="pin-search" data-q="${esc(g.pin)}">Ideas ↗</button>
+                <button type="button" class="ghost gap-x" data-action="gap-dismiss" data-id="${g.id}" title="No me interesa" aria-label="Descartar sugerencia">×</button>
+              </div>
+            </div>`;
+        }).join('')}</div>`
+      : `<div class="empty small">Tu armario está súper cubierto con tus básicos actuales.${dismissedCount ? ' Puedes restaurar las sugerencias descartadas arriba.' : ''}</div>`;
+
+  const wishHtml = wishlist.length ? `
+    <div class="stats-block">
+      <p class="section-label">Lista de deseos (${wishlist.length})</p>
+      <div class="wish-list">${wishlist.map(w => {
+        const ev = evaluateCandidateGarment(w, items);
+        const sh = typeInfo(w).shape;
+        const metaTxt = ev.isDuplicate
+          ? 'Ya tienes algo parecido'
+          : `+${ev.newOutfits} ${ev.newOutfits === 1 ? 'outfit' : 'outfits'} · ${ev.matchCount} compatibles`;
+        return `
+          <div class="wish-row">
+            <div class="wish-sil">${shapeSvg(sh, w.hex)}</div>
+            <div class="wish-info">
+              <div class="wish-name">${esc(w.name)}</div>
+              <div class="wish-meta">${esc(metaTxt)}</div>
+            </div>
+            <div class="wish-acts">
+              <button type="button" class="ghost" data-action="wish-buy" data-id="${w.id}" title="Ya la tengo: pasar al armario">+ Ya la tengo</button>
+              <button type="button" class="ghost" data-action="pin-search" data-q="${esc(w.pin || w.name + ' outfit')}" title="Ver ideas en Pinterest" aria-label="Ver ideas">↗</button>
+              <button type="button" class="ghost" data-action="wish-remove" data-id="${w.id}" title="Quitar de deseos" aria-label="Quitar">×</button>
+            </div>
+          </div>`;
+      }).join('')}</div>
+    </div>` : '';
 
   box.innerHTML = `
     <div class="stat-cards">
@@ -3810,6 +4526,24 @@ function renderStats(){
       <div class="stat-card"><div class="num">${pctUsed}%</div><div class="lbl">de tu ropa usada</div></div>
       <div class="stat-card"><div class="num">${state.history.length}</div><div class="lbl">outfits registrados</div></div>
     </div>
+
+    <button type="button" class="sim-cta" data-action="open-simulator">
+      <div style="min-width:0">
+        <div class="sc-title">¿Vale la pena comprarlo?</div>
+        <div class="sc-sub">Simula una prenda antes de comprar y ve con qué combina</div>
+      </div>
+      <span class="sc-pill">Probar</span>
+    </button>
+
+    <div class="stats-block">
+      <div class="gap-head">
+        <p class="section-label">Radar: qué te podría faltar</p>
+        ${dismissedCount ? `<button type="button" class="link-btn" data-action="gap-restore">Restaurar (${dismissedCount})</button>` : ''}
+      </div>
+      ${gapHtml}
+    </div>
+
+    ${wishHtml}
 
     <div class="stats-block">
       <p class="section-label">La paleta de tu armario</p>
@@ -4365,6 +5099,96 @@ const actions = {
   },
   'trip-uncheck': () => { ui.trip.packed.clear(); openTripPlanner(); },
 
+  // Radar de prendas que faltan + Lista de deseos + Simulador de compra
+  'open-simulator': () => openBuySimulator(),
+  'sim-color': d => {
+    if(!d.hex) return;
+    ui.sim.hex = d.hex.toUpperCase();
+    const lbl = $('#simColorName'); if(lbl) lbl.textContent = colorName(ui.sim.hex);
+    const colEl = $('#simCustomColor'); if(colEl) colEl.value = ui.sim.hex;
+    $$('#simSwatches .sw').forEach(b => b.classList.toggle('selected', b.dataset.hex === ui.sim.hex));
+    renderSimResult();
+  },
+  'sim-wish': () => {
+    const parsed = parseCatVal(ui.sim.catVal);
+    const cname = colorName(ui.sim.hex);
+    const tLabel = typeInfo(parsed).label;
+    addToWishlist({
+      name: `${tLabel} ${cname.toLowerCase()}`,
+      category: parsed.category,
+      subtype: parsed.subtype,
+      hex: ui.sim.hex,
+      colorName: cname,
+      season: ui.sim.season || 'todo',
+      style: ui.sim.style || '',
+    });
+  },
+  'sim-buy': () => {
+    const parsed = parseCatVal(ui.sim.catVal);
+    const cname = colorName(ui.sim.hex);
+    const tLabel = typeInfo(parsed).label;
+    prefillAddFromSpec({
+      name: `${tLabel} ${cname.toLowerCase()}`,
+      category: parsed.category,
+      subtype: parsed.subtype,
+      hex: ui.sim.hex,
+      season: ui.sim.season || 'todo',
+      style: ui.sim.style || '',
+    });
+  },
+  'gap-wish': d => {
+    const g = ui.gapCache.find(x => x.id === d.id);
+    if(!g) return;
+    addToWishlist({
+      gapId: g.id,
+      name: g.name,
+      category: g.category,
+      subtype: g.subtype,
+      hex: g.hex,
+      season: g.season,
+      pin: g.pin,
+    });
+  },
+  'gap-dismiss': d => {
+    const id = d.id;
+    if(!id) return;
+    const list = getDismissedGaps();
+    if(!list.includes(id)){
+      list.push(id);
+      persist('profile');
+      renderStats();
+      toast('Sugerencia descartada', 'Deshacer', () => {
+        const cur = getDismissedGaps();
+        const idx = cur.indexOf(id);
+        if(idx >= 0){ cur.splice(idx, 1); persist('profile'); renderStats(); }
+      });
+    }
+  },
+  'gap-restore': () => {
+    state.profile.dismissedGaps = [];
+    persist('profile');
+    renderStats();
+    toast('Sugerencias restauradas ✓');
+  },
+  'wish-buy': d => {
+    const w = getWishlist().find(x => x.id === d.id);
+    if(!w) return;
+    prefillAddFromSpec(w, w.id);
+  },
+  'wish-remove': d => {
+    const wl = getWishlist();
+    const idx = wl.findIndex(x => x.id === d.id);
+    if(idx < 0) return;
+    const [removed] = wl.splice(idx, 1);
+    persist('profile');
+    renderStats();
+    toast(`"${removed.name}" quitada de deseos`, 'Deshacer', () => {
+      getWishlist().splice(idx, 0, removed);
+      persist('profile');
+      renderStats();
+    });
+  },
+
   city: () => openCity(),
   'city-pick': async d => {
     const loc = QUICK_CITIES[+d.idx];
@@ -4584,7 +5408,7 @@ function resetAppState(){
   ui.filter = 'all'; ui.search = ''; ui.sort = 'recent'; ui.showLaundryOnly = false;
   ui.harmony = 'auto'; ui.style = 'auto';
   ui.locked.clear(); ui.current = null; ui.outfits = []; ui.outfitError = null;
-  ui.inspoId = null; ui.weather = null; ui.weatherStatus = 'idle'; ui.editingId = null;
+  ui.inspoId = null; ui.weather = null; ui.weatherStatus = 'idle'; ui.editingId = null; ui.buyingWishId = null; ui.gapCache = [];
   ui.builder = { selected:new Set(), cat:'all', q:'', name:'' };
   ui.trip = { dest:null, days:4, occasions:new Set(['casual']), forecast:null, loading:false, itemIds:[], packed:new Set(), seed:0 };
   const s = $('#searchInput'); if(s) s.value = '';
@@ -4763,7 +5587,7 @@ async function loadFromLocalStore(runLegacyMigration = false){
   state.inspos = Array.isArray(inspos) ? inspos : [];
   state.looks = Array.isArray(looks) ? looks : [];
   state.history = Array.isArray(history) ? history : [];
-  state.profile = Object.assign({ palette:null, location:null, prefs:{ ...DEFAULT_PREFS } }, profile || {});
+  state.profile = Object.assign({ palette:null, location:null, prefs:{ ...DEFAULT_PREFS }, wishlist:[], dismissedGaps:[] }, profile || {});
   if(runLegacyMigration && !Array.isArray(items)) await migrateV1();
 }
 
