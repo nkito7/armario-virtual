@@ -725,6 +725,7 @@
   .pin-pal{display:flex; height:9px;}
   .pin-pal span{flex:1;}
   .pin-name{font-family:var(--font-display); font-weight:600; font-size:13px; padding:8px 10px 10px; line-height:1.25;}
+  .pin-tags{font-family:'IBM Plex Mono',monospace; font-size:9px; color:var(--ink-soft); padding:0 10px 9px; margin-top:-6px; line-height:1.35; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
 
   /* --- Sheet --- */
   .sheet-backdrop{position:absolute; inset:0; background:var(--backdrop); opacity:0; pointer-events:none; transition:opacity .25s ease; z-index:40;}
@@ -766,8 +767,17 @@
   .mini .img{border-radius:8px;}
   .mini .img svg.silhouette{width:66%; height:66%;}
   .mname{font-family:'IBM Plex Mono',monospace; font-size:9px; margin-top:5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--ink-soft);}
-  .pal-edit{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+  .pal-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:16px;}
+  .pal-head .section-label{margin:0;}
+  .pal-edit{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:8px;}
   .pal-names{margin-top:8px;}
+  .inspo-zones{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;}
+  .inspo-zone{
+    display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:var(--r-pill);
+    background:var(--paper-raised); border:1px solid var(--line); font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink-soft);
+  }
+  .inspo-tag-grid{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
+  .inspo-tag-grid .chip.sm{padding:6px 10px; font-size:11px;}
   .miss-row{display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); font-size:13.5px;}
   .miss-row span{flex:1;}
   .season-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;}
@@ -1985,7 +1995,7 @@ const DISPLAY_CATEGORIES = [
   { id:'longsleeve',    filter:'g:longsleeve',    label:'Poleras manga larga', short:'Manga larga',    subs:['camiseta_ml', 'manga_larga_especial', 'camisa'], opts:[['top:camiseta_ml','Polera manga larga'],['top:manga_larga_especial','Manga larga especial (malla, asimétrica…)'],['top:camisa','Camisa']] },
   { id:'hoodies',       filter:'g:hoodies',       label:'Polerones',           short:'Polerones',      subs:['poleron_delgado', 'poleron', 'poleron_cierre', 'polar'], opts:[['midlayer:poleron_delgado','Polerón delgado (sirve bajo chaqueta)'],['midlayer:poleron','Polerón grueso / Hoodie'],['midlayer:poleron_cierre','Polerón con cierre (Zip-up)'],['midlayer:polar','Polar / Fleece']] },
   { id:'knits',         filter:'g:knits',         label:'Cárdigans y suéters', short:'Cárdigans',      subs:['cardigan', 'sueter', 'chaleco_sin_mangas'], opts:[['midlayer:cardigan','Cárdigan'],['midlayer:sueter','Suéter / Chaleco tejido'],['midlayer:chaleco_sin_mangas','Chaleco sin mangas']] },
-  { id:'pants',         filter:'g:pants',         label:'Jeans y pantalones',  short:'Pantalones',     subs:['jeans', 'jeans_flare', 'cargo', 'pantalon', 'pantalon_vestir', 'buzo', 'calza'], opts:[['bottom:jeans','Jeans'],['bottom:jeans_flare','Jeans flare / Acampanados'],['bottom:cargo','Pantalón cargo / Baggy'],['bottom:pantalon','Pantalón'],['bottom:pantalon_vestir','Pantalón de vestir / Palazzo'],['bottom:buzo','Pantalón de buzo / Jogger'],['bottom:calza','Calzas / Leggings']] },
+  { id:'pants',         filter:'g:pants',         label:'Jeans y pantalones',  short:'Pantalones',     subs:['jeans_baggy', 'jeans_flare', 'jeans', 'cargo', 'pantalon', 'pantalon_vestir', 'buzo', 'calza'], opts:[['bottom:jeans_baggy','Baggy jeans'],['bottom:jeans_flare','Flare jeans'],['bottom:jeans','Jeans rectos / clásicos'],['bottom:cargo','Pantalón cargo'],['bottom:pantalon','Pantalón'],['bottom:pantalon_vestir','Pantalón de vestir / Palazzo'],['bottom:buzo','Pantalón de buzo / Jogger'],['bottom:calza','Calzas / Leggings']] },
   { id:'shorts_skirts', filter:'g:shorts_skirts', label:'Shorts y faldas',     short:'Shorts/Faldas',  subs:['short', 'falda', 'minifalda'], opts:[['bottom:short','Short / Bermuda'],['bottom:falda','Falda'],['bottom:minifalda','Minifalda']] },
   { id:'onepiece',      filter:'onepiece',        label:'Vestidos y enteritos',short:'Vestidos',       subs:['vestido', 'vestido_largo', 'enterito', 'jardinera'], opts:[['onepiece:vestido','Vestido'],['onepiece:vestido_largo','Vestido largo'],['onepiece:enterito','Enterito / Jumpsuit'],['onepiece:jardinera','Jardinera / Overol']] },
   { id:'outerwear',     filter:'outerwear',       label:'Abrigos y chaquetas', short:'Abrigos',        subs:['chaqueta', 'chaqueta_mezclilla', 'chaqueta_cuero', 'blazer', 'parka', 'abrigo', 'trench', 'cortaviento'], opts:[['outerwear:chaqueta','Chaqueta'],['outerwear:chaqueta_mezclilla','Chaqueta de mezclilla'],['outerwear:chaqueta_cuero','Chaqueta de cuero / Biker'],['outerwear:blazer','Blazer'],['outerwear:parka','Parka / Plumón'],['outerwear:abrigo','Abrigo / Tapado'],['outerwear:trench','Trench / Gabardina'],['outerwear:cortaviento','Cortaviento']] },
@@ -2034,8 +2044,9 @@ const GARMENT_TYPES = {
   sueter:               { cat:'midlayer', label:'Suéter', short:'Suéter', shape:'longsleeve', f:3.2, g:'knit', st:['oldmoney','coquette','smart','minimal','casual','boho'] },
   chaleco_sin_mangas:   { cat:'midlayer', label:'Chaleco', short:'Chaleco', shape:'vest', f:2.7, g:'vest', st:['oldmoney','coquette','casual','smart','streetwear'] },
   // Jeans y pantalones
-  jeans:                { cat:'bottom', label:'Jeans', short:'Jeans', shape:'bottom', f:2.2, g:'denim', st:['casual','streetwear','y2k','smart','minimal','coquette'] },
-  jeans_flare:          { cat:'bottom', label:'Jeans flare', short:'Flare', shape:'bottom', f:2.5, g:'denim_flare', st:['y2k','coquette','boho','casual','smart'] },
+  jeans_baggy:          { cat:'bottom', label:'Baggy jeans', short:'Baggy jeans', shape:'bottom', f:1.9, g:'denim_baggy', st:['streetwear','y2k','casual'] },
+  jeans_flare:          { cat:'bottom', label:'Flare jeans', short:'Flare jeans', shape:'bottom', f:2.5, g:'denim_flare', st:['y2k','coquette','boho','casual','smart'] },
+  jeans:                { cat:'bottom', label:'Jeans rectos', short:'Jeans', shape:'bottom', f:2.2, g:'denim', st:['casual','streetwear','y2k','smart','minimal','coquette'] },
   cargo:                { cat:'bottom', label:'Pantalón cargo', short:'Cargo', shape:'bottom', f:1.8, g:'cargo', st:['streetwear','y2k','casual'] },
   pantalon:             { cat:'bottom', label:'Pantalón', short:'Pantalón', shape:'bottom', f:3.1, g:'smart', st:['smart','minimal','oldmoney','casual','boho'] },
   pantalon_vestir:      { cat:'bottom', label:'Pantalón de vestir', short:'De vestir', shape:'bottom', f:4.3, g:'tailored', st:['elegante','oldmoney','smart','minimal'] },
@@ -2986,11 +2997,82 @@ function personalScore(items){
   if(!personalPalette() || !face.length) return null;
   return avg(face.map(itemPersonalScore));
 }
-function inspoScore(hexes, palette){
-  if(!palette || !palette.length || !hexes.length) return null;
-  const sims = hexes.map(h => clamp01(1 - minDE(h, palette) / 40));
-  const cover = palette.slice(0, 3).map(p => clamp01(1 - minDE(p, hexes) / 40));
-  return 0.6 * avg(sims) + 0.4 * avg(cover);
+const INSPO_GARMENT_FAMILIES = {
+  polera:               ['polera', 'polera_oversize'],
+  polera_especial:      ['polera_especial', 'blusa', 'manga_larga_especial'],
+  top_sin_mangas:       ['top_sin_mangas', 'body'],
+  camiseta_ml:          ['camiseta_ml', 'manga_larga_especial'],
+  camisa:               ['camisa', 'blusa'],
+  poleron:              ['poleron', 'poleron_delgado', 'poleron_cierre', 'polar'],
+  cardigan:             ['cardigan'],
+  sueter:               ['sueter', 'chaleco_sin_mangas'],
+  chaqueta:             ['chaqueta', 'chaqueta_mezclilla', 'chaqueta_cuero', 'cortaviento', 'parka'],
+  blazer:               ['blazer'],
+  abrigo:               ['abrigo', 'trench', 'parka'],
+  vestido:              ['vestido', 'vestido_largo', 'enterito'],
+  jeans_baggy:          ['jeans_baggy'],
+  jeans_flare:          ['jeans_flare'],
+  jeans:                ['jeans', 'jeans_baggy', 'jeans_flare'],
+  cargo:                ['cargo'],
+  pantalon:             ['pantalon', 'pantalon_vestir'],
+  short:                ['short'],
+  falda:                ['falda', 'minifalda'],
+  minifalda:            ['minifalda', 'falda'],
+  zapatillas:           ['zapatillas'],
+  botas_largas:         ['botas_largas'],
+  botas:                ['botas', 'bototos'],
+  balerinas:            ['balerinas'],
+  sandalias:            ['sandalias'],
+};
+function garmentMatchesTag(item, tag){
+  if(!item || !tag) return 0;
+  const sub = item.subtype || DEFAULT_SUBTYPE[item.category];
+  if(sub === tag) return 1;
+  const fam = INSPO_GARMENT_FAMILIES[tag];
+  if(fam && fam.includes(sub)){
+    if(tag === 'jeans') return 0.74;
+    if(tag === 'minifalda' && sub === 'falda') return 0.68;
+    return 0.86;
+  }
+  if((tag === 'jeans_baggy' || tag === 'jeans_flare') && sub === 'jeans') return 0.42;
+  return 0;
+}
+function inspoScore(itemsOrHexes, inspoOrPalette){
+  if(!inspoOrPalette) return null;
+  const isObj = !Array.isArray(inspoOrPalette);
+  const palette = isObj ? (inspoOrPalette.palette || []) : inspoOrPalette;
+  const items = Array.isArray(itemsOrHexes) && itemsOrHexes.length && typeof itemsOrHexes[0] === 'object' ? itemsOrHexes : null;
+  const hexes = items ? items.map(i => i.hex).filter(Boolean) : (itemsOrHexes || []);
+  const garments = (isObj && Array.isArray(inspoOrPalette.garments)) ? inspoOrPalette.garments : [];
+  if(!palette.length && !garments.length) return null;
+  if(!hexes.length && !items) return null;
+
+  let colorScore = null;
+  if(palette.length && hexes.length){
+    const sims = hexes.map(h => clamp01(1 - minDE(h, palette) / 40));
+    const cover = palette.slice(0, 3).map(p => clamp01(1 - minDE(p, hexes) / 40));
+    colorScore = 0.6 * avg(sims) + 0.4 * avg(cover);
+    // Si la inspo tiene color separado para parte de arriba y parte de abajo, premia coincidencia por zona
+    if(items && isObj && (inspoOrPalette.topHex || inspoOrPalette.bottomHex)){
+      const zoneParts = [];
+      if(inspoOrPalette.topHex){
+        const uppers = items.filter(i => ['top', 'midlayer', 'outerwear', 'onepiece'].includes(i.category)).map(i => i.hex).filter(Boolean);
+        if(uppers.length) zoneParts.push(clamp01(1 - minDE(inspoOrPalette.topHex, uppers) / 38));
+      }
+      if(inspoOrPalette.bottomHex){
+        const lowers = items.filter(i => ['bottom', 'onepiece'].includes(i.category)).map(i => i.hex).filter(Boolean);
+        if(lowers.length) zoneParts.push(clamp01(1 - minDE(inspoOrPalette.bottomHex, lowers) / 38));
+      }
+      if(zoneParts.length) colorScore = 0.55 * colorScore + 0.45 * avg(zoneParts);
+    }
+  }
+
+  if(items && garments.length){
+    const tagScores = garments.map(tag => Math.max(0, ...items.map(it => garmentMatchesTag(it, tag))));
+    const gScore = avg(tagScores);
+    return colorScore !== null ? (0.46 * colorScore + 0.54 * gScore) : gScore;
+  }
+  return colorScore;
 }
 
 /* =========================================================
@@ -3060,6 +3142,21 @@ function kmeans(points, k, weights = null, iters = 10){
 }
 function dedupeHexes(hexes, thr){ const out = []; for(const h of hexes){ if(!out.some(o => dE(o, h) < thr)) out.push(h); } return out; }
 
+/** Detector de tonos de piel humana (YCbCr + RGB) para no confundir cara/brazos/piernas con ropa */
+function isSkinTone(r, g, b){
+  const max = Math.max(r, g, b), min = Math.min(r, g, b);
+  if(max < 75 || (max > 242 && min > 218)) return false;
+  if(!(r > g && g > b)) return false;
+  if(r - b < 18 || r - g < 12) return false;
+  const cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
+  const cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
+  return cb >= 78 && cb <= 125 && cr >= 142 && cr <= 173;
+}
+function isLikelyOutdoorFoliage(r, g, b){
+  // Pasto/hojas típicas al aire libre (verde amarillento natural cuando también aparece en el fondo/borde)
+  return g > r + 10 && g > b + 16 && r > 45 && g < 210;
+}
+
 /** Color de una prenda: prioriza el centro de la foto y descarta el fondo */
 function extractGarmentColors(img){
   const { w, h, data } = samplePixels(img, 90);
@@ -3077,30 +3174,107 @@ function extractGarmentColors(img){
   const rest = clusters.filter(c => !main.includes(c));
   return dedupeHexes([...main, ...rest].map(c => c.hex), 10).slice(0, 4);
 }
-/** Paleta de una inspo: el centro pesa más que los bordes (suele ser fondo) */
-function extractPalette(img, n = 5){
-  const { w, h, data } = samplePixels(img, 90);
-  const pts = [], wts = [];
+/** Analiza una foto de inspo: aísla el corredor central del outfit, descarta fondo/pasto/pared/piel y separa color de arriba y abajo */
+function extractInspoVisualsFromPixels(w, h, data, n = 5){
+  const border = [];
+  let borderFoliage = 0, borderTotal = 0;
   for(let y = 0; y < h; y++) for(let x = 0; x < w; x++){
     const i = (y * w + x) * 4;
     if(data[i + 3] < 128) continue;
-    pts.push([data[i], data[i + 1], data[i + 2]]);
-    const cx = Math.abs(x / w - 0.5), cy = Math.abs(y / h - 0.5);
-    wts.push(cx < 0.3 && cy < 0.35 ? 2 : (cx > 0.42 || cy > 0.44 ? 0.5 : 1));
+    const nx = x / w, ny = y / h;
+    if(nx < 0.14 || nx > 0.86 || ny < 0.11 || ny > 0.91){
+      const r = data[i], g = data[i + 1], b = data[i + 2];
+      border.push([r, g, b]);
+      borderTotal++;
+      if(isLikelyOutdoorFoliage(r, g, b)) borderFoliage++;
+    }
   }
-  const clusters = kmeans(pts, 8, wts, 12);
+  const bgClusters = border.length ? kmeans(border, 4, null, 10).filter(c => c.share >= 0.13) : [];
+  const bgRgbs = bgClusters.map(c => ({ rgb:hexToRgb(c.hex), hex:c.hex, share:c.share }));
+  const hasFoliageBg = borderTotal > 0 && (borderFoliage / borderTotal) >= 0.08;
+  const isBgPixel = p => {
+    for(const bg of bgRgbs){
+      const thr = bg.share >= 0.28 ? 1150 : 760; // ~dE 13-16 en RGB^2 rápido
+      if(dist2(p, bg.rgb) < thr) return true;
+    }
+    return false;
+  };
+
+  const fgPts = [], fgWts = [], rawPts = [], rawWts = [];
+  const topPts = [], topWts = [], botPts = [], botWts = [];
+
+  for(let y = 0; y < h; y++) for(let x = 0; x < w; x++){
+    const i = (y * w + x) * 4;
+    if(data[i + 3] < 128) continue;
+    const nx = x / w, ny = y / h;
+    // Corredor del outfit (omite cabeza/cielo arriba, suelo abajo y fondo lateral)
+    if(nx < 0.22 || nx > 0.78 || ny < 0.15 || ny > 0.88) continue;
+    const r = data[i], g = data[i + 1], b = data[i + 2];
+    const p = [r, g, b];
+    const cx = Math.abs(nx - 0.50);
+    const centerWt = Math.max(0.35, 2.4 - cx * 5.2);
+    rawPts.push(p); rawWts.push(centerWt);
+
+    if(isBgPixel(p)) continue;
+    if(hasFoliageBg && isLikelyOutdoorFoliage(r, g, b)) continue;
+    const skin = isSkinTone(r, g, b);
+    // Piel cerca de cabeza, brazos externos o piernas se descarta; en el torso central se atenúa muchísimo para no perder ropa camel real
+    if(skin && (ny < 0.26 || cx > 0.16 || ny > 0.74)) continue;
+    const wt = skin ? centerWt * 0.08 : centerWt;
+    fgPts.push(p); fgWts.push(wt);
+
+    if(nx >= 0.27 && nx <= 0.73){
+      if(ny >= 0.19 && ny <= 0.49){ topPts.push(p); topWts.push(wt); }
+      else if(ny >= 0.51 && ny <= 0.83){ botPts.push(p); botWts.push(wt); }
+    }
+  }
+
+  const usePts = fgPts.length >= Math.max(24, rawPts.length * 0.12) ? fgPts : rawPts;
+  const useWts = fgPts.length >= Math.max(24, rawPts.length * 0.12) ? fgWts : rawWts;
+
+  const pickZone = (pts, wts) => {
+    if(pts.length < 10) return null;
+    const cs = kmeans(pts, 3, wts, 10);
+    const nonSkin = cs.find(c => {
+      const [r, g, b] = hexToRgb(c.hex);
+      return c.share >= 0.18 && !isSkinTone(r, g, b);
+    });
+    return (nonSkin || cs[0] || {}).hex || null;
+  };
+  const topHex = pickZone(topPts, topWts);
+  const bottomHex = pickZone(botPts, botWts);
+
+  const clusters = kmeans(usePts, 7, useWts, 12);
   const merged = [];
   clusters.forEach(c => {
-    const m = merged.find(x => dE(x.hex, c.hex) < 12);
+    const m = merged.find(x => dE(x.hex, c.hex) < 13);
     if(m) m.share += c.share; else merged.push({ ...c });
   });
-  // Si el borde es casi todo de un color (fondo/pared), ese color va al final de la paleta
-  const border = pts.filter((_, i) => wts[i] === 0.5);
-  const bg = border.length ? kmeans(border, 2)[0] : null;
-  const isBg = c => bg && bg.share > 0.6 && dE(c.hex, bg.hex) < 12;
-  return merged.filter(c => c.share > 0.03)
-    .sort((a, b) => (isBg(a) - isBg(b)) || (b.share - a.share))
-    .slice(0, n).map(c => c.hex);
+  const bgFiltered = merged
+    .filter(c => c.share > 0.05)
+    .map(c => {
+      const [r, g, b] = hexToRgb(c.hex);
+      const skinPen = isSkinTone(r, g, b) && c.share < 0.45 ? 1 : 0;
+      const bgPen = bgClusters.some(bg => bg.share >= 0.25 && dE(bg.hex, c.hex) < 13) ? 1 : 0;
+      const folPen = hasFoliageBg && isLikelyOutdoorFoliage(r, g, b) ? 1 : 0;
+      return { ...c, pen: skinPen + bgPen + folPen };
+    })
+    .sort((a, b) => (a.pen - b.pen) || (b.share - a.share));
+
+  const clean = bgFiltered.filter(c => c.pen === 0);
+  const ordered = clean.length >= 2 ? clean : bgFiltered;
+  const seed = [];
+  if(topHex && !bgClusters.some(bg => bg.share >= 0.30 && dE(bg.hex, topHex) < 12)) seed.push(topHex);
+  if(bottomHex && !bgClusters.some(bg => bg.share >= 0.30 && dE(bg.hex, bottomHex) < 12)) seed.push(bottomHex);
+  const palette = dedupeHexes([...seed, ...ordered.map(c => c.hex)], 13).slice(0, n);
+  return { palette: palette.length ? palette : ['#1C1C1C', '#F5F5F2'], topHex, bottomHex };
+}
+function extractInspoVisuals(img, n = 5){
+  const { w, h, data } = samplePixels(img, 96);
+  return extractInspoVisualsFromPixels(w, h, data, n);
+}
+function extractPalette(img, n = 5){
+  return extractInspoVisuals(img, n).palette;
 }
 
 /* =========================================================
@@ -3289,13 +3463,23 @@ function itemStyleProfile(item){
   const isPatterned = Boolean(item.patterned) || isPatternKeyword || isGraphicKeyword;
   const isStatement = Boolean(item.patterned) || ['polera_especial', 'manga_larga_especial'].includes(sub) || isMisfiledTopInMid || isPatternKeyword || isGraphicTee;
 
-  const isCargo = sub === 'cargo' || (item.category === 'bottom' && /\b(cargo|baggy|parachute|carpenter|bolsillo)\b/.test(text));
+  const isBaggy = sub === 'jeans_baggy' || (item.category === 'bottom' && /\b(baggy|wide leg|wide|holgad|ancho)\b/.test(text));
+  const isCargo = sub === 'cargo' || (item.category === 'bottom' && sub !== 'jeans_baggy' && /\b(cargo|parachute|carpenter|bolsillo)\b/.test(text));
   const isFlare = sub === 'jeans_flare' || (item.category === 'bottom' && /\b(flare|acampanad|pata elefante|bootcut)\b/.test(text));
   const isTallBoot = sub === 'botas_largas' || (item.category === 'shoes' && /\b(bota larga|botas largas|bucanera|caña alta|cana alta|rodilla|over the knee)\b/.test(text));
   const isCoquette = item.style === 'coquette' || ['polera_especial', 'balerinas'].includes(sub) || /\b(coquette|encaje|lazo|mono|moño|lunares|babydoll|mary jane|balerina|perlas|volante|tul)\b/.test(text);
-  const isY2k = item.style === 'y2k' || ['jeans_flare', 'manga_larga_especial', 'minifalda'].includes(sub) || /\b(y2k|flare|malla|asimetric|2000|nirvana|vintage|plataforma)\b/.test(text);
+  const isY2k = item.style === 'y2k' || ['jeans_flare', 'jeans_baggy', 'manga_larga_especial', 'minifalda'].includes(sub) || /\b(y2k|flare|baggy|malla|asimetric|2000|nirvana|vintage|plataforma)\b/.test(text);
 
   // Ajustes inteligentes según características detectadas en el nombre/subtipo
+  if(isBaggy && !isCargo){
+    g = 'denim_baggy';
+    f = Math.min(f, 2.0);
+    weights.streetwear = Math.max(weights.streetwear || 0, 0.98);
+    weights.y2k = Math.max(weights.y2k || 0, 0.95);
+    weights.casual = Math.max(weights.casual || 0, 0.92);
+    weights.oldmoney = Math.min(weights.oldmoney || 0, 0.25);
+    weights.elegante = Math.min(weights.elegante || 0, 0.25);
+  }
   if(isCargo){
     g = 'cargo';
     f = 1.8;
@@ -3374,7 +3558,7 @@ function itemStyleProfile(item){
     isSportBrand = true;
     weights.deportivo = Math.max(weights.deportivo || 0, 1.0);
     weights.streetwear = Math.max(weights.streetwear || 0, 0.88);
-    if(item.category === 'bottom' && sub !== 'jeans' && sub !== 'jeans_flare' && sub !== 'pantalon_vestir') g = 'athletic';
+    if(item.category === 'bottom' && sub !== 'jeans' && sub !== 'jeans_baggy' && sub !== 'jeans_flare' && sub !== 'pantalon_vestir') g = 'athletic';
     if(item.category !== 'shoes') f = Math.min(f, 1.6);
   }
   if(/\b(oversize|baggy|cargo|skate|urban|city|graphic|estampad|hoodie|street|bomber|varsity|vintage|wide|2006|y2k|zip)\b/.test(text)){
@@ -3429,7 +3613,7 @@ function itemStyleProfile(item){
   return {
     f, g, weights, primary, subtype:sub, category:item.category, isSportBrand, item,
     isClassicTee, isGraphicTee, isSpecialTop, isMisfiledTopInMid, isCardigan,
-    isThinMid, isThickMid, isCargo, isFlare, isTallBoot, isCoquette, isY2k,
+    isThinMid, isThickMid, isBaggy, isCargo, isFlare, isTallBoot, isCoquette, isY2k,
     isSleeveless, isLongSleeve, isPatterned, isStatement,
   };
 }
@@ -3447,8 +3631,8 @@ function analyzeStyle(items, ctx = {}){
     const affs = evalProfs.map(p => Math.min(1, p.weights[s] || 0));
     styleScores[s] = 0.55 * avg(affs) + 0.45 * Math.min(...affs);
   }
-  // Old money estricto: jamás etiquetar como "Old money" si hay cargo, polera gráfica, polerón, malla/Y2K o buzo
-  if(evalProfs.some(p => p.isCargo || p.isGraphicTee || p.isThickMid || p.subtype === 'manga_larga_especial' || p.subtype === 'buzo' || p.subtype === 'calza')){
+  // Old money estricto: jamás etiquetar como "Old money" si hay cargo, baggy jeans, polera gráfica, polerón, malla/Y2K o buzo
+  if(evalProfs.some(p => p.isCargo || p.isBaggy || p.isGraphicTee || p.isThickMid || p.subtype === 'manga_larga_especial' || p.subtype === 'buzo' || p.subtype === 'calza')){
     styleScores.oldmoney = Math.min(styleScores.oldmoney || 0, 0.25);
   }
 
@@ -3489,8 +3673,8 @@ function analyzeStyle(items, ctx = {}){
 
   const athBottom = profs.find(p => p.category === 'bottom' && (p.g === 'athletic' || p.subtype === 'buzo' || p.subtype === 'calza'));
   const denimOuter = findSub('chaqueta_mezclilla');
-  const denimBottom = profs.find(p => ['jeans', 'jeans_flare'].includes(p.subtype));
-  const longPants = profs.find(p => p.category === 'bottom' && ['jeans', 'jeans_flare', 'cargo', 'pantalon', 'pantalon_vestir', 'buzo', 'calza'].includes(p.subtype));
+  const denimBottom = profs.find(p => ['jeans', 'jeans_baggy', 'jeans_flare'].includes(p.subtype));
+  const longPants = profs.find(p => p.category === 'bottom' && ['jeans', 'jeans_baggy', 'jeans_flare', 'cargo', 'pantalon', 'pantalon_vestir', 'buzo', 'calza'].includes(p.subtype));
   const tailored = profs.find(p => p.g === 'tailored');
   const formalShoe = profs.find(p => p.g === 'footwear_formal');
   const dressBoot = profs.find(p => p.subtype === 'botas' && p.g !== 'footwear_street' && !p.isTallBoot);
@@ -3519,6 +3703,7 @@ function analyzeStyle(items, ctx = {}){
   const nowT = (ctx && ctx.info && typeof ctx.info.nowTemp === 'number')
     ? ctx.info.nowTemp
     : (ctx.season === 'verano' ? 25 : ctx.season === 'invierno' ? 10 : 17);
+  const inspoTags = (ctx && ctx.inspo && Array.isArray(ctx.inspo.garments)) ? ctx.inspo.garments : [];
 
   let clashPenalty = 0;
 
@@ -3572,23 +3757,23 @@ function analyzeStyle(items, ctx = {}){
     clashes.push('Choque de estética: una prenda coquette/delicada no combina con cargo baggy, buzo, polerón o polera gráfica.');
   }
 
-  // Regla: Choque de clima en outfit completo (shorts/sandalias/tirantes en frío)
+  // Regla: Choque de clima en outfit completo (shorts/sandalias/tirantes en frío, salvo que la inspo elegida pida esa prenda)
   if(ctx.season && ctx.season !== 'cualquiera' && !(ctx.source === 'manual' && ctx.season === 'verano')){
     if(nowT < 20 || ctx.season === 'invierno'){
-      if(shortItem){
+      if(shortItem && !inspoTags.includes('short')){
         clashPenalty += 0.46;
         clashes.push('Hace demasiado frío para salir con short hoy.');
       }
-      if(openShoe){
+      if(openShoe && !inspoTags.includes('sandalias')){
         clashPenalty += 0.44;
         clashes.push('Hace fresco o hay lluvia para usar sandalias hoy.');
       }
-      if(topItem && topItem.isSleeveless && !hasMid && !hasOuter){
+      if(topItem && topItem.isSleeveless && !hasMid && !hasOuter && !inspoTags.includes('top_sin_mangas')){
         clashPenalty += 0.36;
         clashes.push('Hace fresco para polera de tirantes sola: agrega una capa o chaqueta.');
       }
     }
-    if(nowT < 17 && !profs.some(p => p.isLongSleeve) && !hasMid && !hasOuter){
+    if(nowT < 17 && !profs.some(p => p.isLongSleeve) && !hasMid && !hasOuter && !inspoTags.some(t => ['top_sin_mangas','polera','polera_especial'].includes(t))){
       clashPenalty += 0.24;
     }
   }
@@ -3680,14 +3865,15 @@ function scoreOutfit(items, ctx = {}){
   let hScore = harmony.score;
   if(ctx.harmony && ctx.harmony !== 'auto') hScore = harmonyMatchesMode(harmony.key, ctx.harmony) ? Math.min(1, hScore + 0.18) : hScore * 0.45;
   const style = analyzeStyle(items, ctx);
-  const insp = ctx.palette ? inspoScore(hexes, ctx.palette) : null;
+  const insp = ctx.inspo ? inspoScore(items, ctx.inspo) : (ctx.palette ? inspoScore(hexes, ctx.palette) : null);
   const pers = personalScore(items);
   const weather = avg(items.map(i => weatherCompatible(i, ctx)));
   const occ = avg(items.map(i => occasionFit(i, ctx.occasion || 'any')));
   const fresh = avg(items.map(freshness));
 
+  const hasInspoGarments = Boolean(ctx.inspo && Array.isArray(ctx.inspo.garments) && ctx.inspo.garments.length);
   const w = { s:0.38, h:0.32, i:0, p:0, wt:0.14, o:0.08, f:0.08 };
-  if(insp !== null) Object.assign(w, { s:0.30, h:0.20, i:0.28, wt:0.10, o:0.06, f:0.06 });
+  if(insp !== null) Object.assign(w, hasInspoGarments ? { s:0.28, h:0.18, i:0.34, wt:0.08, o:0.06, f:0.06 } : { s:0.30, h:0.20, i:0.28, wt:0.10, o:0.06, f:0.06 });
   if(pers !== null) w.p = 0.08;
   const sum = w.s * style.score + w.h * hScore + w.i * (insp ?? 0) + w.p * (pers ?? 0) + w.wt * weather + w.o * occ + w.f * fresh;
   let base = sum / (w.s + w.h + w.i + w.p + w.wt + w.o + w.f);
@@ -3713,13 +3899,15 @@ function scoreOutfit(items, ctx = {}){
   return { items, harmony, style, insp, pers, weather, fresh, base, blockedRule, total:base + favBoost + hashStr(key + ui.seed) * 0.025, key };
 }
 function usablePool(ctx){
-  const strict = state.items.filter(i => ui.locked.has(i.id) || (!i.inLaundry && weatherCompatible(i, ctx) > 0 && occasionFit(i, ctx.occasion) > 0));
+  const inspoTags = (ctx && ctx.inspo && Array.isArray(ctx.inspo.garments)) ? ctx.inspo.garments : [];
+  const wantedByInspo = it => inspoTags.length > 0 && inspoTags.some(tag => garmentMatchesTag(it, tag) >= 0.65);
+  const strict = state.items.filter(i => ui.locked.has(i.id) || (!i.inLaundry && (weatherCompatible(i, ctx) > 0 || wantedByInspo(i)) && occasionFit(i, ctx.occasion) > 0));
   const hasTopOrMid = strict.some(i => i.category === 'top' || i.category === 'midlayer');
   const hasBottom = strict.some(i => i.category === 'bottom');
   const hasOne = strict.some(i => i.category === 'onepiece');
   if((hasTopOrMid && hasBottom) || hasOne) return strict;
   // Fallback seguro solo si el armario es muy pequeño y no queda ninguna base para el clima actual
-  return state.items.filter(i => ui.locked.has(i.id) || (!i.inLaundry && seasonFit(i, ctx.season) > 0 && occasionFit(i, ctx.occasion) > 0));
+  return state.items.filter(i => ui.locked.has(i.id) || (!i.inLaundry && (seasonFit(i, ctx.season) > 0 || wantedByInspo(i)) && occasionFit(i, ctx.occasion) > 0));
 }
 function canLayerTopWithMid(topItem, midItem){
   const tp = itemStyleProfile(topItem), mp = itemStyleProfile(midItem);
@@ -3744,7 +3932,7 @@ function canPairBaseWithShoe(baseItems, shoeItem){
   if(!shoeItem) return true;
   const sp = itemStyleProfile(shoeItem);
   if(sp.isTallBoot){
-    const hasLongPants = baseItems.some(x => x.category === 'bottom' && ['jeans', 'jeans_flare', 'cargo', 'pantalon', 'pantalon_vestir', 'buzo', 'calza'].includes(x.subtype || DEFAULT_SUBTYPE.bottom));
+    const hasLongPants = baseItems.some(x => x.category === 'bottom' && ['jeans', 'jeans_baggy', 'jeans_flare', 'cargo', 'pantalon', 'pantalon_vestir', 'buzo', 'calza'].includes(x.subtype || DEFAULT_SUBTYPE.bottom));
     if(hasLongPants) return false;
   }
   return true;
@@ -3761,6 +3949,7 @@ function generateOutfits(){
   const lockedMid = lockedBy('midlayer');
   const lockedSep = lockedTop.length > 0 || lockedMid.length > 0 || lockedBy('bottom').length > 0;
   const nowT = (ctx.info && typeof ctx.info.nowTemp === 'number') ? ctx.info.nowTemp : (ctx.season === 'verano' ? 25 : ctx.season === 'invierno' ? 10 : 17);
+  const inspoTags = (ctx.inspo && Array.isArray(ctx.inspo.garments)) ? ctx.inspo.garments : [];
 
   // Combinaciones de torso (capa base, segunda capa / polerones, o ambas en layering válido)
   const tops = pick('top');
@@ -3779,9 +3968,9 @@ function generateOutfits(){
       tops.filter(t => canLayerTopWithMid(t, lockedMid[0])).forEach(t => upperOpts.push([t, lockedMid[0]]));
     } else {
       tops.forEach(t => {
-        // Si hace frío (< 19°), no dejar polera de tirantes sola sin capa si existen capas/abrigos
+        // Si hace frío (< 19°), no dejar polera de tirantes sola sin capa si existen capas/abrigos (salvo que la inspo pida top)
         const tp = itemStyleProfile(t);
-        if(ctx.season !== 'cualquiera' && !(ctx.source === 'manual' && ctx.season === 'verano') && nowT < 19 && tp.isSleeveless && (mids.length || pick('outerwear').length)){
+        if(ctx.season !== 'cualquiera' && !(ctx.source === 'manual' && ctx.season === 'verano') && !inspoTags.includes('top_sin_mangas') && nowT < 19 && tp.isSleeveless && (mids.length || pick('outerwear').length)){
           return;
         }
         upperOpts.push([t]);
@@ -4673,7 +4862,10 @@ function outfitReasons(o, ctx){
   if(ctx.harmony && ctx.harmony !== 'auto' && !harmonyMatchesMode(o.harmony.key, ctx.harmony)) colorTxt += ` No encontré una combinación "${HARMONY_MODES[ctx.harmony].toLowerCase()}" con tu ropa para estos filtros: esta es la más cercana.`;
   r.push(['Color', colorTxt, Boolean(o.harmony.clash)]);
   if(!o.items.some(i => i.category === 'shoes')) r.push(['Calzado', 'Te falta agregar calzado al armario para completar el look.', false]);
-  if(o.insp !== null && ctx.inspo) r.push(['Inspo', `${Math.round(o.insp * 100)}% parecido a la paleta y vibra de "${esc(ctx.inspo.name)}".`, false]);
+  if(o.insp !== null && ctx.inspo){
+    const hasTags = Array.isArray(ctx.inspo.garments) && ctx.inspo.garments.length;
+    r.push(['Inspo', `${Math.round(o.insp * 100)}% parecido a ${hasTags ? 'las prendas y colores' : 'la paleta y vibra'} de "${esc(ctx.inspo.name)}".`, false]);
+  }
   let clima = `Pensado para ${SEASONS[ctx.season].toLowerCase()}`;
   if(ctx.source === 'weather' && ctx.info) clima += ` (${Math.round(ctx.info.eff)}° efectivos hoy)`;
   else if(ctx.source === 'month') clima += ' según la época del año (activa el clima para más precisión)';
@@ -5326,6 +5518,38 @@ function renderAesthetics(){
       <div class="ae-body"><div class="ae-name">${esc(a.name)}</div><div class="ae-desc">${esc(a.desc)}</div></div>
     </div>`).join('');
 }
+const INSPO_GARMENT_CHIPS = [
+  ['polera', 'Polera clásica'],
+  ['polera_especial', 'Polera especial'],
+  ['top_sin_mangas', 'Top / Tirantes'],
+  ['camiseta_ml', 'Manga larga'],
+  ['camisa', 'Camisa'],
+  ['poleron', 'Polerón'],
+  ['cardigan', 'Cárdigan'],
+  ['sueter', 'Suéter'],
+  ['chaqueta', 'Chaqueta'],
+  ['blazer', 'Blazer'],
+  ['abrigo', 'Abrigo'],
+  ['vestido', 'Vestido'],
+  ['jeans_baggy', 'Baggy jeans'],
+  ['jeans_flare', 'Flare jeans'],
+  ['jeans', 'Jeans'],
+  ['cargo', 'Cargo'],
+  ['pantalon', 'Pantalón'],
+  ['short', 'Short'],
+  ['falda', 'Falda'],
+  ['minifalda', 'Minifalda'],
+  ['zapatillas', 'Zapatillas'],
+  ['botas_largas', 'Botas largas'],
+  ['botas', 'Botines'],
+  ['balerinas', 'Balerinas'],
+  ['sandalias', 'Sandalias'],
+];
+const INSPO_STYLE_CHIPS = ['coquette', 'y2k', 'streetwear', 'casual', 'minimal', 'oldmoney', 'boho', 'elegante'];
+function inspoTagLabel(tag){
+  const f = INSPO_GARMENT_CHIPS.find(([k]) => k === tag);
+  return f ? f[1] : ((GARMENT_TYPES[tag] && GARMENT_TYPES[tag].short) || tag);
+}
 function renderInspoBoard(){
   const box = $('#inspoBoard');
   if(!state.inspos.length){
@@ -5334,12 +5558,16 @@ function renderInspoBoard(){
     return;
   }
   box.style.columnCount = '';
-  box.innerHTML = state.inspos.map(i => `
+  box.innerHTML = state.inspos.map(i => {
+    const tags = Array.isArray(i.garments) && i.garments.length ? i.garments.slice(0, 3).map(inspoTagLabel).join(' · ') : '';
+    return `
     <div class="pin" data-action="open-inspo" data-id="${i.id}">
       <img class="ph" src="${i.image}" alt="" loading="lazy" onload="this.classList.add('ok')" onerror="this.classList.add('ok')">
       <div class="pin-pal">${i.palette.map(c => `<span style="background:${c}"></span>`).join('')}</div>
       <div class="pin-name">${esc(i.name)}</div>
-    </div>`).join('');
+      ${tags ? `<div class="pin-tags">${esc(tags)}</div>` : ''}
+    </div>`;
+  }).join('');
   hydratePhotos(box);
 }
 function renderPinSuggestions(){
@@ -5380,34 +5608,104 @@ function pinSearch(q){
   if(!q || !q.trim()) return;
   openExternalUrl('https://www.pinterest.com/search/pins/?q=' + encodeURIComponent(q.trim()));
 }
-function sheinSearch(q){
-  if(!q || !q.trim()) return;
-  const clean = q.trim().replace(/^\s*outfits?\s+/i, '').replace(/\s+outfits?\s*$/i, '').trim() || q.trim();
-  openExternalUrl('https://cl.shein.com/pdsearch/' + encodeURIComponent(clean) + '/');
+function cleanSheinQuery(q){
+  let s = String(q || '').trim();
+  if(!s) return '';
+  // Quita alternativas con "/" (ej: "Pantalón beige / arena" -> "Pantalón beige", "Gorro / jockey negro" -> "Gorro negro")
+  s = s.replace(/\s*\/\s*[^\s]+/g, ' ');
+  s = s.replace(/\([^)]*\)/g, ' ');
+  // Quita acentos para evitar doble-codificación en el router móvil de SHEIN (%C3%B3 -> %2525C3...)
+  s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  // Quita palabras de relleno de búsqueda de inspiración
+  s = s.replace(/\b(outfits?|colorimetria|algo en|prenda|ropa)\b/g, ' ');
+  // Traduce chilenismos a los términos con los que indexa SHEIN Chile
+  s = s
+    .replace(/\bpolera especial\b/g, 'top coquette encaje')
+    .replace(/\bpolera manga larga\b/g, 'camiseta manga larga')
+    .replace(/\bpolera oversize\b/g, 'camiseta oversize')
+    .replace(/\bpoleras?\b/g, 'camiseta')
+    .replace(/\bpolerones?\b/g, 'sudadera')
+    .replace(/\bpoleron\b/g, 'sudadera')
+    .replace(/\bcalzas?\b/g, 'leggings')
+    .replace(/\bbanano\b/g, 'rinonera')
+    .replace(/\bchalas?\b/g, 'sandalias')
+    .replace(/\bjockey\b/g, 'gorra')
+    .replace(/\bbototos?\b/g, 'botas')
+    .replace(/\bbuzo\b/g, 'pantalon jogger')
+    .replace(/\b(basica|basico|clasica|clasico|versatil|urbana|urbano|melange|recto|recta)\b/g, ' ');
+  s = s.replace(/[^a-z0-9\s-]/g, ' ').replace(/\s+/g, ' ').trim();
+  return s || String(q || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
 }
-function suggestInspoName(pal){
-  const names = dedupeHexes(pal, 1).map(colorName).filter((v, i, a) => a.indexOf(v) === i).slice(0, 2);
+function buildSheinSearchUrl(q, isMobileOverride = null){
+  const clean = cleanSheinQuery(q);
+  if(!clean) return '';
+  const enc = encodeURIComponent(clean);
+  const isMobile = isMobileOverride !== null
+    ? Boolean(isMobileOverride)
+    : (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+  if(isMobile){
+    return `https://m.shein.com/cl/pdsearch/${enc}/?ici=s1%60EditSearch%60${enc}%60fb0%60d0%60PageHome&scici=SearchEditSearch1~~${enc}~~~~0`;
+  }
+  return `https://cl.shein.com/pdsearch/${enc}/?ici=s1%60EditSearch%60${enc}%60_fb%60d0`;
+}
+function sheinSearch(q){
+  const url = buildSheinSearchUrl(q);
+  if(!url) return;
+  openExternalUrl(url);
+}
+function suggestInspoName(pal, garments = []){
+  const gNames = (garments || []).slice(0, 2).map(inspoTagLabel);
+  if(gNames.length) return gNames.join(' + ');
+  const names = dedupeHexes(pal || [], 1).map(colorName).filter((v, i, a) => a.indexOf(v) === i).slice(0, 2);
   return names.length ? names.join(' y ') : 'Inspo';
 }
 async function addInspoFromSrc(src, opts = {}){
   const data = await compress(src, 1000, 0.82, !!opts.cross);
   const img = await loadImage(data);
-  const palette = extractPalette(img, 5);
-  const ins = { id:uid(), image:data, palette, name:opts.name || suggestInspoName(palette), link:opts.link || null, createdAt:Date.now() };
+  const vis = extractInspoVisuals(img, 5);
+  const ins = {
+    id:uid(), image:data, palette:vis.palette, topHex:vis.topHex || null, bottomHex:vis.bottomHex || null,
+    garments:opts.garments || [], styles:opts.styles || [],
+    name:opts.name || suggestInspoName(vis.palette), link:opts.link || null, createdAt:Date.now(),
+  };
   state.inspos.unshift(ins);
   persist('inspos');
   renderInspoBoard(); renderInspoPicker();
   return ins;
 }
+async function reanalyzeInspoColors(id){
+  const ins = state.inspos.find(i => i.id === id);
+  if(!ins || !ins.image) return;
+  try{
+    const img = await loadImage(ins.image, !ins.image.startsWith('data:'));
+    const prevAuto = suggestInspoName(ins.palette, ins.garments);
+    const vis = extractInspoVisuals(img, 5);
+    ins.palette = vis.palette;
+    ins.topHex = vis.topHex || null;
+    ins.bottomHex = vis.bottomHex || null;
+    if(!ins.name || ins.name === prevAuto) ins.name = suggestInspoName(vis.palette, ins.garments);
+    persist('inspos');
+    renderInspoBoard(); renderInspoPicker();
+    openInspo(id);
+    toast('Colores re-analizados sin fondo ni piel ✓');
+  }catch(e){
+    toast('No pude re-analizar esta imagen.');
+  }
+}
 async function addInspoFiles(files){
   const list = [...files].filter(f => f.type.startsWith('image/'));
   if(!list.length) return;
-  toast(list.length > 1 ? `Analizando ${list.length} imágenes…` : 'Analizando colores…');
-  let ok = 0;
+  toast(list.length > 1 ? `Analizando ${list.length} imágenes…` : 'Analizando colores de la ropa…');
+  let ok = 0, lastIns = null;
   for(const f of list){
-    try{ await addInspoFromSrc(await readFile(f)); ok++; }catch(e){}
+    try{ lastIns = await addInspoFromSrc(await readFile(f)); ok++; }catch(e){}
   }
-  toast(ok ? `${ok === 1 ? 'Inspo agregada' : ok + ' inspos agregadas'} · toca una para armar un outfit` : 'No pude leer esas imágenes');
+  if(ok === 1 && lastIns){
+    openInspo(lastIns.id);
+    toast('Colores detectados ✓ · marca qué prendas ves en la foto');
+  } else {
+    toast(ok ? `${ok} inspos agregadas · toca una para marcar sus prendas` : 'No pude leer esas imágenes');
+  }
 }
 async function addInspoFromUrl(url){
   url = (url || '').trim();
@@ -5425,11 +5723,11 @@ async function addInspoFromUrl(url){
       return;
     }
   }
-  toast('Analizando colores…');
+  toast('Analizando colores de la ropa…');
   try{
-    await addInspoFromSrc(imgUrl, { cross:true, link });
-    closeSheet();
-    toast('Inspo agregada ✓');
+    const ins = await addInspoFromSrc(imgUrl, { cross:true, link });
+    openInspo(ins.id);
+    toast('Inspo agregada ✓ · marca qué prendas ves');
   }catch(e){
     toast('Ese sitio no deja leer la imagen. Guárdala en tu dispositivo y súbela con "+ Subir inspo".');
   }
@@ -5438,33 +5736,87 @@ function openInspo(id){
   const ins = getInspo(id); if(!ins) return;
   const isUser = !id.startsWith('ae_');
   const pal = ins.palette || [];
-  const matches = state.items.map(it => ({ it, d:minDE(it.hex, pal) })).filter(m => m.d < 28).sort((a, b) => a.d - b.d).slice(0, 8);
-  const missing = pal.filter(p => !state.items.some(it => dE(it.hex, p) < 22));
-  const pinQ = isUser ? `outfit ${pal.slice(0, 2).map(c => colorName(c).toLowerCase()).join(' y ')}` : `${ins.name} outfit`;
-  const sheinQ = isUser ? `ropa ${pal.slice(0, 2).map(c => colorName(c).toLowerCase()).join(' ')}` : `${ins.name} ropa`;
+  const gTags = Array.isArray(ins.garments) ? ins.garments : [];
+  const sTags = Array.isArray(ins.styles) ? ins.styles : [];
+
+  const matches = state.items
+    .map(it => {
+      const d = pal.length ? minDE(it.hex, pal) : 25;
+      const gFit = gTags.length ? Math.max(...gTags.map(t => garmentMatchesTag(it, t))) : 0;
+      const score = (gTags.length ? (gFit * 0.65 + clamp01(1 - d / 42) * 0.35) : clamp01(1 - d / 40));
+      return { it, d, gFit, score };
+    })
+    .filter(m => (gTags.length ? (m.gFit >= 0.65 || m.d < 24) : m.d < 28))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 8);
+
+  const missingGarments = gTags.filter(tag => !state.items.some(it => garmentMatchesTag(it, tag) >= 0.65));
+  const missingColors = pal.filter(p => !state.items.some(it => dE(it.hex, p) < 22));
+  const tagWords = gTags.slice(0, 2).map(inspoTagLabel).join(' ');
+  const colWords = pal.slice(0, 2).map(c => colorName(c).toLowerCase()).join(' ');
+  const pinQ = isUser
+    ? (`outfit ${tagWords ? tagWords + ' ' : ''}${colWords}`).trim()
+    : `${ins.name} outfit`;
+  const sheinQ = isUser
+    ? (`${tagWords || ''} ${colWords}`).trim() || ins.name
+    : `${ins.name} ${colWords}`.trim();
+
+  const zoneHtml = (isUser && (ins.topHex || ins.bottomHex)) ? `
+    <div class="inspo-zones">
+      ${ins.topHex ? `<span class="inspo-zone"><i class="dot" style="background:${ins.topHex}"></i>Arriba: ${esc(colorName(ins.topHex))}</span>` : ''}
+      ${ins.bottomHex ? `<span class="inspo-zone"><i class="dot" style="background:${ins.bottomHex}"></i>Abajo: ${esc(colorName(ins.bottomHex))}</span>` : ''}
+    </div>` : '';
+
   openSheet('inspo:' + id, `
     ${ins.image ? `<div class="detail-img tall"><img class="ph" src="${ins.image}" alt="" onload="this.classList.add('ok')" onerror="this.classList.add('ok')"></div>` : `<div class="ae-hero">${pal.map(c => `<span style="background:${c}"></span>`).join('')}</div>`}
     ${isUser ? `<input class="title-input" id="inspoName" value="${esc(ins.name)}" aria-label="Nombre de la inspo">` : `<h2 class="sheet-title">${esc(ins.name)}</h2><p class="hint" style="margin:-4px 0 0">${esc(ins.desc)}</p>`}
-    <p class="section-label" style="margin-top:16px">Paleta ${isUser ? '<span class="hint">· toca un color para quitarlo</span>' : ''}</p>
+    <div class="pal-head">
+      <p class="section-label">Paleta de la ropa ${isUser ? '<span class="hint">· toca para quitar</span>' : ''}</p>
+      ${isUser && ins.image ? `<button type="button" class="link-btn" data-action="inspo-reanalyze" data-id="${id}">↻ Re-analizar</button>` : ''}
+    </div>
     <div class="pal-edit">
       ${pal.map(c => `<button class="sw big" style="background:${c}" title="${colorName(c)}" ${isUser ? `data-action="inspo-remove-color" data-id="${id}" data-hex="${c}"` : ''}></button>`).join('')}
       ${isUser ? `<label class="custom-color" style="margin-left:0" title="Agregar color">+<input type="color" id="inspoAddColor" value="#B8865B"></label>` : ''}
     </div>
     <div class="pal-names hint">${pal.map(colorName).join(' · ')}</div>
+    ${zoneHtml}
+    ${isUser ? `
+      <p class="section-label" style="margin-top:16px">¿Qué prendas ves en esta inspo? <span class="hint">· opcional</span></p>
+      <div class="inspo-tag-grid">
+        ${INSPO_GARMENT_CHIPS.map(([key, lbl]) => `<button type="button" class="chip sm ${gTags.includes(key) ? 'active' : ''}" data-action="inspo-toggle-garment" data-id="${id}" data-tag="${key}">${esc(lbl)}</button>`).join('')}
+      </div>
+      <p class="section-label" style="margin-top:14px">Estilo de la foto</p>
+      <div class="inspo-tag-grid">
+        ${INSPO_STYLE_CHIPS.map(sk => `<button type="button" class="chip sm ${sTags.includes(sk) ? 'active' : ''}" data-action="inspo-toggle-style" data-id="${id}" data-style="${sk}">${esc(STYLES[sk].short)}</button>`).join('')}
+      </div>
+    ` : ''}
     <button class="accent" data-action="inspo-outfit" data-id="${id}" style="margin-top:18px">Armar outfit con esta inspo</button>
     ${matches.length
       ? `<p class="section-label" style="margin-top:22px">De tu armario combinan</p><div class="mini-grid">${matches.map(m => miniItem(m.it)).join('')}</div>`
-      : `<p class="hint" style="margin:16px 0">Todavía no tienes prendas parecidas a esta paleta.</p>`}
-    ${missing.length ? `<p class="section-label">Te faltaría</p><div style="margin-bottom:14px">${missing.map(c => {
-      const cName = colorName(c).toLowerCase();
-      const qPin = 'outfit ' + cName + (isUser ? '' : ' ' + ins.name.toLowerCase());
-      const qShein = (isUser ? 'prenda ' : ins.name.toLowerCase() + ' ') + cName;
-      return `<div class="miss-row"><i class="dot lg" style="background:${c}"></i><span>Algo en <b>${cName}</b></span>
-        <span style="display:flex;gap:10px;flex-shrink:0">
-          <button class="link-btn" data-action="pin-search" data-q="${esc(qPin)}">Pinterest ↗</button>
-          <button class="link-btn" data-action="shein-search" data-q="${esc(qShein)}">SHEIN ↗</button>
-        </span></div>`;
-    }).join('')}</div>` : ''}
+      : `<p class="hint" style="margin:16px 0">Todavía no tienes prendas parecidas a esta inspo.</p>`}
+    ${(missingGarments.length || missingColors.length) ? `<p class="section-label">Te faltaría</p><div style="margin-bottom:14px">
+      ${missingGarments.map(tag => {
+        const lbl = inspoTagLabel(tag);
+        const colHint = (GARMENT_TYPES[tag] && GARMENT_TYPES[tag].cat === 'bottom' && ins.bottomHex) ? colorName(ins.bottomHex).toLowerCase()
+          : (GARMENT_TYPES[tag] && ['top','midlayer','outerwear'].includes(GARMENT_TYPES[tag].cat) && ins.topHex) ? colorName(ins.topHex).toLowerCase() : '';
+        const qFull = `${lbl}${colHint ? ' ' + colHint : ''}`;
+        return `<div class="miss-row"><i class="dot lg" style="background:${(GARMENT_TYPES[tag] && GARMENT_TYPES[tag].cat === 'bottom' && ins.bottomHex) ? ins.bottomHex : (ins.topHex || pal[0] || '#8A8A88')}"></i><span><b>${esc(lbl)}</b>${colHint ? ` en ${esc(colHint)}` : ''}</span>
+          <span style="display:flex;gap:10px;flex-shrink:0">
+            <button class="link-btn" data-action="pin-search" data-q="${esc('outfit ' + qFull)}">Pinterest ↗</button>
+            <button class="link-btn" data-action="shein-search" data-q="${esc(qFull)}">SHEIN ↗</button>
+          </span></div>`;
+      }).join('')}
+      ${missingColors.map(c => {
+        const cName = colorName(c).toLowerCase();
+        const qPin = 'outfit ' + cName + (isUser ? '' : ' ' + ins.name.toLowerCase());
+        const qShein = (isUser ? (tagWords ? tagWords + ' ' : '') : ins.name.toLowerCase() + ' ') + cName;
+        return `<div class="miss-row"><i class="dot lg" style="background:${c}"></i><span>Algo en <b>${cName}</b></span>
+          <span style="display:flex;gap:10px;flex-shrink:0">
+            <button class="link-btn" data-action="pin-search" data-q="${esc(qPin)}">Pinterest ↗</button>
+            <button class="link-btn" data-action="shein-search" data-q="${esc(qShein)}">SHEIN ↗</button>
+          </span></div>`;
+      }).join('')}
+    </div>` : ''}
     <div class="btn-row" style="margin-top:4px">
       <button class="ghost" data-action="pin-search" data-q="${esc(pinQ)}">Pinterest ↗</button>
       <button class="ghost" data-action="shein-search" data-q="${esc(sheinQ)}">Buscar en SHEIN ↗</button>
@@ -5488,47 +5840,47 @@ function openInspo(id){
    ========================================================= */
 const GAP_CATALOG = [
   // Parte de arriba
-  { id:'gap_polera_blanca',   name:'Polera blanca básica',   category:'top',       subtype:'polera',             hex:'#F5F5F2', season:'todo',        pin:'white t-shirt outfit minimal' },
-  { id:'gap_polera_negra',    name:'Polera negra básica',    category:'top',       subtype:'polera',             hex:'#1C1C1C', season:'todo',        pin:'black t-shirt outfit' },
-  { id:'gap_polera_gris',     name:'Polera gris melange',    category:'top',       subtype:'polera',             hex:'#C9C9C6', season:'todo',        pin:'grey t-shirt casual outfit' },
-  { id:'gap_camisa_blanca',   name:'Camisa blanca clásica',  category:'top',       subtype:'camisa',             hex:'#F5F5F2', season:'todo',        pin:'white button down shirt outfit' },
-  { id:'gap_camisa_celeste',  name:'Camisa celeste',         category:'top',       subtype:'camisa',             hex:'#9EC5E8', season:'todo',        pin:'light blue shirt outfit' },
-  { id:'gap_ml_negra',        name:'Polera manga larga negra', category:'top',     subtype:'camiseta_ml',        hex:'#1C1C1C', season:'entretiempo', pin:'black long sleeve tee outfit' },
+  { id:'gap_polera_blanca',   name:'Polera blanca básica',   category:'top',       subtype:'polera',             hex:'#F5F5F2', season:'todo',        pin:'white t-shirt outfit minimal', shein:'camiseta blanca basica' },
+  { id:'gap_polera_negra',    name:'Polera negra básica',    category:'top',       subtype:'polera',             hex:'#1C1C1C', season:'todo',        pin:'black t-shirt outfit', shein:'camiseta negra basica' },
+  { id:'gap_polera_gris',     name:'Polera gris melange',    category:'top',       subtype:'polera',             hex:'#C9C9C6', season:'todo',        pin:'grey t-shirt casual outfit', shein:'camiseta gris' },
+  { id:'gap_camisa_blanca',   name:'Camisa blanca clásica',  category:'top',       subtype:'camisa',             hex:'#F5F5F2', season:'todo',        pin:'white button down shirt outfit', shein:'camisa blanca' },
+  { id:'gap_camisa_celeste',  name:'Camisa celeste',         category:'top',       subtype:'camisa',             hex:'#9EC5E8', season:'todo',        pin:'light blue shirt outfit', shein:'camisa celeste' },
+  { id:'gap_ml_negra',        name:'Polera manga larga negra', category:'top',     subtype:'camiseta_ml',        hex:'#1C1C1C', season:'entretiempo', pin:'black long sleeve tee outfit', shein:'camiseta manga larga negra' },
   // Capas / polerones
-  { id:'gap_poleron_negro',   name:'Polerón negro',          category:'midlayer',  subtype:'poleron',            hex:'#1C1C1C', season:'invierno',    pin:'black hoodie streetwear outfit' },
-  { id:'gap_poleron_gris',    name:'Polerón gris',           category:'midlayer',  subtype:'poleron',            hex:'#8A8A88', season:'invierno',    pin:'grey hoodie streetwear outfit' },
-  { id:'gap_poleron_crema',   name:'Polerón crema / hueso',  category:'midlayer',  subtype:'poleron',            hex:'#EFE6D2', season:'invierno',    pin:'cream hoodie outfit' },
-  { id:'gap_sueter_beige',    name:'Suéter beige',           category:'midlayer',  subtype:'sueter',             hex:'#D8C3A5', season:'invierno',    pin:'beige knit sweater outfit' },
-  { id:'gap_sueter_marino',   name:'Suéter azul marino',     category:'midlayer',  subtype:'sueter',             hex:'#1F2A44', season:'invierno',    pin:'navy sweater old money outfit' },
-  { id:'gap_cardigan_crema',  name:'Cárdigan crema',         category:'midlayer',  subtype:'cardigan',           hex:'#EFE6D2', season:'entretiempo', pin:'cream cardigan outfit' },
+  { id:'gap_poleron_negro',   name:'Polerón negro',          category:'midlayer',  subtype:'poleron',            hex:'#1C1C1C', season:'invierno',    pin:'black hoodie streetwear outfit', shein:'sudadera negra hoodie' },
+  { id:'gap_poleron_gris',    name:'Polerón gris',           category:'midlayer',  subtype:'poleron',            hex:'#8A8A88', season:'invierno',    pin:'grey hoodie streetwear outfit', shein:'sudadera gris hoodie' },
+  { id:'gap_poleron_crema',   name:'Polerón crema / hueso',  category:'midlayer',  subtype:'poleron',            hex:'#EFE6D2', season:'invierno',    pin:'cream hoodie outfit', shein:'sudadera crema hoodie' },
+  { id:'gap_sueter_beige',    name:'Suéter beige',           category:'midlayer',  subtype:'sueter',             hex:'#D8C3A5', season:'invierno',    pin:'beige knit sweater outfit', shein:'sueter beige tejido' },
+  { id:'gap_sueter_marino',   name:'Suéter azul marino',     category:'midlayer',  subtype:'sueter',             hex:'#1F2A44', season:'invierno',    pin:'navy sweater old money outfit', shein:'sueter azul marino' },
+  { id:'gap_cardigan_crema',  name:'Cárdigan crema',         category:'midlayer',  subtype:'cardigan',           hex:'#EFE6D2', season:'entretiempo', pin:'cream cardigan outfit', shein:'cardigan crema' },
   // Parte de abajo
-  { id:'gap_jeans_azul',      name:'Jeans azul clásico',     category:'bottom',    subtype:'jeans',              hex:'#4F6D8F', season:'todo',        pin:'blue jeans outfit' },
-  { id:'gap_jeans_negro',     name:'Jeans negro',            category:'bottom',    subtype:'jeans',              hex:'#1C1C1C', season:'todo',        pin:'black jeans outfit' },
-  { id:'gap_pantalon_beige',  name:'Pantalón beige / arena', category:'bottom',    subtype:'pantalon',           hex:'#D8C3A5', season:'todo',        pin:'beige trousers outfit' },
-  { id:'gap_pantalon_negro',  name:'Pantalón negro recto',   category:'bottom',    subtype:'pantalon',           hex:'#1C1C1C', season:'todo',        pin:'black straight pants outfit' },
-  { id:'gap_vestir_negro',    name:'Pantalón de vestir negro', category:'bottom',  subtype:'pantalon_vestir',    hex:'#1C1C1C', season:'todo',        pin:'black tailored trousers outfit' },
-  { id:'gap_buzo_gris',       name:'Buzo gris oscuro',       category:'bottom',    subtype:'buzo',               hex:'#4A4A4A', season:'invierno',    pin:'dark grey sweatpants streetwear outfit' },
-  { id:'gap_short_negro',     name:'Short negro versátil',   category:'bottom',    subtype:'short',              hex:'#1C1C1C', season:'verano',      pin:'black shorts summer outfit' },
+  { id:'gap_jeans_azul',      name:'Jeans azul clásico',     category:'bottom',    subtype:'jeans',              hex:'#4F6D8F', season:'todo',        pin:'blue jeans outfit', shein:'jeans azul' },
+  { id:'gap_jeans_negro',     name:'Jeans negro',            category:'bottom',    subtype:'jeans',              hex:'#1C1C1C', season:'todo',        pin:'black jeans outfit', shein:'jeans negro' },
+  { id:'gap_pantalon_beige',  name:'Pantalón beige / arena', category:'bottom',    subtype:'pantalon',           hex:'#D8C3A5', season:'todo',        pin:'beige trousers outfit', shein:'pantalon beige' },
+  { id:'gap_pantalon_negro',  name:'Pantalón negro recto',   category:'bottom',    subtype:'pantalon',           hex:'#1C1C1C', season:'todo',        pin:'black straight pants outfit', shein:'pantalon negro' },
+  { id:'gap_vestir_negro',    name:'Pantalón de vestir negro', category:'bottom',  subtype:'pantalon_vestir',    hex:'#1C1C1C', season:'todo',        pin:'black tailored trousers outfit', shein:'pantalon de vestir negro' },
+  { id:'gap_buzo_gris',       name:'Buzo gris oscuro',       category:'bottom',    subtype:'buzo',               hex:'#4A4A4A', season:'invierno',    pin:'dark grey sweatpants streetwear outfit', shein:'pantalon jogger gris' },
+  { id:'gap_short_negro',     name:'Short negro versátil',   category:'bottom',    subtype:'short',              hex:'#1C1C1C', season:'verano',      pin:'black shorts summer outfit', shein:'short negro' },
   // Abrigos y chaquetas
-  { id:'gap_chaqueta_mezclilla', name:'Chaqueta de mezclilla', category:'outerwear', subtype:'chaqueta_mezclilla', hex:'#4F6D8F', season:'entretiempo', pin:'denim jacket outfit' },
-  { id:'gap_chaqueta_negra',  name:'Chaqueta negra urbana',  category:'outerwear', subtype:'chaqueta',           hex:'#1C1C1C', season:'entretiempo', pin:'black jacket streetwear outfit' },
-  { id:'gap_blazer_negro',    name:'Blazer negro',           category:'outerwear', subtype:'blazer',             hex:'#1C1C1C', season:'entretiempo', pin:'black blazer outfit' },
-  { id:'gap_trench_beige',    name:'Trench beige',           category:'outerwear', subtype:'trench',             hex:'#D8C3A5', season:'entretiempo', pin:'beige trench coat outfit' },
-  { id:'gap_parka_negra',     name:'Parka negra',            category:'outerwear', subtype:'parka',              hex:'#1C1C1C', season:'invierno',    pin:'black puffer jacket outfit' },
-  { id:'gap_cortaviento_negro', name:'Cortaviento negro',    category:'outerwear', subtype:'cortaviento',        hex:'#1C1C1C', season:'entretiempo', pin:'black windbreaker streetwear outfit' },
+  { id:'gap_chaqueta_mezclilla', name:'Chaqueta de mezclilla', category:'outerwear', subtype:'chaqueta_mezclilla', hex:'#4F6D8F', season:'entretiempo', pin:'denim jacket outfit', shein:'chaqueta mezclilla denim' },
+  { id:'gap_chaqueta_negra',  name:'Chaqueta negra urbana',  category:'outerwear', subtype:'chaqueta',           hex:'#1C1C1C', season:'entretiempo', pin:'black jacket streetwear outfit', shein:'chaqueta negra' },
+  { id:'gap_blazer_negro',    name:'Blazer negro',           category:'outerwear', subtype:'blazer',             hex:'#1C1C1C', season:'entretiempo', pin:'black blazer outfit', shein:'blazer negro' },
+  { id:'gap_trench_beige',    name:'Trench beige',           category:'outerwear', subtype:'trench',             hex:'#D8C3A5', season:'entretiempo', pin:'beige trench coat outfit', shein:'gabardina trench beige' },
+  { id:'gap_parka_negra',     name:'Parka negra',            category:'outerwear', subtype:'parka',              hex:'#1C1C1C', season:'invierno',    pin:'black puffer jacket outfit', shein:'chaqueta acolchada negra' },
+  { id:'gap_cortaviento_negro', name:'Cortaviento negro',    category:'outerwear', subtype:'cortaviento',        hex:'#1C1C1C', season:'entretiempo', pin:'black windbreaker streetwear outfit', shein:'cortaviento negro' },
   // Calzado
-  { id:'gap_zapatillas_blancas', name:'Zapatillas blancas',  category:'shoes',     subtype:'zapatillas',         hex:'#F5F5F2', season:'todo',        pin:'white sneakers outfit' },
-  { id:'gap_zapatillas_negras',  name:'Zapatillas negras',   category:'shoes',     subtype:'zapatillas',         hex:'#1C1C1C', season:'todo',        pin:'black sneakers outfit' },
-  { id:'gap_bototos_camel',   name:'Bototos camel',          category:'shoes',     subtype:'bototos',            hex:'#B8865B', season:'invierno',    pin:'timberland boots streetwear outfit' },
-  { id:'gap_botas_negras',    name:'Botas negras',           category:'shoes',     subtype:'botas',              hex:'#1C1C1C', season:'invierno',    pin:'black boots outfit' },
-  { id:'gap_mocasines_negros', name:'Mocasines negros',      category:'shoes',     subtype:'mocasines',          hex:'#1C1C1C', season:'todo',        pin:'black loafers outfit' },
+  { id:'gap_zapatillas_blancas', name:'Zapatillas blancas',  category:'shoes',     subtype:'zapatillas',         hex:'#F5F5F2', season:'todo',        pin:'white sneakers outfit', shein:'zapatillas blancas' },
+  { id:'gap_zapatillas_negras',  name:'Zapatillas negras',   category:'shoes',     subtype:'zapatillas',         hex:'#1C1C1C', season:'todo',        pin:'black sneakers outfit', shein:'zapatillas negras' },
+  { id:'gap_bototos_camel',   name:'Bototos camel',          category:'shoes',     subtype:'bototos',            hex:'#B8865B', season:'invierno',    pin:'timberland boots streetwear outfit', shein:'botas camel urbanas' },
+  { id:'gap_botas_negras',    name:'Botas negras',           category:'shoes',     subtype:'botas',              hex:'#1C1C1C', season:'invierno',    pin:'black boots outfit', shein:'botines negros' },
+  { id:'gap_mocasines_negros', name:'Mocasines negros',      category:'shoes',     subtype:'mocasines',          hex:'#1C1C1C', season:'todo',        pin:'black loafers outfit', shein:'mocasines negros' },
   // Bolsos y accesorios
-  { id:'gap_mochila_negra',   name:'Mochila negra',          category:'bag',       subtype:'mochila',            hex:'#1C1C1C', season:'todo',        pin:'black backpack streetwear outfit' },
-  { id:'gap_tote_crema',      name:'Tote bag crema',         category:'bag',       subtype:'tote',               hex:'#EFE6D2', season:'todo',        pin:'canvas tote bag minimal outfit' },
-  { id:'gap_cartera_negra',   name:'Cartera negra clásica',  category:'bag',       subtype:'cartera',            hex:'#1C1C1C', season:'todo',        pin:'black leather bag outfit' },
-  { id:'gap_gorro_negro',     name:'Gorro / jockey negro',   category:'accessory', subtype:'gorro',              hex:'#1C1C1C', season:'todo',        pin:'black cap streetwear outfit' },
-  { id:'gap_cinturon_negro',  name:'Cinturón negro',         category:'accessory', subtype:'cinturon',           hex:'#1C1C1C', season:'todo',        pin:'black leather belt outfit' },
-  { id:'gap_lentes_negros',   name:'Lentes de sol negros',   category:'accessory', subtype:'lentes',             hex:'#1C1C1C', season:'todo',        pin:'black sunglasses outfit' },
+  { id:'gap_mochila_negra',   name:'Mochila negra',          category:'bag',       subtype:'mochila',            hex:'#1C1C1C', season:'todo',        pin:'black backpack streetwear outfit', shein:'mochila negra' },
+  { id:'gap_tote_crema',      name:'Tote bag crema',         category:'bag',       subtype:'tote',               hex:'#EFE6D2', season:'todo',        pin:'canvas tote bag minimal outfit', shein:'bolso tote crema' },
+  { id:'gap_cartera_negra',   name:'Cartera negra clásica',  category:'bag',       subtype:'cartera',            hex:'#1C1C1C', season:'todo',        pin:'black leather bag outfit', shein:'bolso negro mujer' },
+  { id:'gap_gorro_negro',     name:'Gorro / jockey negro',   category:'accessory', subtype:'gorro',              hex:'#1C1C1C', season:'todo',        pin:'black cap streetwear outfit', shein:'gorra negra' },
+  { id:'gap_cinturon_negro',  name:'Cinturón negro',         category:'accessory', subtype:'cinturon',           hex:'#1C1C1C', season:'todo',        pin:'black leather belt outfit', shein:'cinturon negro' },
+  { id:'gap_lentes_negros',   name:'Lentes de sol negros',   category:'accessory', subtype:'lentes',             hex:'#1C1C1C', season:'todo',        pin:'black sunglasses outfit', shein:'lentes de sol negros' },
 ];
 
 const SIM_SWATCHES = [
@@ -5541,6 +5893,7 @@ const SIMILAR_SUBTYPE_GROUPS = [
   ['polera', 'camiseta_ml'],
   ['poleron', 'poleron_cierre', 'polar'],
   ['sueter', 'cardigan'],
+  ['jeans', 'jeans_baggy', 'jeans_flare'],
   ['pantalon', 'pantalon_vestir'],
   ['botas', 'bototos'],
   ['cartera', 'tote'],
@@ -6080,7 +6433,7 @@ function renderStats(){
               <div class="gap-acts">
                 <button type="button" class="ghost" data-action="gap-wish" data-id="${g.id}">♡ Deseos</button>
                 <button type="button" class="ghost" data-action="pin-search" data-q="${esc(g.pin)}">Ideas ↗</button>
-                <button type="button" class="ghost" data-action="shein-search" data-q="${esc(g.name)}">SHEIN ↗</button>
+                <button type="button" class="ghost" data-action="shein-search" data-q="${esc(g.shein || g.name)}">SHEIN ↗</button>
                 <button type="button" class="ghost gap-x" data-action="gap-dismiss" data-id="${g.id}" title="No me interesa" aria-label="Descartar sugerencia">×</button>
               </div>
             </div>`;
@@ -6128,7 +6481,7 @@ function renderStats(){
             <div class="wish-acts">
               <button type="button" class="ghost" data-action="wish-buy" data-id="${w.id}" title="Ya la tengo: pasar al armario">+ Tengo</button>
               <button type="button" class="ghost" data-action="pin-search" data-q="${esc(w.pin || w.name + ' outfit')}" title="Ver ideas en Pinterest" aria-label="Ver ideas en Pinterest">Pin</button>
-              <button type="button" class="ghost" data-action="shein-search" data-q="${esc(w.name)}" title="Buscar en SHEIN" aria-label="Buscar en SHEIN">SHEIN</button>
+              <button type="button" class="ghost" data-action="shein-search" data-q="${esc(w.shein || w.name)}" title="Buscar en SHEIN" aria-label="Buscar en SHEIN">SHEIN</button>
               <button type="button" class="ghost" data-action="wish-remove" data-id="${w.id}" title="Quitar de deseos" aria-label="Quitar">×</button>
             </div>
           </div>`;
@@ -6976,6 +7329,7 @@ const actions = {
       hex: g.hex,
       season: g.season,
       pin: g.pin,
+      shein: g.shein,
     });
   },
   'gap-dismiss': d => {
@@ -7051,10 +7405,33 @@ const actions = {
   'url-submit': () => addInspoFromUrl(($('#urlInput') || {}).value),
   'open-inspo': d => openInspo(d.id),
   'inspo-outfit': d => { ui.inspoId = d.id; closeSheet(); renderInspoPicker(); go('outfit'); runGenerator(false); },
+  'inspo-reanalyze': d => reanalyzeInspoColors(d.id),
+  'inspo-toggle-garment': d => {
+    const ins = state.inspos.find(i => i.id === d.id); if(!ins || !d.tag) return;
+    const prevAuto = suggestInspoName(ins.palette, ins.garments);
+    ins.garments = Array.isArray(ins.garments) ? ins.garments : [];
+    const idx = ins.garments.indexOf(d.tag);
+    if(idx >= 0) ins.garments.splice(idx, 1); else ins.garments.push(d.tag);
+    if(!ins.name || ins.name === prevAuto) ins.name = suggestInspoName(ins.palette, ins.garments);
+    persist('inspos'); renderInspoBoard(); renderInspoPicker();
+    const sc = $('#sheet').scrollTop; openInspo(d.id); $('#sheet').scrollTop = sc;
+  },
+  'inspo-toggle-style': d => {
+    const ins = state.inspos.find(i => i.id === d.id); if(!ins || !d.style) return;
+    ins.styles = Array.isArray(ins.styles) ? ins.styles : [];
+    const idx = ins.styles.indexOf(d.style);
+    if(idx >= 0) ins.styles.splice(idx, 1); else ins.styles.push(d.style);
+    persist('inspos'); renderInspoBoard(); renderInspoPicker();
+    const sc = $('#sheet').scrollTop; openInspo(d.id); $('#sheet').scrollTop = sc;
+  },
   'inspo-remove-color': d => {
     const ins = state.inspos.find(i => i.id === d.id); if(!ins) return;
     if(ins.palette.length <= 1){ toast('La paleta necesita al menos un color'); return; }
-    ins.palette = ins.palette.filter(c => c !== d.hex); persist('inspos'); renderInspoBoard(); renderInspoPicker(); openInspo(d.id);
+    ins.palette = ins.palette.filter(c => c !== d.hex);
+    if(ins.topHex === d.hex) ins.topHex = null;
+    if(ins.bottomHex === d.hex) ins.bottomHex = null;
+    persist('inspos'); renderInspoBoard(); renderInspoPicker();
+    const sc = $('#sheet').scrollTop; openInspo(d.id); $('#sheet').scrollTop = sc;
   },
   'inspo-delete': d => {
     const idx = state.inspos.findIndex(i => i.id === d.id); if(idx < 0) return;
