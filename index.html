@@ -791,7 +791,8 @@
   .stat-card .num{font-family:var(--font-display); font-size:28px; font-weight:600; line-height:1;}
   .stat-card .lbl{font-family:'IBM Plex Mono',monospace; font-size:9.5px; text-transform:uppercase; color:var(--ink-soft); margin-top:6px; letter-spacing:.04em; line-height:1.4;}
   .stats-block{margin-bottom:26px;}
-  .bar-row{display:grid; grid-template-columns:78px 1fr 24px; gap:10px; align-items:center; font-family:'IBM Plex Mono',monospace; font-size:10.5px; margin-bottom:9px; color:var(--ink-soft); text-transform:uppercase;}
+  .bar-row{display:grid; grid-template-columns:124px 1fr 24px; gap:10px; align-items:center; font-family:'IBM Plex Mono',monospace; font-size:9.5px; line-height:1.2; margin-bottom:9px; color:var(--ink-soft); text-transform:uppercase;}
+  .bar-row span:first-child{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
   .bar{height:8px; background:var(--line); border-radius:4px; overflow:hidden;}
   .bar i{display:block; height:100%; background:var(--olive); border-radius:4px;}
   .bar-row span:last-child{text-align:right; color:var(--ink);}
@@ -1107,9 +1108,19 @@
     display:flex; align-items:center; gap:5px; flex-wrap:wrap;
   }
   .gap-matches b{color:var(--ink); font-weight:600;}
-  .gap-acts{display:flex; gap:7px; align-items:center;}
-  .gap-acts button{padding:7px 10px; font-size:11px; flex:1;}
-  .gap-acts button.gap-x{flex:0 0 auto; width:34px; padding:7px 0; text-align:center;}
+  .gap-acts{display:flex; gap:6px; align-items:center;}
+  .gap-acts button{padding:7px 6px; font-size:10px; flex:1; white-space:nowrap;}
+  .gap-acts button.gap-x{flex:0 0 auto; width:32px; padding:7px 0; text-align:center;}
+  .pattern-toggle{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    background:var(--paper-raised); border:1.5px solid var(--line); border-radius:var(--r-input);
+    padding:10px 12px; cursor:pointer; user-select:none;
+  }
+  .pattern-toggle.on{border-color:var(--oxblood); background:var(--oxblood-soft);}
+  .pattern-toggle .pt-txt{min-width:0;}
+  .pattern-toggle .pt-title{font-size:13px; font-weight:600; color:var(--ink);}
+  .pattern-toggle .pt-sub{font-size:11px; color:var(--ink-soft); margin-top:2px; line-height:1.3;}
+  .pattern-toggle input{width:18px; height:18px; accent-color:var(--oxblood); flex-shrink:0; margin:0;}
 
   .wish-list{display:flex; flex-direction:column; gap:8px;}
   .wish-row{
@@ -1639,91 +1650,28 @@
           <label for="nameInput">Nombre <span class="hint">(opcional)</span></label>
           <input type="text" id="nameInput" placeholder="Ej: chaqueta de mezclilla">
         </div>
-        <div class="field">
-          <label for="categoryInput">Tipo de prenda</label>
-          <select id="categoryInput">
-            <optgroup label="Poleras clásicas">
-              <option value="top:polera">Polera clásica (básica / estampada)</option>
-              <option value="top:polera_oversize">Polera oversize / gráfica</option>
-            </optgroup>
-            <optgroup label="Poleras especiales y tops">
-              <option value="top:polera_especial">Polera especial / Top bonito (encaje, lazo…)</option>
-              <option value="top:top_sin_mangas">Top / Polera de tirantes</option>
-              <option value="top:blusa">Blusa</option>
-              <option value="top:body">Body</option>
-            </optgroup>
-            <optgroup label="Manga larga y camisas">
-              <option value="top:camiseta_ml">Polera manga larga</option>
-              <option value="top:manga_larga_especial">Manga larga especial (malla, asimétrica…)</option>
-              <option value="top:camisa">Camisa</option>
-            </optgroup>
-            <optgroup label="Polerones">
-              <option value="midlayer:poleron_delgado">Polerón delgado (sirve bajo chaqueta)</option>
-              <option value="midlayer:poleron">Polerón grueso / Hoodie</option>
-              <option value="midlayer:poleron_cierre">Polerón con cierre (Zip-up)</option>
-              <option value="midlayer:polar">Polar / Fleece</option>
-            </optgroup>
-            <optgroup label="Cárdigans, suéters y chalecos">
-              <option value="midlayer:cardigan">Cárdigan</option>
-              <option value="midlayer:sueter">Suéter / Chaleco tejido</option>
-              <option value="midlayer:chaleco_sin_mangas">Chaleco sin mangas</option>
-            </optgroup>
-            <optgroup label="Jeans y pantalones">
-              <option value="bottom:jeans">Jeans</option>
-              <option value="bottom:jeans_flare">Jeans flare / Acampanados</option>
-              <option value="bottom:cargo">Pantalón cargo / Baggy</option>
-              <option value="bottom:pantalon">Pantalón</option>
-              <option value="bottom:pantalon_vestir">Pantalón de vestir / Palazzo</option>
-              <option value="bottom:buzo">Pantalón de buzo / Jogger</option>
-              <option value="bottom:calza">Calzas / Leggings</option>
-            </optgroup>
-            <optgroup label="Shorts y faldas">
-              <option value="bottom:short">Short / Bermuda</option>
-              <option value="bottom:falda">Falda</option>
-              <option value="bottom:minifalda">Minifalda</option>
-            </optgroup>
-            <optgroup label="Vestidos y enteritos">
-              <option value="onepiece:vestido">Vestido</option>
-              <option value="onepiece:vestido_largo">Vestido largo</option>
-              <option value="onepiece:enterito">Enterito / Jumpsuit</option>
-              <option value="onepiece:jardinera">Jardinera / Overol</option>
-            </optgroup>
-            <optgroup label="Abrigos y chaquetas">
-              <option value="outerwear:chaqueta">Chaqueta</option>
-              <option value="outerwear:chaqueta_mezclilla">Chaqueta de mezclilla</option>
-              <option value="outerwear:chaqueta_cuero">Chaqueta de cuero / Biker</option>
-              <option value="outerwear:blazer">Blazer</option>
-              <option value="outerwear:parka">Parka / Plumón</option>
-              <option value="outerwear:abrigo">Abrigo / Tapado</option>
-              <option value="outerwear:trench">Trench / Gabardina</option>
-              <option value="outerwear:cortaviento">Cortaviento</option>
-            </optgroup>
-            <optgroup label="Calzado">
-              <option value="shoes:zapatillas">Zapatillas</option>
-              <option value="shoes:bototos">Bototos / Timberland / Urbanas</option>
-              <option value="shoes:botas">Botines / Botas cortas</option>
-              <option value="shoes:botas_largas">Botas largas / Bucaneras</option>
-              <option value="shoes:balerinas">Balerinas / Mary Janes</option>
-              <option value="shoes:mocasines">Mocasines / Zapatos formales</option>
-              <option value="shoes:sandalias">Sandalias / Chalas</option>
-              <option value="shoes:tacos">Tacos / Stilettos</option>
-            </optgroup>
-            <optgroup label="Bolsos y mochilas">
-              <option value="bag:cartera">Cartera</option>
-              <option value="bag:mochila">Mochila</option>
-              <option value="bag:banano">Banano / Riñonera</option>
-              <option value="bag:tote">Tote bag / Bolso</option>
-            </optgroup>
-            <optgroup label="Accesorios">
-              <option value="accessory:bufanda">Bufanda / Pañuelo</option>
-              <option value="accessory:gorro">Gorro / Jockey</option>
-              <option value="accessory:lentes">Lentes de sol</option>
-              <option value="accessory:cinturon">Cinturón</option>
-              <option value="accessory:joyeria">Joyería / Aros / Collar</option>
-              <option value="accessory:reloj">Reloj / Pulsera</option>
-              <option value="accessory:calcetines">Calcetines / Medias</option>
-            </optgroup>
-          </select>
+        <div class="row2">
+          <div class="field">
+            <label for="catGroupInput">Categoría</label>
+            <select id="catGroupInput">
+              <option value="classic_tee">Poleras clásicas</option>
+              <option value="special_top">Poleras especiales</option>
+              <option value="longsleeve">Poleras manga larga</option>
+              <option value="hoodies">Polerones</option>
+              <option value="knits">Cárdigans y suéters</option>
+              <option value="pants">Jeans y pantalones</option>
+              <option value="shorts_skirts">Shorts y faldas</option>
+              <option value="onepiece">Vestidos y enteritos</option>
+              <option value="outerwear">Abrigos y chaquetas</option>
+              <option value="shoes">Calzado</option>
+              <option value="bag">Bolsos</option>
+              <option value="accessory">Accesorios</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="categoryInput">Tipo</label>
+            <select id="categoryInput"></select>
+          </div>
         </div>
         <div class="field" id="colorField">
           <label>Color</label>
@@ -1778,6 +1726,15 @@
             <option value="elegante">Elegante / Formal</option>
             <option value="boho">Boho / Relajado</option>
           </select>
+        </div>
+        <div class="field">
+          <label class="pattern-toggle" id="patternToggle" for="patternInput">
+            <span class="pt-txt">
+              <span class="pt-title">✦ Con diseño / estampada</span>
+              <span class="pt-sub">Actívalo si tiene flores, lunares, parches o mucho diseño para equilibrarla con prendas lisas</span>
+            </span>
+            <input type="checkbox" id="patternInput">
+          </label>
         </div>
         <div class="field">
           <label for="notesInput">Notas / etiquetas <span class="hint">(opc.)</span></label>
@@ -2022,15 +1979,28 @@ const STYLES = {
 };
 const STYLE_MODES = { auto:'Auto', casual:'Casual', coquette:'Coquette', y2k:'Y2K', streetwear:'Streetwear', deportivo:'Deportivo', minimal:'Minimal', oldmoney:'Old money', smart:'Smart casual', elegante:'Elegante', boho:'Boho' };
 
-const CLOSET_FILTER_GROUPS = {
-  'g:classic_tee':   ['polera', 'polera_oversize'],
-  'g:special_top':   ['polera_especial', 'top_sin_mangas', 'blusa', 'body'],
-  'g:longsleeve':    ['camiseta_ml', 'manga_larga_especial', 'camisa'],
-  'g:hoodies':       ['poleron_delgado', 'poleron', 'poleron_cierre', 'polar'],
-  'g:knits':         ['cardigan', 'sueter', 'chaleco_sin_mangas'],
-  'g:pants':         ['jeans', 'jeans_flare', 'cargo', 'pantalon', 'pantalon_vestir', 'buzo', 'calza'],
-  'g:shorts_skirts': ['short', 'falda', 'minifalda'],
-};
+const DISPLAY_CATEGORIES = [
+  { id:'classic_tee',   filter:'g:classic_tee',   label:'Poleras clásicas',    short:'Poleras clás.',  subs:['polera', 'polera_oversize'], opts:[['top:polera','Polera clásica (básica / estampada)'],['top:polera_oversize','Polera oversize / gráfica']] },
+  { id:'special_top',   filter:'g:special_top',   label:'Poleras especiales',  short:'Poleras esp.',   subs:['polera_especial', 'top_sin_mangas', 'blusa', 'body'], opts:[['top:polera_especial','Polera especial (encaje, lazo, lunares…)'],['top:top_sin_mangas','Top / Polera de tirantes'],['top:blusa','Blusa'],['top:body','Body']] },
+  { id:'longsleeve',    filter:'g:longsleeve',    label:'Poleras manga larga', short:'Manga larga',    subs:['camiseta_ml', 'manga_larga_especial', 'camisa'], opts:[['top:camiseta_ml','Polera manga larga'],['top:manga_larga_especial','Manga larga especial (malla, asimétrica…)'],['top:camisa','Camisa']] },
+  { id:'hoodies',       filter:'g:hoodies',       label:'Polerones',           short:'Polerones',      subs:['poleron_delgado', 'poleron', 'poleron_cierre', 'polar'], opts:[['midlayer:poleron_delgado','Polerón delgado (sirve bajo chaqueta)'],['midlayer:poleron','Polerón grueso / Hoodie'],['midlayer:poleron_cierre','Polerón con cierre (Zip-up)'],['midlayer:polar','Polar / Fleece']] },
+  { id:'knits',         filter:'g:knits',         label:'Cárdigans y suéters', short:'Cárdigans',      subs:['cardigan', 'sueter', 'chaleco_sin_mangas'], opts:[['midlayer:cardigan','Cárdigan'],['midlayer:sueter','Suéter / Chaleco tejido'],['midlayer:chaleco_sin_mangas','Chaleco sin mangas']] },
+  { id:'pants',         filter:'g:pants',         label:'Jeans y pantalones',  short:'Pantalones',     subs:['jeans', 'jeans_flare', 'cargo', 'pantalon', 'pantalon_vestir', 'buzo', 'calza'], opts:[['bottom:jeans','Jeans'],['bottom:jeans_flare','Jeans flare / Acampanados'],['bottom:cargo','Pantalón cargo / Baggy'],['bottom:pantalon','Pantalón'],['bottom:pantalon_vestir','Pantalón de vestir / Palazzo'],['bottom:buzo','Pantalón de buzo / Jogger'],['bottom:calza','Calzas / Leggings']] },
+  { id:'shorts_skirts', filter:'g:shorts_skirts', label:'Shorts y faldas',     short:'Shorts/Faldas',  subs:['short', 'falda', 'minifalda'], opts:[['bottom:short','Short / Bermuda'],['bottom:falda','Falda'],['bottom:minifalda','Minifalda']] },
+  { id:'onepiece',      filter:'onepiece',        label:'Vestidos y enteritos',short:'Vestidos',       subs:['vestido', 'vestido_largo', 'enterito', 'jardinera'], opts:[['onepiece:vestido','Vestido'],['onepiece:vestido_largo','Vestido largo'],['onepiece:enterito','Enterito / Jumpsuit'],['onepiece:jardinera','Jardinera / Overol']] },
+  { id:'outerwear',     filter:'outerwear',       label:'Abrigos y chaquetas', short:'Abrigos',        subs:['chaqueta', 'chaqueta_mezclilla', 'chaqueta_cuero', 'blazer', 'parka', 'abrigo', 'trench', 'cortaviento'], opts:[['outerwear:chaqueta','Chaqueta'],['outerwear:chaqueta_mezclilla','Chaqueta de mezclilla'],['outerwear:chaqueta_cuero','Chaqueta de cuero / Biker'],['outerwear:blazer','Blazer'],['outerwear:parka','Parka / Plumón'],['outerwear:abrigo','Abrigo / Tapado'],['outerwear:trench','Trench / Gabardina'],['outerwear:cortaviento','Cortaviento']] },
+  { id:'shoes',         filter:'shoes',           label:'Calzado',             short:'Calzado',        subs:['zapatillas', 'bototos', 'botas', 'botas_largas', 'balerinas', 'mocasines', 'sandalias', 'tacos'], opts:[['shoes:zapatillas','Zapatillas'],['shoes:bototos','Bototos / Timberland / Urbanas'],['shoes:botas','Botines / Botas cortas'],['shoes:botas_largas','Botas largas / Bucaneras'],['shoes:balerinas','Balerinas / Mary Janes'],['shoes:mocasines','Mocasines / Zapatos formales'],['shoes:sandalias','Sandalias / Chalas'],['shoes:tacos','Tacos / Stilettos']] },
+  { id:'bag',           filter:'bag',             label:'Bolsos',              short:'Bolsos',         subs:['cartera', 'mochila', 'banano', 'tote'], opts:[['bag:cartera','Cartera'],['bag:mochila','Mochila'],['bag:banano','Banano / Riñonera'],['bag:tote','Tote bag / Bolso']] },
+  { id:'accessory',     filter:'accessory',       label:'Accesorios',          short:'Accesorios',     subs:['bufanda', 'gorro', 'lentes', 'cinturon', 'joyeria', 'reloj', 'calcetines'], opts:[['accessory:bufanda','Bufanda / Pañuelo'],['accessory:gorro','Gorro / Jockey'],['accessory:lentes','Lentes de sol'],['accessory:cinturon','Cinturón'],['accessory:joyeria','Joyería / Aros / Collar'],['accessory:reloj','Reloj / Pulsera'],['accessory:calcetines','Calcetines / Medias']] },
+];
+const CLOSET_FILTER_GROUPS = Object.fromEntries(DISPLAY_CATEGORIES.filter(c => c.filter.startsWith('g:')).map(c => [c.filter, c.subs]));
+function displayCategoryOf(item){
+  const sub = (item && item.subtype) || DEFAULT_SUBTYPE[(item && item.category) || 'top'];
+  return DISPLAY_CATEGORIES.find(c => c.subs.includes(sub)) || DISPLAY_CATEGORIES.find(c => c.id === (item && item.category)) || DISPLAY_CATEGORIES[0];
+}
+function allCategoryOptionsHtml(){
+  return DISPLAY_CATEGORIES.map(c => `<optgroup label="${esc(c.label)}">${c.opts.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}</optgroup>`).join('');
+}
 function matchesClosetFilter(item, filter){
   if(!filter || filter === 'all') return true;
   if(filter === 'fav') return Boolean(item.favorite);
@@ -3304,6 +3274,7 @@ function itemStyleProfile(item){
 
   const isSpecialKeyword = /\b(especial|encaje|lazo|mono|moño|lunares|coquette|babydoll|flores|floral|malla|asimetric|corset|peplum|volante|escote|tirantes|hombro)\b/.test(text);
   const isGraphicKeyword = /\b(nirvana|metallica|acdc|rock|banda|band|gato|gatito|estampad|graphic|grafic|comic|anime|print|oversize|boxy|skate)\b/.test(text);
+  const isPatternKeyword = /\b(flores|floral|lunares|cuadros|rayas|animal print|leopardo|cebra|vaca|estampad|bordad|parches|bicolor|encaje|malla|lentejuelas|brillo|strass|flecos|tie ?dye|camuflaje|camo|patchwork|diseno|diseño|varsity|racing|bomber)\b/.test(text);
 
   const isMisfiledTopInMid = item.category === 'midlayer' && /\b(polera|blusa|top\b|camiseta)\b/.test(text);
   const isCardigan = sub === 'cardigan' && !isMisfiledTopInMid;
@@ -3315,6 +3286,8 @@ function itemStyleProfile(item){
   const isGraphicTee = isClassicTee && (sub === 'polera_oversize' || isGraphicKeyword);
   const isSleeveless = sub === 'top_sin_mangas' || (item.category === 'top' && /\b(tirantes|sin mangas|musculosa|strapless|halter)\b/.test(text));
   const isLongSleeve = ['camiseta_ml', 'manga_larga_especial', 'camisa'].includes(sub) || item.category === 'midlayer' || item.category === 'outerwear' || /\b(manga larga|m\. larga)\b/.test(text);
+  const isPatterned = Boolean(item.patterned) || isPatternKeyword || isGraphicKeyword;
+  const isStatement = Boolean(item.patterned) || ['polera_especial', 'manga_larga_especial'].includes(sub) || isMisfiledTopInMid || isPatternKeyword || isGraphicTee;
 
   const isCargo = sub === 'cargo' || (item.category === 'bottom' && /\b(cargo|baggy|parachute|carpenter|bolsillo)\b/.test(text));
   const isFlare = sub === 'jeans_flare' || (item.category === 'bottom' && /\b(flare|acampanad|pata elefante|bootcut)\b/.test(text));
@@ -3457,7 +3430,7 @@ function itemStyleProfile(item){
     f, g, weights, primary, subtype:sub, category:item.category, isSportBrand, item,
     isClassicTee, isGraphicTee, isSpecialTop, isMisfiledTopInMid, isCardigan,
     isThinMid, isThickMid, isCargo, isFlare, isTallBoot, isCoquette, isY2k,
-    isSleeveless, isLongSleeve,
+    isSleeveless, isLongSleeve, isPatterned, isStatement,
   };
 }
 
@@ -3582,6 +3555,17 @@ function analyzeStyle(items, ctx = {}){
     clashes.push('Una polera especial o blusa se luce sola o con cárdigan/chaqueta abierta, no tapada con polerón.');
   }
 
+  // Regla de Pieza Protagonista (estilismo Pinterest):
+  // Una polera especial / estampada / con diseño necesita equilibrio con prendas lisas (no otra chaqueta o prenda cargada)
+  const statementCore = evalProfs.filter(p => p.isStatement);
+  if(specialTop && anyOuter && (anyOuter.isStatement || anyOuter.isPatterned || ['parka', 'cortaviento'].includes(anyOuter.subtype))){
+    clashPenalty += 0.42;
+    clashes.push('Una polera especial ya es la protagonista: combínala con una chaqueta o abrigo liso, sin mucho diseño ni corte deportivo.');
+  } else if(statementCore.length >= 2){
+    clashPenalty += 0.38;
+    clashes.push('Hay más de una prenda con mucho diseño o estampado compitiendo entre sí: equilibra dejando solo una como protagonista y el resto liso.');
+  }
+
   // Regla: Choque Coquette/delicado vs Cargo baggy / Polera gráfica / Buzo / Bototos
   if(coquettePiece && (cargoPiece || athBottom || graphicTee || thickMid || streetBoot)){
     clashPenalty += 0.40;
@@ -3661,9 +3645,10 @@ function analyzeStyle(items, ctx = {}){
     clashes.push('Mochila o banano deportivo rompe un look elegante o coquette.');
   }
 
-  // Bonus por buen juego de capas (layering) cuando no hay choques
+  // Bonus por buen juego de capas (layering) y equilibrio editorial (1 pieza protagonista + básicos lisos)
   let layerBonus = 0;
-  if(!clashes.length && hasMid && (hasTop || hasOuter)) layerBonus = 0.04;
+  if(!clashes.length && hasMid && (hasTop || hasOuter)) layerBonus += 0.04;
+  if(!clashes.length && statementCore.length === 1 && evalProfs.length >= 3) layerBonus += 0.05;
 
   const score = clamp01(cohesion + spreadAdj + layerBonus - clashPenalty - targetPenalty);
   return {
@@ -3742,13 +3727,17 @@ function canLayerTopWithMid(topItem, midItem){
   if(mp.isCardigan && (tp.isClassicTee || tp.isGraphicTee)) return false;
   if(tp.isSpecialTop && (mp.isThickMid || mp.isThinMid || mp.subtype === 'sueter')) return false;
   if(tp.isCoquette && (mp.isThickMid || mp.subtype === 'polar')) return false;
+  if(tp.isStatement && mp.isStatement) return false;
   return true;
 }
 function canAddOuterToBase(baseItems, outerItem, ctx){
   if(!outerItem) return true;
   const nowT = (ctx && ctx.info && typeof ctx.info.nowTemp === 'number') ? ctx.info.nowTemp : 17;
   const profs = baseItems.map(itemStyleProfile);
+  const op = itemStyleProfile(outerItem);
   if(profs.some(p => p.isThickMid) && !(nowT < 10 && ['parka', 'abrigo'].includes(outerItem.subtype))) return false;
+  if(profs.some(p => p.isSpecialTop) && (op.isStatement || op.isPatterned || ['parka', 'cortaviento'].includes(outerItem.subtype))) return false;
+  if(op.isStatement && profs.some(p => p.isStatement)) return false;
   return true;
 }
 function canPairBaseWithShoe(baseItems, shoeItem){
@@ -4173,7 +4162,9 @@ function openItem(id){
     <div class="pills">
       ${it.favorite ? '<span class="pill good">★ Favorita</span>' : ''}
       <span class="pill"><i class="dot" style="background:${it.hex}"></i>${esc(it.colorName)}</span>
-      <span class="pill">${esc(typeInfo(it).label)}</span>
+      <span class="pill">${esc(displayCategoryOf(it).label)}</span>
+      ${typeInfo(it).label !== displayCategoryOf(it).label ? `<span class="pill">${esc(typeInfo(it).label)}</span>` : ''}
+      ${(it.patterned || prof.isStatement) ? '<span class="pill">✦ Con diseño</span>' : ''}
       ${stLabel ? `<span class="pill">${esc(stLabel)}</span>` : ''}
       <span class="pill">${SEASONS[it.season]}</span>
       ${it.brand ? `<span class="pill">${esc(it.brand)}</span>` : ''}
@@ -4439,7 +4430,7 @@ async function handleBatchPhotos(files){
 }
 function openBatchQueue(){
   if(!ui.batch.length){ closeSheet(); return; }
-  const catOpts = $('#categoryInput') ? $('#categoryInput').innerHTML : '';
+  const catOpts = allCategoryOptionsHtml();
   openSheet('batch', `
     <h2 class="sheet-title">Subida rápida (${ui.batch.length})</h2>
     <p class="sheet-sub">Detecté el color de cada foto. Elige el tipo de prenda y nombre (opcional) y guárdalas todas de una.</p>
@@ -4497,8 +4488,30 @@ function saveBatchQueue(){
   go('closet');
   toast(`${added} ${added === 1 ? 'prenda agregada' : 'prendas agregadas'} al armario ✓`);
 }
+function populateTypeSelect(groupId, targetVal){
+  const grp = DISPLAY_CATEGORIES.find(c => c.id === groupId) || DISPLAY_CATEGORIES[0];
+  const sel = $('#categoryInput');
+  if(!sel) return;
+  sel.innerHTML = grp.opts.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('');
+  if(targetVal && grp.opts.some(([v]) => v === targetVal)) sel.value = targetVal;
+  else if(grp.opts.length) sel.value = grp.opts[0][0];
+}
+function syncFormCategory(catVal){
+  const { category, subtype } = parseCatVal(catVal || 'top:polera');
+  const grp = displayCategoryOf({ category, subtype });
+  const grpEl = $('#catGroupInput');
+  if(grpEl) grpEl.value = grp.id;
+  populateTypeSelect(grp.id, `${category}:${subtype}`);
+}
+function syncPatternToggle(on){
+  const inp = $('#patternInput'), wrap = $('#patternToggle');
+  if(inp) inp.checked = Boolean(on);
+  if(wrap) wrap.classList.toggle('on', Boolean(on));
+}
 function resetForm(){
   $('#addForm').reset();
+  syncFormCategory('top:polera');
+  syncPatternToggle(false);
   ui.editingId = null; ui.buyingWishId = null; ui.pendingPhoto = null; ui.pendingHex = null; ui.detected = []; ui.occasions = new Set();
   renderPhotoDrop(); renderColorField(); renderOccasionChips();
   $('#submitBtn').textContent = 'Agregar al armario';
@@ -4509,12 +4522,13 @@ function startEdit(id){
   resetForm();
   ui.editingId = id;
   $('#nameInput').value = it.name;
-  $('#categoryInput').value = catSelectVal(it);
+  syncFormCategory(catSelectVal(it));
   $('#seasonInput').value = it.season;
   $('#priceInput').value = it.price || '';
   $('#brandInput').value = it.brand || '';
   $('#sizeInput').value = it.size || '';
   $('#styleInput').value = it.style || '';
+  syncPatternToggle(Boolean(it.patterned));
   $('#notesInput').value = it.notes || '';
   ui.pendingPhoto = it.photo || null; ui.pendingHex = it.hex; ui.occasions = new Set(it.occasions || []);
   renderPhotoDrop(); renderColorField(); renderOccasionChips();
@@ -4528,9 +4542,10 @@ function prefillAddFromSpec(spec, wishId = null){
   resetForm();
   ui.buyingWishId = wishId || null;
   $('#nameInput').value = spec.name || '';
-  $('#categoryInput').value = catSelectVal(spec);
+  syncFormCategory(catSelectVal(spec));
   $('#seasonInput').value = spec.season || 'todo';
   $('#styleInput').value = spec.style || '';
+  syncPatternToggle(Boolean(spec.patterned));
   if(spec.price) $('#priceInput').value = spec.price;
   ui.pendingHex = (spec.hex || '#1C1C1C').toUpperCase();
   renderPhotoDrop(); renderColorField(); renderOccasionChips();
@@ -4554,6 +4569,7 @@ function submitForm(e){
     occasions:[...ui.occasions], price:parseFloat($('#priceInput').value) || null,
     brand:$('#brandInput').value.trim() || '', size:$('#sizeInput').value.trim() || '',
     style:$('#styleInput').value || '',
+    patterned:Boolean($('#patternInput') && $('#patternInput').checked),
     notes:$('#notesInput').value.trim() || '', photo:ui.pendingPhoto,
   };
   let removedWish = false;
@@ -5079,11 +5095,11 @@ function openLookBuilder(reset = false){
     ? `<div class="hint" style="color:var(--oxblood); margin-top:8px">${esc(evalLook.style.clashes[0] || evalLook.harmony.clash)}</div>` : '';
   const q = norm(ui.builder.q);
   const pool = sortItems(state.items.filter(i => {
-    if(ui.builder.cat !== 'all' && i.category !== ui.builder.cat) return false;
-    if(q && !norm([i.name, typeInfo(i).label, i.colorName, i.brand, i.notes].filter(Boolean).join(' ')).includes(q)) return false;
+    if(!matchesClosetFilter(i, ui.builder.cat)) return false;
+    if(q && !norm([i.name, typeInfo(i).label, displayCategoryOf(i).label, i.colorName, i.brand, i.notes].filter(Boolean).join(' ')).includes(q)) return false;
     return true;
   }), 'recent');
-  const catChips = [['all', 'Todo'], ...Object.entries(CAT_SHORT)];
+  const catChips = [['all', 'Todo'], ...DISPLAY_CATEGORIES.map(c => [c.filter, c.label])];
   const sc = ui.sheet === 'builder' ? ($('#builderGrid') ? $('#builderGrid').scrollTop : 0) : 0;
 
   openSheet('builder', `
@@ -5929,7 +5945,7 @@ function renderSimResult(){
 }
 
 function openBuySimulator(){
-  const catOpts = $('#categoryInput') ? $('#categoryInput').innerHTML : '';
+  const catOpts = allCategoryOptionsHtml();
   const styleOpts = $('#styleInput') ? $('#styleInput').innerHTML.replace('Auto (según prenda)', 'Auto') : '';
   const curHex = (ui.sim.hex || '#D8C3A5').toUpperCase();
   openSheet('buy-sim', `
@@ -6016,7 +6032,7 @@ function renderStats(){
   const groups = {};
   items.forEach(i => { (groups[i.colorName] = groups[i.colorName] || { n:0, hex:i.hex }).n++; });
   const topColors = Object.entries(groups).sort((a, b) => b[1].n - a[1].n).slice(0, 8);
-  const cats = Object.keys(CATS).map(c => [c, count(c)]);
+  const cats = DISPLAY_CATEGORIES.map(dc => [dc.label, items.filter(i => matchesClosetFilter(i, dc.filter)).length]);
   const maxCat = Math.max(...cats.map(c => c[1]), 1);
   const mostUsed = [...used].sort((a, b) => b.usedCount - a.usedCount).slice(0, 5);
   const never = items.filter(i => !i.usedCount);
@@ -6064,6 +6080,7 @@ function renderStats(){
               <div class="gap-acts">
                 <button type="button" class="ghost" data-action="gap-wish" data-id="${g.id}">♡ Deseos</button>
                 <button type="button" class="ghost" data-action="pin-search" data-q="${esc(g.pin)}">Ideas ↗</button>
+                <button type="button" class="ghost" data-action="shein-search" data-q="${esc(g.name)}">SHEIN ↗</button>
                 <button type="button" class="ghost gap-x" data-action="gap-dismiss" data-id="${g.id}" title="No me interesa" aria-label="Descartar sugerencia">×</button>
               </div>
             </div>`;
@@ -6109,8 +6126,9 @@ function renderStats(){
               <div class="wish-meta">${esc(metaTxt)}<button type="button" class="wish-price-btn ${w.price ? '' : 'empty-p'}" data-action="wish-price" data-id="${w.id}">${w.price ? money(w.price) : '+ $'}</button></div>
             </div>
             <div class="wish-acts">
-              <button type="button" class="ghost" data-action="wish-buy" data-id="${w.id}" title="Ya la tengo: pasar al armario">+ Ya la tengo</button>
-              <button type="button" class="ghost" data-action="pin-search" data-q="${esc(w.pin || w.name + ' outfit')}" title="Ver ideas en Pinterest" aria-label="Ver ideas">↗</button>
+              <button type="button" class="ghost" data-action="wish-buy" data-id="${w.id}" title="Ya la tengo: pasar al armario">+ Tengo</button>
+              <button type="button" class="ghost" data-action="pin-search" data-q="${esc(w.pin || w.name + ' outfit')}" title="Ver ideas en Pinterest" aria-label="Ver ideas en Pinterest">Pin</button>
+              <button type="button" class="ghost" data-action="shein-search" data-q="${esc(w.name)}" title="Buscar en SHEIN" aria-label="Buscar en SHEIN">SHEIN</button>
               <button type="button" class="ghost" data-action="wish-remove" data-id="${w.id}" title="Quitar de deseos" aria-label="Quitar">×</button>
             </div>
           </div>`;
@@ -6167,7 +6185,7 @@ function renderStats(){
 
     <div class="stats-block">
       <p class="section-label">Por categoría</p>
-      ${cats.map(([c, n]) => `<div class="bar-row"><span>${CAT_SHORT[c]}</span><div class="bar"><i style="width:${n / maxCat * 100}%"></i></div><span>${n}</span></div>`).join('')}
+      ${cats.map(([lbl, n]) => `<div class="bar-row"><span title="${esc(lbl)}">${esc(lbl)}</span><div class="bar"><i style="width:${n / maxCat * 100}%"></i></div><span>${n}</span></div>`).join('')}
     </div>
 
     ${mostUsed.length ? `<div class="stats-block"><p class="section-label">Tus favoritas</p><div class="stats-list">${mostUsed.map(i => statsRow(i, `${i.usedCount} usos`, 'ok')).join('')}</div></div>` : ''}
@@ -7165,6 +7183,10 @@ function bindEvents(){
   const batchInput = $('#batchInput');
   if(batchInput) batchInput.addEventListener('change', e => { handleBatchPhotos(e.target.files); batchInput.value = ''; });
   $('#customColor').addEventListener('input', e => { ui.pendingHex = e.target.value.toUpperCase(); renderColorField(); });
+  const catGroupEl = $('#catGroupInput');
+  if(catGroupEl) catGroupEl.addEventListener('change', e => populateTypeSelect(e.target.value));
+  const patEl = $('#patternInput');
+  if(patEl) patEl.addEventListener('change', e => syncPatternToggle(e.target.checked));
   $('#addForm').addEventListener('submit', submitForm);
   $('#cancelEditBtn').addEventListener('click', () => { resetForm(); go('closet'); });
 
